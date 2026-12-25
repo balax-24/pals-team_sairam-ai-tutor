@@ -180,6 +180,17 @@ def course_notes(concept_id: str) -> List[str]:
     return notes + [f"{r.explanation} {r.suggested_action}" for r in WEB_DIAGNOSTIC_RULES if r.concept_id == concept_id]
 
 
+def relevant_notes(concept_id: str, question: str) -> List[str]:
+    """At most two notes that share the most words with the question, so a chat reply stays on the subject."""
+    def words(text: str) -> set:
+        return {w[:6] for w in re.findall(r"[a-z]{5,}", text.lower())}
+
+    asked = words(question)
+    scored = [(len(words(note) & asked), note) for note in course_notes(concept_id)]
+    best = max((score for score, _ in scored), default=0)
+    return [note for score, note in scored if score == best][: 2 if best else 1]
+
+
 def note_for(concept_id: str, question: str) -> Optional[str]:
     """The course note that covers the code names in a question (`querySelector`, `align-items`), if there is one."""
     def names(text: str) -> set:

@@ -57,6 +57,7 @@ describe('Tutor page', () => {
     const answer = vi.spyOn(assessmentService, 'answer').mockResolvedValue({ data: { is_correct: true, score: 100, explanation: 'Yes.', estimated_mastery: 0.5 } });
     render(<TutorPage />);
     await userEvent.click(screen.getByRole('button', { name: /practise priorities/i }));
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Practice' })));
     await userEvent.click(await screen.findByLabelText('Column'));
     await userEvent.click(screen.getByRole('button', { name: /check answer/i }));
     await waitFor(() => expect(answer).toHaveBeenCalledWith(expect.objectContaining({ problemId: 12, selected: ['b'] })));

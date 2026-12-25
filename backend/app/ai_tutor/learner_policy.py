@@ -205,8 +205,9 @@ def allowed_help_level(
     if level == 0:
         # The first attempt has been recorded as independent; `/execution/submit` recommends tier 1 here.
         return 1, "You have made one attempt. A guiding question is available now."
-    tries = f"{len(failures)} attempt(s) without a pass" if failures else "a syntax or validation error"
-    return level, f"Based on {tries} on this task."
+    if not failures:
+        return level, "Based on the syntax or validation error in your code."
+    return level, f"Based on {len(failures)} attempt{'' if len(failures) == 1 else 's'} on this task so far."
 
 
 def learner_concept(activity: Activity) -> str:

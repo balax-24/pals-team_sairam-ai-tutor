@@ -738,3 +738,19 @@ def test_chat_cuts_a_looping_reply(client, course, model):
     model("\n\n".join([part, code, part, code, part]) + "\n\n```javascript\nif (")
     content = tutor(client, "chat", message="what is bubbling?")["content"]
     assert content.count("travels upwards") == 1 and content.count("```") == 2
+
+
+def test_failed_check_is_explained_in_plain_words(client, course):
+    reply = tutor(
+        client, "explain-error", activity_id=task(course, "css_flexbox").id, code=BAD_CSS,
+        failing_test_details={"check": "Flex container required.", "result": "Missing 'display: flex'"},
+    )
+    assert reply["content"].startswith("What the checks reported: Failed check: Flex container required. Result: Missing 'display: flex'.")
+    assert "No known error rule" not in reply["content"]
+
+
+def test_chat_only_gets_the_notes_the_question_is_about(client, course, model):
+    asked = model("The click travels up to the parents. Which one hears it last?")
+    tutor(client, "chat", message="What is event bubbling?")
+    prompt = asked.await_args.kwargs["prompt"]
+    assert "bubbl" in prompt.split("TEACHING APPROACH")[0] and "pass the function itself" not in prompt

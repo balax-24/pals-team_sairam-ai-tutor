@@ -6,7 +6,7 @@ Enforces pedagogical rules, cognitive scaffolding tiers, and anti-hallucination 
 import json
 from typing import Any, Dict, List, Optional, Tuple
 from app.ai_tutor.schemas import TutorContext
-from app.ai_tutor.templates import course_notes
+from app.ai_tutor.templates import course_notes, relevant_notes
 
 
 SYSTEM_TEACHING_INSTRUCTION = """
@@ -41,10 +41,10 @@ STRICT PEDAGOGICAL RULES YOU MUST OBEY:
 MAX_CODE_IN_PROMPT = 6000
 
 
-def _teaching_block(context: TutorContext) -> str:
+def _teaching_block(context: TutorContext, question: str = "") -> str:
     """Diagnosis from Team 2 and how to teach for it. Mastery is given as a label, never as a number."""
     rules = "\n".join(f"- {r['rule_code']}: {r['name']}. {r['explanation']}" for r in context.detected_rules[:3]) or "- None"
-    notes = "\n".join(f"- {n}" for n in course_notes(context.concept_id)) or "- None"
+    notes = "\n".join(f"- {n}" for n in (relevant_notes(context.concept_id, question) if question else course_notes(context.concept_id))) or "- None"
     return f"""COURSE NOTES (these are correct; check your reply against them and never contradict them):
 {notes}
 
@@ -97,7 +97,7 @@ LEARNER'S WORKING LEVEL: {context.mastery_level_label}
 
 {subject}
 
-{_teaching_block(context)}
+{_teaching_block(context, f"{conversation[-1][0] if conversation else ''} {message}")}
 
 CONVERSATION SO FAR:
 {so_far}
@@ -106,7 +106,7 @@ NEW MESSAGE FROM THE LEARNER:
 {message}
 {f"{chr(10)}THE COURSE NOTE THAT ANSWERS THIS: {note}{chr(10)}If the message assumes something this note contradicts, say so first." if note else ""}
 
-Reply to the new message in under 120 words. Build on the conversation and do not repeat yourself.
+Reply to the new message in under 120 words, and only about what it asks. Build on the conversation and do not repeat yourself.
 If they answered a question of yours, say what to look at next, without marking the answer right or wrong.
 If the message has nothing to do with web or mobile development, say you can only help with this course.
 Finish with one short question that checks their understanding.

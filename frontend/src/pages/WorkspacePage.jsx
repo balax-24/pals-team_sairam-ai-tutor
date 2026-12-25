@@ -185,6 +185,7 @@ export default function WorkspacePage() {
       const res = await executionService.submitCode(payload());
       if (res.success) {
         setExecutionResult(res.data);
+        setActiveHint((hint) => (hint?.level === 0 ? null : hint)); // "try first" no longer applies
         setDirty([]);
         clearDraft(pid);
         setSaveState('Submitted');
@@ -230,7 +231,10 @@ export default function WorkspacePage() {
         code: files[gradedKey],
         compilerError: serverResult.compile_error,
         runtimeError: serverResult.runtime_error,
-        failedCheck: failedCheck && { check: failedCheck.input, expected: failedCheck.expected_output, got: failedCheck.actual_output || 'nothing' },
+        failedCheck: failedCheck && {
+          check: problem.sample_test_cases?.find((c) => c.id === failedCheck.test_case_id)?.explanation || failedCheck.input,
+          result: failedCheck.actual_output || 'no output',
+        },
       });
       setExplanation(res.data);
     } catch (err) {

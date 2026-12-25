@@ -61,7 +61,7 @@ export default function ScaffoldingPanel({ onRequestHint, loading = false, activ
                 >
                   {step.level}
                 </span>
-                <span className="flex-1 min-w-0 text-sm font-semibold text-ink truncate">
+                <span className="flex-1 min-w-0 text-sm font-semibold text-ink leading-snug">
                   {step.label}
                 </span>
                 <CaretDown
@@ -79,7 +79,7 @@ export default function ScaffoldingPanel({ onRequestHint, loading = false, activ
                   {loading ? (
                     <div className="flex items-center gap-2 text-xs text-ink-muted">
                       <CircleNotch size={14} weight="regular" className="animate-spin text-ink" aria-hidden="true" />
-                      <span>Writing tier {step.level}...</span>
+                      <span>Writing a hint...</span>
                     </div>
                   ) : matchesHint ? (
                     <>
@@ -100,7 +100,7 @@ export default function ScaffoldingPanel({ onRequestHint, loading = false, activ
                       </p>
                     </>
                   ) : (
-                    <p className="text-xs text-ink-muted">Click again to load this hint.</p>
+                    <p className="text-xs text-ink-muted">Click again to ask for this hint.</p>
                   )}
                 </div>
               )}

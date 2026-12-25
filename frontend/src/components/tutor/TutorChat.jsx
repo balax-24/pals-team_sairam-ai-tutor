@@ -33,7 +33,10 @@ export default function TutorChat({ activityId = null, concept = '', getCode = (
   }, [activityId]);
 
   useEffect(() => {
-    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
+    // Show the newest question at the top, so its answer is read from the first line.
+    const log = logRef.current;
+    const newest = log?.lastElementChild;
+    if (newest) log.scrollTop += newest.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }, [turns, pending]);
 
   const send = async () => {

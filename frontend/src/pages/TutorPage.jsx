@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChalkboardTeacher, Lightbulb, PencilLine } from '@phosphor-icons/react';
 import { curriculumService } from '../services/curriculumService';
 import { tutoringService } from '../services/tutoringService';
@@ -24,6 +24,12 @@ export default function TutorPage() {
   const [practice, setPractice] = useState(null);
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
+  const lessonRef = useRef(null);
+  const practiceRef = useRef(null);
+
+  // New content can land below the chat, so take the learner to it.
+  useEffect(() => goTo(lessonRef.current), [lesson]);
+  useEffect(() => goTo(practiceRef.current), [practice]);
 
   useEffect(() => {
     curriculumService
@@ -91,7 +97,7 @@ export default function TutorPage() {
       {error && <Toast tone="error" message={error} onDismiss={() => setError(null)} />}
 
       {lesson && (
-        <section aria-label="Explanation" className="paper-slip p-5 sm:p-6 space-y-3 page-enter">
+        <section ref={lessonRef} tabIndex={-1} aria-label="Explanation" className="scroll-mt-20 outline-none paper-slip p-5 sm:p-6 space-y-3 page-enter">
           <div className="text-base text-ink leading-relaxed">
             <RichText text={lesson.content} />
           </div>
@@ -102,7 +108,7 @@ export default function TutorPage() {
       <TutorChat concept={concept} />
 
       {practice && (
-        <section aria-labelledby="practice-h" className="space-y-4 page-enter">
+        <section ref={practiceRef} tabIndex={-1} aria-labelledby="practice-h" className="scroll-mt-20 outline-none space-y-4 page-enter">
           <div className="pb-2 ink-rule-b">
             <h2 id="practice-h" className="font-heading text-2xl font-bold text-ink">
               Practice
@@ -119,6 +125,12 @@ export default function TutorPage() {
       )}
     </div>
   );
+}
+
+function goTo(element) {
+  if (!element) return;
+  element.focus({ preventScroll: true });
+  element.scrollIntoView?.({ block: 'start' });
 }
 
 function Source({ fallback }) {

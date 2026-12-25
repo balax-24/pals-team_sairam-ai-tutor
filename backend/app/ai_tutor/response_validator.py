@@ -113,14 +113,17 @@ class ResponseValidator:
         failed_test: Optional[Dict[str, Any]] = None,
     ) -> str:
         parts = [e.strip() for e in (compiler_error, runtime_error) if e and e.strip()]
-        if failed_test:
+        if failed_test and failed_test.get("check"):
+            result = str(failed_test.get("result") or "").strip()
+            parts.append(f"Failed check: {failed_test['check']}" + (f" Result: {result}." if result else ""))
+        elif failed_test:
             parts.append("Failed check: " + ", ".join(f"{k} = {v}" for k, v in failed_test.items()))
         return "\n".join(parts)[:800]
 
     @staticmethod
     def _evidence_header(evidence: str, rules: List[Dict[str, Any]]) -> str:
         cited = "; ".join(f"{r['rule_code']} ({r['name']})" for r in rules[:3])
-        return f"What the checks reported: {evidence}\n" + (f"Matching rule: {cited}" if cited else "No known error rule matched this output.")
+        return f"What the checks reported: {evidence}" + (f"\nMatching rule: {cited}" if cited else "")
 
     @classmethod
     def validate_and_format_error_explanation(
