@@ -20,16 +20,19 @@ export default function FacultyPage() {
   const [activities, setActivities] = useState([]);
   const [limit, setLimit] = useState('');
   const [notice, setNotice] = useState(null);
+  const [helpRequests, setHelpRequests] = useState([]);
 
   const load = useCallback(async () => {
     setError(null);
     try {
       const res = await facultyService.overview();
       setData(res.data);
-      const [acts, qs] = await Promise.all([
+      const [acts, qs, help] = await Promise.all([
         facultyService.listActivities(),
         facultyService.getQuizSettings(),
+        facultyService.tutorObservations(),
       ]);
+      setHelpRequests(help.data);
       setActivities(acts.data);
       setLimit(String(qs.data.time_limit_minutes));
     } catch (e) {
@@ -181,6 +184,35 @@ export default function FacultyPage() {
                     </div>
                   </li>
                 ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="help-h" className="paper-slip overflow-hidden">
+            <div className="px-5 py-3 bg-paper-muted ink-rule-b">
+              <h2 id="help-h" className="font-heading text-lg font-bold text-ink">
+                Repeated tutor requests (last 14 days)
+              </h2>
+            </div>
+            {helpRequests.every((h) => !h.repeated_requests) ? (
+              <p className="p-5 text-sm text-ink-muted">Nobody is asking about the same concept again and again.</p>
+            ) : (
+              <ul className="divide-y divide-hairline">
+                {helpRequests
+                  .filter((h) => h.repeated_requests)
+                  .map((h) => (
+                    <li key={`${h.learner_id}-${h.concept_id}`} className="px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink">
+                      <span>
+                        <span className="font-mono text-xs font-semibold">
+                          {data.students.find((s) => s.learner_id === h.learner_id)?.student_id ?? h.learner_id}
+                        </span>{' '}
+                        · {h.concept_name}
+                      </span>
+                      <span className="font-mono text-xs tabular-nums">
+                        {h.help_requests} requests · up to level {h.highest_level} · not solved since
+                      </span>
+                    </li>
+                  ))}
               </ul>
             )}
           </section>

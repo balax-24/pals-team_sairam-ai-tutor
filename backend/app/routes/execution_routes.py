@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.ai_tutor.learner_policy import assistance_for_attempt
 from app.content.web_misconceptions import get_default_web_rules
 from app.core.auth import get_auth_learner_id, resolve_learner
 from app.core.database import get_db
@@ -22,7 +23,6 @@ from app.models.assessment_session import SubmissionVersion
 from app.models.attempt import Attempt
 from app.models.code_submission import CodeSubmission
 from app.models.execution_result import ExecutionResult
-from app.models.intervention import Intervention
 from app.schemas.submission import (
     CodeSubmissionRequest,
     ExecutionResultResponse,
@@ -216,43 +216,13 @@ async def submit_code(
     passed_count = eval_data["passed_count"]
     total_cases = eval_data["total_cases"]
 
-    # 1. Detect whether hints/scaffolding were used on this activity since the last correct attempt
-    def _aware(dt: Optional[datetime]) -> Optional[datetime]:
-        if dt is None:
-            return None
-        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
-
+    # 1. Was the learner helped on this task or concept since they last got it right?
     prior_attempts_count = (
         db.query(Attempt)
         .filter(Attempt.student_id == payload.learner_id, Attempt.activity_id == payload.problem_id)
         .count()
     )
-    last_correct = (
-        db.query(Attempt)
-        .filter(
-            Attempt.student_id == payload.learner_id,
-            Attempt.activity_id == payload.problem_id,
-            Attempt.is_correct == True,  # noqa: E712
-        )
-        .order_by(Attempt.completed_at.desc(), Attempt.id.desc())
-        .first()
-    )
-    prior_interventions = (
-        db.query(Intervention)
-        .filter(
-            Intervention.student_id == payload.learner_id,
-            Intervention.activity_id == payload.problem_id,
-        )
-        .all()
-    )
-    cutoff = _aware(last_correct.completed_at) if last_correct else None
-    if cutoff is not None:
-        prior_interventions = [
-            inv for inv in prior_interventions
-            if (_aware(inv.created_at) or cutoff) > cutoff
-        ]
-    scaffolding_level_accessed = max((inv.scaffolding_tier for inv in prior_interventions), default=0)
-    was_assisted = scaffolding_level_accessed > 0 or bool(prior_interventions)
+    was_assisted, scaffolding_level_accessed = assistance_for_attempt(db, payload.learner_id, activity_obj)
 
     # 2. Persist Attempt
     score = 100.0 if all_passed else ((passed_count / total_cases * 100.0) if total_cases else 0.0)

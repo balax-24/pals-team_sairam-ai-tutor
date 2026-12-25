@@ -10,6 +10,7 @@ import { RequireAuth } from '../components/auth/AuthContext';
 import QuizPage from '../pages/QuizPage';
 import ReportPage from '../pages/ReportPage';
 import SettingsPage from '../pages/SettingsPage';
+import TutorPage from '../pages/TutorPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
 export default function AppRouter() {
@@ -23,6 +24,7 @@ export default function AppRouter() {
           <Route path="workspace" element={<RequireAuth><WorkspacePage /></RequireAuth>} />
           <Route path="faculty" element={<FacultyPage />} />
           <Route path="quiz" element={<RequireAuth><QuizPage /></RequireAuth>} />
+          <Route path="tutor" element={<RequireAuth><TutorPage /></RequireAuth>} />
           <Route path="report" element={<RequireAuth><ReportPage /></RequireAuth>} />
           <Route path="analytics" element={<RequireAuth><AnalyticsPage /></RequireAuth>} />
           <Route path="settings" element={<SettingsPage />} />

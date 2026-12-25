@@ -6,6 +6,8 @@ Aggregates curricular location, learner cognitive state, code, and validation/ex
 from typing import Optional
 from sqlalchemy.orm import Session
 
+from app.ai_tutor.concepts import ConceptRef, rule_engine
+from app.ai_tutor.learner_policy import TutoringState, load_tutoring_state
 from app.ai_tutor.learner_state_bridge import LearnerStateBridge, learner_state_bridge
 from app.ai_tutor.schemas import CodeExecutionEvidence, TutorContext
 from app.core.logging import logger
@@ -31,12 +33,20 @@ class ContextRetriever:
         scaffold_level: Optional[int] = None,
         current_code: str = "",
         execution_evidence: Optional[CodeExecutionEvidence] = None,
+        concept: Optional[ConceptRef] = None,
+        learner: Optional[TutoringState] = None,
     ) -> TutorContext:
         """Retrieves all necessary context variables for intelligent Web & Mobile tutoring."""
         subject_name = "Web and Mobile Application Development"
         unit_name = "Module 1: Web Foundations and HTML5"
         topic_name = "HTML Forms"
         subtopic_name = "Accessible Forms, Labels, and Validation"
+
+        if concept is not None:
+            topic_id = concept.topic_id or topic_id
+            topic_name = concept.name
+            learner = learner or load_tutoring_state(db, student_id, concept.concept_id)
+        learner = learner or TutoringState()
 
         if db is not None:
             try:
@@ -66,6 +76,15 @@ class ContextRetriever:
         effective_scaffold = scaffold_level if scaffold_level is not None else 1
         evidence = execution_evidence or CodeExecutionEvidence(has_evidence=False)
 
+        # Team 2's report is the authority on what recurs; it also respects findings that faculty dismissed.
+        if db is not None and concept is not None:
+            profile["confirmed_misconceptions"] = [f.name for f in learner.possible_misconceptions]
+            profile["recent_errors"] = [f"{f.rule_code}: {f.name}" for f in learner.findings]
+        detected = rule_engine.diagnose(code=current_code, runtime_error=evidence.stderr or "")
+        if concept is not None:
+            detected.sort(key=lambda rule: rule["concept_id"] != concept.concept_id)  # most relevant rule first
+        activity = concept.activity if concept else None
+
         return TutorContext(
             student_id=student_id,
             subject=subject_name,
@@ -81,6 +100,11 @@ class ContextRetriever:
             execution_evidence=evidence,
             confirmed_misconceptions=profile["confirmed_misconceptions"],
             candidate_misconceptions=profile["candidate_misconceptions"],
+            concept_id=concept.concept_id if concept else "html_forms",
+            detected_rules=detected,
+            learner=learner,
+            starter_code=(activity.starter_template or "") if activity else "",
+            reference_solution=(activity.solution_reference or "") if activity else "",
         )
 
 

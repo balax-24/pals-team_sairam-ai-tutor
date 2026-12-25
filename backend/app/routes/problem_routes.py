@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.models.activity import Activity
 from app.models.topic import Topic
-from app.content.assessment_items import QUESTION_FORMATS
+from app.content.assessment_items import QUESTION_FORMATS, TUTOR_PRACTICE_PREFIX
 from app.schemas.problem import ProblemDetail, ProblemSummary, QuestionOption, QuestionSpec, TestCaseItem
 from app.utilities.exceptions import ResourceNotFoundException
 from app.utilities.response import ApiResponse, success_response
@@ -37,7 +37,7 @@ def list_problems(
     db: Session = Depends(get_db),
 ):
     """Returns active Web & Mobile learning activities, optionally filtered by topic ID."""
-    query = db.query(Activity).filter(Activity.is_active == True)
+    query = db.query(Activity).filter(Activity.is_active == True, Activity.slug.notlike(f"{TUTOR_PRACTICE_PREFIX}%"))
     if concept_id:
         query = query.filter(Activity.topic_id == concept_id)
 

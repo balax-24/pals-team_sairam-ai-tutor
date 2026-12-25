@@ -13,6 +13,8 @@ from app.models.topic import Topic
 
 QUESTION_FORMATS = ("mcq", "multi_select", "output_prediction", "debugging", "scenario")
 MULTI_FORMATS = ("multi_select",)
+# Questions written by the AI tutor for one learner. Unreviewed, so they stay out of the course catalogue.
+TUTOR_PRACTICE_PREFIX = "tutor-practice-"
 
 
 def _opts(*texts):

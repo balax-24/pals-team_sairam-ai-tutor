@@ -16,6 +16,9 @@ export const facultyService = {
   async studentReport(learnerId) {
     return await apiClient.get(`/faculty/students/${learnerId}/report`, { headers: headers() });
   },
+  async tutorObservations() {
+    return await apiClient.get('/faculty/tutor-observations', { headers: headers() });
+  },
   async listActivities() {
     return await apiClient.get('/faculty/activities', { headers: headers() });
   },

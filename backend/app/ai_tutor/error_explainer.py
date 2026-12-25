@@ -1,23 +1,20 @@
 """
-Code-Error Explanation Interface for AI Tutoring.
-Explains verified compiler, runtime, or test execution errors without hallucination.
-Distinguishes execution facts from diagnostic hypotheses.
+Error explanations (FR-02).
+Every explanation opens with the error text and rule codes that Team 2's checks produced, so it is always
+grounded in evidence, whether the wording comes from the model or from the templates.
 """
 
-from typing import Optional, Dict, Any
-from app.ai_tutor.schemas import TutorContext, TutorResponse
-from app.ai_tutor.ollama_client import ollama_client, OllamaClient
+from typing import Any, Dict, Optional
+
+from app.ai_tutor.guardrails import UnusableReply
+from app.ai_tutor.ollama_client import ModelUnavailable, OllamaClient, ask_model, ollama_client
 from app.ai_tutor.prompt_templates import SYSTEM_TEACHING_INSTRUCTION, build_error_explanation_prompt
 from app.ai_tutor.response_validator import ResponseValidator
+from app.ai_tutor.schemas import TutorContext, TutorResponse
 from app.core.logging import logger
 
 
 class ErrorExplainer:
-    """
-    Deconstructs execution failures and runtime exceptions.
-    Grounded strictly in actual execution evidence.
-    """
-
     def __init__(self, client: Optional[OllamaClient] = None):
         self.client = client or ollama_client
 
@@ -28,70 +25,29 @@ class ErrorExplainer:
         runtime_error: Optional[str] = None,
         failed_test_details: Optional[Dict[str, Any]] = None,
     ) -> TutorResponse:
-        """
-        Explains an execution discrepancy or syntax error.
-        If Ollama is unavailable, provides a deterministic diagnostic explanation.
-        """
-        # Ensure there is actual error evidence
-        has_evidence = bool(
-            (compiler_error and compiler_error.strip())
-            or (runtime_error and runtime_error.strip())
-            or failed_test_details
-            or context.execution_evidence.has_evidence
-        )
-
-        if not has_evidence:
+        evidence = ResponseValidator.describe_evidence(compiler_error, runtime_error, failed_test_details)
+        if not evidence:
             return TutorResponse(
                 success=True,
                 is_fallback=True,
-                content="No execution error evidence was provided. Code cannot be evaluated for errors without compiler or test execution output.",
-                actionable_next_step="Run the code against the test suite to generate execution evidence.",
-                scaffold_level=context.scaffold_level,
-                pedagogical_strategy="Execution Requirement Invariant",
+                content="No execution error evidence was provided, so there is nothing to explain yet.",
+                actionable_next_step="Run the checks first, then ask about the error they report.",
+                scaffold_level=0,
+                pedagogical_strategy="Evidence required",
                 fallback_reason="No error evidence supplied",
             )
-
-        if not self.client.is_configured:
-            return ResponseValidator.get_fallback_error_explanation(
-                compiler_error=compiler_error,
-                runtime_error=runtime_error,
-                reason="Ollama is not configured on the backend.",
-            )
-
-        prompt = build_error_explanation_prompt(
-            context=context,
-            compiler_error=compiler_error,
-            runtime_error=runtime_error,
-            failed_test_details=failed_test_details,
-        )
-
         try:
-            result = await self.client.generate_content(
-                prompt=prompt,
+            text = await ask_model(
+                self.client,
+                build_error_explanation_prompt(context, compiler_error, runtime_error, failed_test_details),
                 system_instruction=SYSTEM_TEACHING_INSTRUCTION,
                 temperature=0.2,
                 max_output_tokens=400,
             )
-
-            if result["success"] and result["text"]:
-                return ResponseValidator.validate_and_format_error_explanation(result["text"])
-            else:
-                logger.warning(f"Ollama error explanation failed: {result.get('error')}. Using fallback.")
-                return ResponseValidator.get_fallback_error_explanation(
-                    compiler_error=compiler_error,
-                    runtime_error=runtime_error,
-                    reason=result.get("error", "LLM generation returned empty response"),
-                )
-
-        except Exception as exc:
-            logger.error(f"Unexpected error in ErrorExplainer: {exc}")
-            return ResponseValidator.get_fallback_error_explanation(
-                compiler_error=compiler_error,
-                runtime_error=runtime_error,
-                reason=str(exc),
-            )
+            return ResponseValidator.validate_and_format_error_explanation(text, evidence=evidence, context=context)
+        except (ModelUnavailable, UnusableReply) as exc:
+            logger.warning(f"Error explanation fallback: {exc}")
+            return ResponseValidator.get_fallback_error_explanation(evidence=evidence, reason=str(exc), context=context)
 
 
-# Singleton instance
 error_explainer = ErrorExplainer()
-

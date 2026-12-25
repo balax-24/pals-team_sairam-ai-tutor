@@ -7,6 +7,7 @@ from typing import List
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.content.assessment_items import TUTOR_PRACTICE_PREFIX
 from app.core.database import get_db
 from app.models.activity import Activity
 from app.models.prerequisite import Prerequisite
@@ -62,7 +63,12 @@ def get_course_topics(course_id: str, db: Session = Depends(get_db)):
             prereqs.setdefault(p.topic_id, []).append(pt.code)
 
     activities: dict[int, list[int]] = {}
-    for a in db.query(Activity).filter(Activity.is_active == True, Activity.topic_id.in_(list(topic_by_id) or [0])).all():  # noqa: E712
+    listed = db.query(Activity).filter(
+        Activity.is_active == True,  # noqa: E712
+        Activity.topic_id.in_(list(topic_by_id) or [0]),
+        Activity.slug.notlike(f"{TUTOR_PRACTICE_PREFIX}%"),
+    )
+    for a in listed.all():
         activities.setdefault(a.topic_id, []).append(a.id)
 
     items = [

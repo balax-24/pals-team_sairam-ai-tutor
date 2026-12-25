@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CaretDown, CircleNotch, Lightbulb } from '@phosphor-icons/react';
+import RichText from '../ui/RichText';
 import StampBadge from '../ui/StampBadge';
 
 const LADDER = [
@@ -36,7 +37,7 @@ export default function ScaffoldingPanel({ onRequestHint, loading = false, activ
       <ol className="space-y-2.5">
         {LADDER.map((step) => {
           const isSelected = selectedTier === step.level;
-          const matchesHint = activeHint && Number(activeHint.level) === step.level;
+          const matchesHint = activeHint && Number(activeHint.requested_level) === step.level;
 
           return (
             <li
@@ -82,18 +83,20 @@ export default function ScaffoldingPanel({ onRequestHint, loading = false, activ
                     </div>
                   ) : matchesHint ? (
                     <>
-                      <p className="text-xs text-ink whitespace-pre-line leading-relaxed">
-                        {activeHint.hint_text}
-                      </p>
-                      {activeHint.code_snippet && (
-                        <pre className="p-2.5 rounded-[4px] bg-editor-bg border-[1.5px] border-ink text-editor-ink font-mono text-[11px] overflow-x-auto leading-relaxed">
-                          <code>{activeHint.code_snippet}</code>
-                        </pre>
+                      {activeHint.level > 0 && activeHint.level < step.level && (
+                        <p className="text-xs text-ink-muted">
+                          Rung {activeHint.level} is open to you for now. {activeHint.level_reason}
+                        </p>
                       )}
+                      <div className="text-xs text-ink leading-relaxed break-words">
+                        <RichText text={activeHint.hint_text} />
+                      </div>
                       <p className="pt-2 hairline-t font-mono text-[10px] text-ink-muted">
-                        {activeHint.is_llm_generated
-                          ? 'AI-generated hint · not a grade'
-                          : 'Built-in tutoring guide'}
+                        {activeHint.level === 0
+                          ? 'No help given · this attempt counts as independent'
+                          : activeHint.is_llm_generated
+                            ? 'AI-generated hint · next attempt counts as assisted'
+                            : 'Built-in tutoring guide · next attempt counts as assisted'}
                       </p>
                     </>
                   ) : (

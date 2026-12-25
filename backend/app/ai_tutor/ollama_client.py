@@ -102,4 +102,19 @@ class OllamaClient:
             return self._fail("Ollama returned malformed JSON.")
 
 
+class ModelUnavailable(RuntimeError):
+    """The model could not produce text. Callers answer from the built-in templates."""
+
+
+async def ask_model(client: OllamaClient, prompt: str, **options: Any) -> str:
+    """Returns the model's text, or raises ModelUnavailable for every way the call can fail."""
+    try:
+        result = await client.generate_content(prompt=prompt, **options)
+    except Exception as exc:
+        raise ModelUnavailable(f"Ollama call failed: {exc}") from exc
+    if not result.get("success") or not result.get("text"):
+        raise ModelUnavailable(result.get("error") or "Ollama returned an empty response.")
+    return result["text"]
+
+
 ollama_client = OllamaClient()

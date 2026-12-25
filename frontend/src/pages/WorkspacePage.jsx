@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Terminal,
   CircleNotch,
+  Lightbulb,
   Eye,
   X,
 } from '@phosphor-icons/react';
@@ -83,6 +84,8 @@ export default function WorkspacePage() {
   const [scaffoldLoading, setScaffoldLoading] = useState(false);
   const [activeHint, setActiveHint] = useState(null);
   const [hintError, setHintError] = useState(null);
+  const [explaining, setExplaining] = useState(false);
+  const [explanation, setExplanation] = useState(null);
   const [error, setError] = useState(null);
   const [saveState, setSaveState] = useState('');
   const starterRef = useRef(null);
@@ -94,6 +97,7 @@ export default function WorkspacePage() {
       setError(null);
       setExecutionResult(null);
       setActiveHint(null);
+      setExplanation(null);
       try {
         const res = await curriculumService.getProblemDetail(pid);
         if (cancelled) return;
@@ -160,6 +164,7 @@ export default function WorkspacePage() {
 
   const handleRun = async () => {
     setExecuting(true);
+    setExplanation(null);
     setRunKey((k) => k + 1);
     try {
       const res = await executionService.runCode(payload());
@@ -173,6 +178,7 @@ export default function WorkspacePage() {
 
   const handleSubmit = async () => {
     setSubmitting(true);
+    setExplanation(null);
     setRunKey((k) => k + 1);
     try {
       const res = await executionService.submitCode(payload());
@@ -189,6 +195,9 @@ export default function WorkspacePage() {
     }
   };
 
+  // A failed request to our own server is not an error in the learner's code.
+  const serverResult = executionResult?.client_failure ? null : executionResult;
+
   const handleRequestHint = async (level) => {
     setScaffoldLoading(true);
     setHintError(null);
@@ -197,7 +206,8 @@ export default function WorkspacePage() {
         problemId: pid,
         currentCode: files[gradedKey],
         requestedLevel: level,
-        compilerError: executionResult?.compile_error || null,
+        compilerError: serverResult?.compile_error,
+        runtimeError: serverResult?.runtime_error,
         failingTestInput: executionResult?.test_case_results?.find((t) => !t.passed)?.input || null,
       });
       if (res.success) setActiveHint(res.data);
@@ -208,12 +218,34 @@ export default function WorkspacePage() {
     }
   };
 
+  const failedCheck = serverResult?.test_case_results?.find((t) => !t.passed);
+  const canExplain = Boolean(serverResult && !serverResult.is_passed && (serverResult.compile_error || serverResult.runtime_error || failedCheck));
+  const handleExplain = async () => {
+    setExplaining(true);
+    setHintError(null);
+    try {
+      const res = await tutoringService.explainError({
+        problemId: pid,
+        code: files[gradedKey],
+        compilerError: serverResult.compile_error,
+        runtimeError: serverResult.runtime_error,
+        failedCheck: failedCheck && { check: failedCheck.input, expected: failedCheck.expected_output, got: failedCheck.actual_output || 'nothing' },
+      });
+      setExplanation(res.data);
+    } catch (err) {
+      setHintError(err.message || 'The tutor is unavailable. Your work is unaffected.');
+    } finally {
+      setExplaining(false);
+    }
+  };
+
   const handleReset = () => {
     if (!starterRef.current) return;
     setFiles(starterRef.current.files);
     setDirty([]);
     setExecutionResult(null);
     setActiveHint(null);
+    setExplanation(null);
     clearDraft(pid);
     setSaveState('');
     setRunKey((k) => k + 1);
@@ -416,6 +448,28 @@ export default function WorkspacePage() {
           )}
 
           <TestResultsPanel result={executionResult} running={executing} submitting={submitting} />
+
+          {canExplain && !busy && (
+            <section aria-label="Error explanation" className="paper-slip p-5 space-y-3">
+              {explanation ? (
+                <>
+                  <div className="text-sm text-ink leading-relaxed break-words">
+                    <RichText text={explanation.content} />
+                  </div>
+                  <p className="pt-2 hairline-t font-mono text-[10px] text-ink-muted">
+                    {explanation.is_fallback ? 'Built-in tutoring guide' : 'AI-generated explanation'} · next attempt counts as assisted
+                  </p>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-ink-muted">Not sure what this result means?</p>
+                  <Button variant="secondary" size="sm" icon={Lightbulb} loading={explaining} onClick={handleExplain}>
+                    Explain this error
+                  </Button>
+                </div>
+              )}
+            </section>
+          )}
         </div>
 
         {/* Right column: Adaptive Tutor hint ladder */}

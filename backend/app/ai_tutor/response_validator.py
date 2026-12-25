@@ -1,109 +1,145 @@
 """
-Response Validation and Deterministic Fallbacks for Web and Mobile AI Tutoring.
-Validates LLM outputs against pedagogical guardrails and provides deterministic
-Web & Mobile fallbacks when external APIs are unavailable.
+Turns model text, or a built-in template, into a validated tutor response.
+All rule checks live in `guardrails`; this module applies them and adds the closing next step.
 """
 
 import json
 import re
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
+from app.ai_tutor import templates
+from app.ai_tutor.concepts import rule_engine
+from app.ai_tutor.guardrails import UnusableReply, check_grounding, remove_claims, withhold_solution
 from app.ai_tutor.schemas import (
     PracticeOption,
     PracticeQuestionItem,
     PracticeQuestionResponse,
+    TutorContext,
     TutorResponse,
 )
+from app.content.assessment_items import ASSESSMENT_ITEMS
 from app.core.logging import logger
-from app.intelligence.scaffolding import ScaffoldingLevel, WEB_MOBILE_SCAFFOLDS
+from app.intelligence.scaffolding import WEB_MOBILE_SCAFFOLDS, ScaffoldingLevel
+from ml_models.course_topics import COURSE_TAXONOMY
+
+CHOICE_FORMATS = ("mcq", "multi_select", "debugging", "scenario")
+# Accepts "Next step: ..." and a "### Next Step" heading followed by one paragraph.
+_NEXT_STEP_LINE = re.compile(
+    r"\n+[#*\s]*(?:next steps?|recommended action)[*\s]*(?::|-|\n)[*\s]*(?P<step>[^\n]+)\s*\Z", re.IGNORECASE
+)
+
+
+def _end_with_step(text: str, default_step: str) -> Tuple[str, str]:
+    """Every reply ends with exactly one next step, and the same step is returned as a field."""
+    match = _NEXT_STEP_LINE.search(text)
+    step = match["step"].strip(" *_") if match else default_step
+    body = text[: match.start()] if match else text
+    return f"{body.rstrip()}\n\nNext step: {step}", step
+
+
+def _codes(context: Optional[TutorContext]) -> List[str]:
+    if context is None:
+        return []
+    return list(dict.fromkeys([r["rule_code"] for r in context.detected_rules] + [f.rule_code for f in context.learner.findings]))
+
+
+def gives_answer_away(options: List[PracticeOption], key: str, question: str) -> bool:
+    """True when the words that set the right option apart are already in the question, and no wrong option's are."""
+    def words(text: str) -> set:
+        return set(re.findall(r"[\w-]+", text.lower()))
+
+    shared = set.intersection(*(words(o.text) for o in options))
+    asked = words(question)
+    shown = {o.id: bool(words(o.text) - shared) and words(o.text) - shared <= asked for o in options}
+    return shown[key] and sum(shown.values()) == 1
 
 
 class ResponseValidator:
-    """
-    Validates and sanitizes AI tutor outputs for Web and Mobile Application Development.
-    """
+    # ------------------------------------------------------------ hints
 
     @classmethod
     def validate_and_format_hint(
-        cls,
-        llm_text: str,
-        scaffold_level: int,
-        pedagogical_strategy: str,
+        cls, llm_text: str, scaffold_level: int, pedagogical_strategy: str, context: Optional[TutorContext] = None
     ) -> TutorResponse:
-        cleaned_text = llm_text.strip()
-
-        # Guard against full solution dumps on lower scaffolds (Level < 5)
-        if scaffold_level < 5 and len(cleaned_text.splitlines()) > 12 and "<!DOCTYPE html>" in cleaned_text:
-            logger.warning("LLM attempted to leak full HTML document on scaffold < 5; sanitizing.")
-            cleaned_text = re.sub(
-                r"<!DOCTYPE html>[\s\S]*?</html>",
-                "<!-- Complete HTML solution omitted to support active learning -->",
-                cleaned_text,
-                flags=re.IGNORECASE,
-            )
-
-        actionable_step = cls._extract_or_generate_actionable_step(cleaned_text, scaffold_level)
-        if actionable_step and actionable_step.lower() not in cleaned_text.lower():
-            cleaned_text += f"\n\nNext Step: {actionable_step}"
-
+        text = withhold_solution(
+            llm_text.strip(),
+            scaffold_level,
+            solution=context.reference_solution if context else "",
+            student_code=f"{context.starter_code}\n{context.current_code}" if context else "",
+        )
+        text = remove_claims(text)
+        check_grounding(text, _codes(context))
+        text, step = _end_with_step(text, templates.next_step(scaffold_level, context.learner.state if context else ""))
         return TutorResponse(
             success=True,
             is_fallback=False,
-            content=cleaned_text,
-            actionable_next_step=actionable_step,
+            content=text,
+            actionable_next_step=step,
             scaffold_level=scaffold_level,
             pedagogical_strategy=pedagogical_strategy,
-            fallback_reason=None,
         )
 
     @classmethod
     def get_fallback_hint(
-        cls,
-        scaffold_level: int,
-        reason: str = "Ollama unavailable",
+        cls, scaffold_level: int, reason: str = "Ollama unavailable", context: Optional[TutorContext] = None
     ) -> TutorResponse:
-        """Supplies a deterministic Web & Mobile hint from the 6-Level Scaffolding engine."""
-        level_enum = ScaffoldingLevel(min(max(scaffold_level, 0), 5))
-        scaffold = WEB_MOBILE_SCAFFOLDS.get(
-            level_enum, WEB_MOBILE_SCAFFOLDS[ScaffoldingLevel.L1_CONCEPTUAL_PROMPT]
-        )
-
-        content = scaffold["prompt"]
-        if scaffold.get("pseudocode"):
-            content += f"\n\nBlueprint:\n```\n{scaffold['pseudocode']}\n```"
-        if scaffold.get("code_template"):
-            content += f"\n\nWeb Starter Skeleton:\n```html\n{scaffold['code_template']}\n```"
-
-        actionable = cls._extract_or_generate_actionable_step(content, scaffold_level)
-
+        level = min(max(scaffold_level, 0), 5)
+        if context is None:
+            scaffold = WEB_MOBILE_SCAFFOLDS[ScaffoldingLevel(level)]
+            text, strategy, state = scaffold["prompt"], scaffold["intent"], ""
+        else:
+            state = context.learner.state
+            strategy = f"L{level}: {context.learner.strategy.name}"
+            text = templates.hint(
+                context.concept_id, level, context.learner, context.detected_rules, context.starter_code, context.reference_solution
+            )
+        text, step = _end_with_step(text, templates.next_step(level, state))
         return TutorResponse(
             success=True,
             is_fallback=True,
-            content=content,
-            actionable_next_step=actionable,
-            scaffold_level=scaffold_level,
-            pedagogical_strategy=scaffold["intent"],
+            content=text,
+            actionable_next_step=step,
+            scaffold_level=level,
+            pedagogical_strategy=strategy,
             fallback_reason=reason,
         )
 
+    # ------------------------------------------------------------ error explanations
+
+    @staticmethod
+    def describe_evidence(
+        compiler_error: Optional[str] = None,
+        runtime_error: Optional[str] = None,
+        failed_test: Optional[Dict[str, Any]] = None,
+    ) -> str:
+        parts = [e.strip() for e in (compiler_error, runtime_error) if e and e.strip()]
+        if failed_test:
+            parts.append("Failed check: " + ", ".join(f"{k} = {v}" for k, v in failed_test.items()))
+        return "\n".join(parts)[:800]
+
+    @staticmethod
+    def _evidence_header(evidence: str, rules: List[Dict[str, Any]]) -> str:
+        cited = "; ".join(f"{r['rule_code']} ({r['name']})" for r in rules[:3])
+        return f"What the checks reported: {evidence}\n" + (f"Matching rule: {cited}" if cited else "No known error rule matched this output.")
+
     @classmethod
     def validate_and_format_error_explanation(
-        cls,
-        llm_text: str,
+        cls, llm_text: str, evidence: str = "", context: Optional[TutorContext] = None
     ) -> TutorResponse:
-        cleaned_text = llm_text.strip()
-        actionable = "Inspect the highlighted HTML element, CSS rule, or JS line and re-test your change."
-        if "next step" not in cleaned_text.lower() and "try" not in cleaned_text.lower():
-            cleaned_text += f"\n\nRecommended Action: {actionable}"
-
+        text = withhold_solution(
+            llm_text.strip(),
+            2,
+            solution=context.reference_solution if context else "",
+            student_code=f"{context.starter_code}\n{context.current_code}" if context else "",
+        )
+        text = remove_claims(text)
+        check_grounding(text, _codes(context))
+        if evidence:
+            text = f"{cls._evidence_header(evidence, context.detected_rules if context else [])}\n\n{text}"
+        text, step = _end_with_step(text, "Go to the line or element named above, change that one thing, and run the checks again.")
         return TutorResponse(
-            success=True,
-            is_fallback=False,
-            content=cleaned_text,
-            actionable_next_step=actionable,
-            scaffold_level=2,
-            pedagogical_strategy="Web Error Diagnosis Guidance",
-            fallback_reason=None,
+            success=True, is_fallback=False, content=text, actionable_next_step=step, scaffold_level=2,
+            pedagogical_strategy="Error explanation",
         )
 
     @classmethod
@@ -112,191 +148,150 @@ class ResponseValidator:
         compiler_error: Optional[str] = None,
         runtime_error: Optional[str] = None,
         reason: str = "Ollama unavailable",
+        evidence: str = "",
+        context: Optional[TutorContext] = None,
     ) -> TutorResponse:
-        """Deterministic Web & Mobile error explanation fallback."""
-        err_msg = compiler_error or runtime_error or "Unknown validation or runtime discrepancy"
-        content = (
-            f"Observed Issue: {err_msg}\n\n"
-            "Diagnosis: In Web and Mobile applications, common causes include unclosed HTML tags, "
-            "missing `<label for='...'>` associations, Flexbox main/cross-axis mismatches, null DOM selectors, "
-            "or omitting `event.preventDefault()` on form submit handlers.\n\n"
-            "Actionable Step: Check the exact line or selector referenced in the error output and verify the element or state before re-running."
+        evidence = evidence or cls.describe_evidence(compiler_error, runtime_error) or "No error text was supplied."
+        rules = context.detected_rules if context else rule_engine.diagnose(code="", runtime_error=evidence)
+        rule = templates.rule_for(context.concept_id if context else "", rules)
+        if rule:
+            body = f"{rule['explanation']}\n\nWhat to look at: {rule['suggested_remedy']}"
+        else:
+            body = (
+                "Read the message from left to right: it usually names what went wrong first, then where. "
+                "Find that element, property or line in your code and compare it with what the task asks for."
+            )
+        text, step = _end_with_step(
+            f"{cls._evidence_header(evidence, rules)}\n\n{body}",
+            "Find the part of your code this points to, change that one thing, and run the checks again.",
+        )
+        return TutorResponse(
+            success=True, is_fallback=True, content=text, actionable_next_step=step, scaffold_level=2,
+            pedagogical_strategy="Error explanation", fallback_reason=reason,
         )
 
-        return TutorResponse(
-            success=True,
-            is_fallback=True,
-            content=content,
-            actionable_next_step="Verify your selector/attribute or guard against null DOM references before updating.",
-            scaffold_level=2,
-            pedagogical_strategy="Deterministic Web Error Remediation",
-            fallback_reason=reason,
-        )
+    # ------------------------------------------------------------ concepts
 
     @classmethod
     def validate_and_format_simplification(
-        cls,
-        llm_text: str,
-        concept_name: str,
+        cls, llm_text: str, concept_name: str, context: Optional[TutorContext] = None
     ) -> TutorResponse:
-        cleaned_text = llm_text.strip()
-        actionable = f"In your own words, how would you apply {concept_name} in a small HTML/CSS/JS page?"
-
+        text = remove_claims(withhold_solution(llm_text.strip(), 1, example_ok=True))
+        check_grounding(text, _codes(context))
+        text, step = _end_with_step(text, f"Explain {concept_name} back in your own words, then try it in a small example.")
         return TutorResponse(
-            success=True,
-            is_fallback=False,
-            content=cleaned_text,
-            actionable_next_step=actionable,
-            scaffold_level=1,
-            pedagogical_strategy="Analogical Scaffolding",
-            fallback_reason=None,
+            success=True, is_fallback=False, content=text, actionable_next_step=step, scaffold_level=1,
+            pedagogical_strategy="Analogy and short example",
         )
 
     @classmethod
     def get_fallback_simplification(
-        cls,
-        concept_name: str,
-        reason: str = "Ollama unavailable",
+        cls, concept_name: str, reason: str = "Ollama unavailable", context: Optional[TutorContext] = None
     ) -> TutorResponse:
-        """Deterministic Web & Mobile concept simplification fallback."""
-        content = (
-            f"Concept: {concept_name}\n\n"
-            "Real-World Analogy: Think of a web page like a building: HTML provides the structural rooms and labels, "
-            "CSS arranges the furniture and responsive layout (like Flexbox rows and columns), and JavaScript/DOM events "
-            "wire up light switches and doors so the page responds when a user clicks or submits a form.\n\n"
-            "Minimal Web Snippet:\n"
-            "```javascript\n"
-            "const form = document.querySelector('#signup-form');\n"
-            "form.addEventListener('submit', (event) => {\n"
-            "  event.preventDefault();\n"
-            "});\n"
-            "```"
+        context = context or TutorContext(student_id=0)
+        text, step = _end_with_step(
+            templates.simplification(context.concept_id, concept_name, context.learner),
+            "Answer the check question in one sentence, then change the example and see what happens.",
         )
         return TutorResponse(
-            success=True,
-            is_fallback=True,
-            content=content,
-            actionable_next_step="Try connecting a `<label>` and `<input>` or attaching a click/submit listener in a small snippet.",
-            scaffold_level=1,
-            pedagogical_strategy="Deterministic Analogical Explanation",
-            fallback_reason=reason,
+            success=True, is_fallback=True, content=text, actionable_next_step=step, scaffold_level=1,
+            pedagogical_strategy="Analogy and short example", fallback_reason=reason,
         )
 
-    @classmethod
-    def validate_and_format_practice_questions(
-        cls,
-        llm_text: str,
-        target_concept: str,
-    ) -> PracticeQuestionResponse:
-        cleaned = llm_text.strip()
-        cleaned = re.sub(r"^```(json)?\s*", "", cleaned, flags=re.MULTILINE)
-        cleaned = re.sub(r"\s*```$", "", cleaned, flags=re.MULTILINE)
-
-        try:
-            raw_data = json.loads(cleaned)
-            if isinstance(raw_data, dict):
-                if isinstance(raw_data.get("questions"), list):
-                    raw_data = raw_data["questions"]
-                elif isinstance(raw_data.get("items"), list):
-                    raw_data = raw_data["items"]
-                elif "prompt" in raw_data and isinstance(raw_data.get("options"), list):
-                    # Ollama's `format: "json"` mode frequently returns a single JSON object.
-                    raw_data = [raw_data]
-
-            if not isinstance(raw_data, list) or not raw_data:
-                raise ValueError("Expected a non-empty list of questions")
-
-            questions: List[PracticeQuestionItem] = []
-            for idx, item in enumerate(raw_data, start=1):
-                if not isinstance(item, dict):
-                    raise ValueError("Each question must be a JSON object")
-                opts = [
-                    PracticeOption(id=str(o["id"]), text=str(o["text"]))
-                    for o in item.get("options", [])
-                    if isinstance(o, dict) and "id" in o and "text" in o
-                ]
-                if not opts:
-                    raise ValueError("Question is missing valid options")
-                questions.append(
-                    PracticeQuestionItem(
-                        question_id=str(item.get("question_id") or f"PQ-{target_concept[:3].upper()}-{idx:02d}"),
-                        prompt=str(item.get("prompt", "Analyze the Web & Mobile code snippet:")),
-                        options=opts,
-                        correct_option_id=str(item.get("correct_option_id", opts[0].id)),
-                        explanation=str(item.get("explanation", "Correct based on Web standards.")),
-                        target_skill=str(item.get("target_skill", target_concept)),
-                        difficulty=str(item.get("difficulty", "Intermediate")),
-                        sample_code_snippet=item.get("sample_code_snippet"),
-                    )
-                )
-
-            return PracticeQuestionResponse(
-                success=True,
-                is_fallback=False,
-                target_concept=target_concept,
-                questions=questions,
-                fallback_reason=None,
-            )
-
-        except Exception as exc:
-            logger.warning(f"Failed to parse LLM practice question JSON: {exc}. Using deterministic fallback.")
-            return cls.get_fallback_practice_questions(target_concept, reason=f"JSON parse error: {str(exc)}")
-
-    @classmethod
-    def get_fallback_practice_questions(
-        cls,
-        target_concept: str,
-        reason: str = "Ollama unavailable",
-    ) -> PracticeQuestionResponse:
-        """Deterministic Web & Mobile practice question fallback."""
-        items = [
-            PracticeQuestionItem(
-                question_id="PQ-WEB-DET-01",
-                prompt="In CSS Flexbox with `flex-direction: column`, which property aligns items horizontally (along the cross axis)?",
-                options=[
-                    PracticeOption(id="A", text="justify-content"),
-                    PracticeOption(id="B", text="align-items"),
-                    PracticeOption(id="C", text="flex-wrap"),
-                    PracticeOption(id="D", text="text-align"),
-                ],
-                correct_option_id="B",
-                explanation="`justify-content` always aligns along the main axis (vertical in column mode), whereas `align-items` aligns along the cross axis (horizontal in column mode).",
-                target_skill="css_flexbox",
-                difficulty="Beginner",
-                sample_code_snippet=".card-list {\n  display: flex;\n  flex-direction: column;\n  /* Which property centers items horizontally? */\n}",
-            ),
-            PracticeQuestionItem(
-                question_id="PQ-WEB-DET-02",
-                prompt="Why should untrusted user input be rendered with `element.textContent` instead of `element.innerHTML`?",
-                options=[
-                    PracticeOption(id="A", text="textContent automatically converts JSON objects to arrays."),
-                    PracticeOption(id="B", text="textContent treats the value as plain text, preventing HTML injection / XSS."),
-                    PracticeOption(id="C", text="innerHTML only works inside <form> elements."),
-                    PracticeOption(id="D", text="textContent submits the form without calling preventDefault()."),
-                ],
-                correct_option_id="B",
-                explanation="`textContent` inserts plain text without parsing HTML tags, preventing cross-site scripting (XSS) when displaying user-supplied content.",
-                target_skill="dom_manipulation",
-                difficulty="Intermediate",
-                sample_code_snippet="banner.textContent = userMessage;",
-            ),
-        ]
-        return PracticeQuestionResponse(
-            success=True,
-            is_fallback=True,
-            target_concept=target_concept,
-            questions=items,
-            fallback_reason=reason,
-        )
+    # ------------------------------------------------------------ practice questions
 
     @staticmethod
-    def _extract_or_generate_actionable_step(text: str, level: int) -> str:
-        steps = {
-            0: "Implement the HTML, CSS, or JavaScript solution and run the validation checks.",
-            1: "Reflect on the web standard or layout/DOM behavior and describe your plan in a comment.",
-            2: "Inspect the targeted HTML attribute, CSS axis, selector, or event guard.",
-            3: "Implement step 2 of the blueprint in your HTML/CSS/JS code.",
-            4: "Fill in the TODO section marked inside the partial starter skeleton.",
-            5: "Test the worked solution with both valid and empty/invalid inputs to verify edge cases.",
-        }
-        return steps.get(level, steps[1])
+    def parse_practice_questions(llm_text: str, target_concept: str) -> List[PracticeQuestionItem]:
+        """
+        Keep only questions that can be graded. The answer key feeds the mastery estimate, so an item with a missing
+        or unknown key, or with repeated options, is dropped and never repaired by guessing.
+        """
+        cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", llm_text.strip())
+        try:
+            data = json.loads(cleaned)
+        except ValueError as exc:
+            raise UnusableReply(f"JSON parse error: {exc}") from exc
+        if isinstance(data, dict):
+            data = data.get("questions") or data.get("items") or ([data] if "prompt" in data else [])
+        if not isinstance(data, list):
+            raise UnusableReply("Expected a list of questions.")
+
+        questions: List[PracticeQuestionItem] = []
+        for item in data:
+            if not isinstance(item, dict) or not isinstance(item.get("options"), list):
+                continue
+            options = [
+                PracticeOption(id=str(o["id"]).strip(), text=str(o["text"]).strip())
+                for o in item["options"]
+                if isinstance(o, dict) and str(o.get("id") or "").strip() and str(o.get("text") or "").strip()
+            ]
+            ids = [o.id for o in options]
+            key = str(item.get("correct_option_id") or "").strip()
+            prompt = str(item.get("prompt") or "").strip()
+            distinct = len(set(ids)) == len(ids) and len({o.text.lower() for o in options}) == len(options)
+            snippet = item.get("sample_code_snippet")
+            if not prompt or len(options) < 2 or not distinct or key not in ids or gives_answer_away(options, key, f"{prompt}\n{snippet}"):
+                logger.warning("Dropped a generated practice question that could not be graded safely.")
+                continue
+            questions.append(
+                PracticeQuestionItem(
+                    question_id=str(item.get("question_id") or f"PQ-{target_concept[:3].upper()}-{len(questions) + 1:02d}"),
+                    prompt=prompt,
+                    options=options,
+                    correct_option_id=key,
+                    explanation=str(item.get("explanation") or "Compare each option with how the browser behaves."),
+                    target_skill=target_concept,
+                    difficulty=str(item.get("difficulty") or "Intermediate"),
+                    sample_code_snippet=snippet if isinstance(snippet, str) and snippet.strip() else None,
+                    source="tutor_model",
+                )
+            )
+        if not questions:
+            raise UnusableReply("No usable question in the model's reply.")
+        return questions
+
+    @classmethod
+    def validate_and_format_practice_questions(cls, llm_text: str, target_concept: str) -> PracticeQuestionResponse:
+        try:
+            questions = cls.parse_practice_questions(llm_text, target_concept)
+        except UnusableReply as exc:
+            return cls.get_fallback_practice_questions(target_concept, reason=str(exc))
+        return PracticeQuestionResponse(success=True, is_fallback=False, target_concept=target_concept, questions=questions)
+
+    @classmethod
+    def get_fallback_practice_questions(cls, target_concept: str, reason: str = "Ollama unavailable") -> PracticeQuestionResponse:
+        """Question-bank items without a database, so they carry their own key. Used for previews and tests."""
+        items = [
+            PracticeQuestionItem(
+                question_id=q["slug"],
+                title=q["title"],
+                prompt=q["prompt"],
+                options=[PracticeOption(id=o["id"].upper(), text=o["text"]) for o in q["options"]],
+                correct_option_id=",".join(c.upper() for c in q["correct"]),
+                explanation=q["explanation"],
+                target_skill=q["topic_code"],
+                difficulty=q["difficulty"],
+                format=q["format"],
+                multi=q["format"] == "multi_select",
+            )
+            for concept in related_concepts(target_concept)
+            for q in ASSESSMENT_ITEMS
+            if q["topic_code"] == concept and q["format"] in CHOICE_FORMATS
+        ]
+        return PracticeQuestionResponse(
+            success=True, is_fallback=True, target_concept=target_concept, questions=items[:5], fallback_reason=reason
+        )
+
+
+def related_concepts(concept_id: str) -> List[str]:
+    """The concept, then its prerequisites (nearest first), then concepts that build on it, then the rest."""
+    every = COURSE_TAXONOMY.list_ids()
+    order, queue = [], [concept_id]
+    while queue:
+        current = queue.pop(0)
+        if current in order or current not in every:
+            continue
+        order.append(current)
+        queue += COURSE_TAXONOMY.get(current).prerequisites
+    order += [c for c in every if c not in order and concept_id in COURSE_TAXONOMY.get(c).prerequisites]
+    return order + [c for c in every if c not in order]

@@ -11,6 +11,7 @@ from typing import Optional, Tuple
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.ai_tutor.learner_policy import assistance_for_attempt
 from app.content.assessment_items import QUESTION_FORMATS
 from app.core.config import settings
 from app.core.auth import get_auth_learner_id, resolve_learner
@@ -81,14 +82,15 @@ def submit_answer(payload: AnswerRequest, db: Session = Depends(get_db), auth_id
 
     is_correct, score = grade(spec, payload.selected, payload.text)
 
+    was_assisted, help_level = assistance_for_attempt(db, payload.learner_id, activity)
     attempt = Attempt(
         assessment_id=session.assessment_id if session else None,
         student_id=payload.learner_id,
         activity_id=activity.id,
         is_correct=is_correct,
         score=score,
-        was_assisted=False,
-        scaffolding_level_accessed=0,
+        was_assisted=was_assisted,
+        scaffolding_level_accessed=help_level,
         started_at=now,
         completed_at=now,
     )
@@ -99,7 +101,7 @@ def submit_answer(payload: AnswerRequest, db: Session = Depends(get_db), auth_id
         student_id=payload.learner_id,
         topic_id=activity.topic_id,
         is_correct=is_correct,
-        was_assisted=False,
+        was_assisted=was_assisted,
         evidence_type="conceptual",
     )
     if session:

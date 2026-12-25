@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
+from app.ai_tutor.observations import TutorObservation, observe
 from app.core.config import settings
 from app.core.database import get_db
 from app.content.assessment_items import QUESTION_FORMATS
@@ -119,6 +120,14 @@ def student_report(learner_id: int, db: Session = Depends(get_db)):
     if not db.get(Student, learner_id):
         raise ResourceNotFoundException("Student", learner_id)
     return success_response(data=build_report(db, learner_id), message="Report generated")
+
+
+@router.get("/tutor-observations", response_model=ApiResponse[list[TutorObservation]], summary="Concepts learners keep asking the tutor about")
+def tutor_observations(days: int = 14, db: Session = Depends(get_db)):
+    students = db.query(Student.id).filter(Student.is_active == True).order_by(Student.id).all()  # noqa: E712
+    rows = [o for (sid,) in students for o in observe(db, sid, min(max(days, 1), 90))]
+    rows.sort(key=lambda o: (not o.repeated_requests, -o.help_requests))
+    return success_response(data=rows, message=f"{sum(o.repeated_requests for o in rows)} repeated request(s)")
 
 
 @router.post("/students/{learner_id}/reviews", response_model=ApiResponse[dict], summary="Confirm or dismiss an automated finding")

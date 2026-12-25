@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3.2"
     OLLAMA_TIMEOUT_SECONDS: float = 60.0
+    # Practice answers change mastery, so questions written by the model stay off until someone can review them.
+    TUTOR_AI_PRACTICE: bool = False
 
     # External Integration: Optional Isolated Web/JS Runner
     WEB_RUNNER_URL: str = ""

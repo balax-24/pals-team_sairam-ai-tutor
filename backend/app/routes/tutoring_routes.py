@@ -4,8 +4,8 @@ Integrates the Ollama-based AI Tutoring infrastructure with progressive scaffold
 Web/Mobile misconception diagnosis backed by `ml_models`.
 """
 
-from typing import Any, Dict, Optional
-from fastapi import APIRouter, Depends
+from typing import Any, Dict, List, Optional
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.ai_tutor import (
@@ -17,13 +17,11 @@ from app.ai_tutor import (
     TutorResponse,
     tutor_orchestrator,
 )
+from app.ai_tutor.observations import TutorObservation, observe
 from app.content.web_misconceptions import get_default_web_rules
 from app.core.auth import get_auth_learner_id, resolve_learner
 from app.core.database import get_db
 from app.intelligence.misconception_engine import MisconceptionEngine
-from app.intelligence.scaffolding import ProgressiveScaffoldingEngine
-from app.models.activity import Activity
-from app.models.intervention import Intervention
 from app.schemas.intelligence import (
     DiagnosisRequest,
     DiagnosisResponse,
@@ -31,7 +29,6 @@ from app.schemas.intelligence import (
     ScaffoldingHintResponse,
     ScaffoldingRequest,
 )
-from app.utilities.exceptions import ResourceNotFoundException
 from app.utilities.response import ApiResponse, success_response
 
 router = APIRouter()
@@ -133,54 +130,42 @@ async def get_scaffolding_hint(
     auth_id: Optional[int] = Depends(get_auth_learner_id),
 ):
     payload.learner_id = resolve_learner(auth_id, payload.learner_id)
-    """Backwards-compatible endpoint for progressive hints (Tiers 1-4)."""
-    activity_obj = db.query(Activity).filter(Activity.id == payload.problem_id).first()
-    if not activity_obj:
-        raise ResourceNotFoundException("Activity", payload.problem_id)
-
-    tier = payload.requested_level or 1
-
-    fallback_templates = {
-        "tier_1": f"Reflect on the core web concepts behind {activity_obj.title}. Are your HTML elements, CSS layout properties, or DOM selectors aligned?",
-        "tier_2": "Implementation blueprint: 1. Verify HTML semantics and labels/names. 2. Select DOM nodes safely. 3. Handle events with preventDefault() and update textContent.",
-        "tier_3": "State Trace: On form submit, call event.preventDefault(), trim input.value, check validity, and set errorEl.textContent on failure.",
-        "tier_4": (
-            "Skeleton check:\n"
-            "```javascript\n"
-            "form.addEventListener('submit', (event) => {\n"
-            "  event.preventDefault();\n"
-            "  // TODO: validate and update status.textContent\n"
-            "});\n"
-            "```"
+    """Older shape of `/hint`. It follows the same level rules, so it cannot be used to skip levels."""
+    hint = await tutor_orchestrator.provide_scaffolded_hint(
+        request=HintRequest(
+            student_id=payload.learner_id,
+            activity_id=payload.problem_id,
+            scaffold_level=payload.requested_level,
+            current_code=payload.current_code,
+            compiler_error=payload.compiler_error,
+            failing_input=payload.failing_test_input,
         ),
-    }
-
-    hint_data = await ProgressiveScaffoldingEngine.get_scaffolding_hint(
-        tier=tier,
-        problem_title=activity_obj.title,
-        problem_description=activity_obj.description_md,
-        student_code=payload.current_code,
-        fallback_content=fallback_templates,
-        error_context=payload.compiler_error or payload.failing_test_input,
+        db=db,
     )
-
-    log = Intervention(
-        student_id=payload.learner_id,
-        topic_id=activity_obj.topic_id,
-        activity_id=activity_obj.id,
-        intervention_type=hint_data["pedagogical_strategy"][:60],
-        scaffolding_tier=hint_data["level"],
-        trigger_reason="Student Requested Scaffold",
-        hint_content=hint_data["hint_text"],
-        is_llm_generated=hint_data.get("is_llm_generated", False),
-    )
-    db.add(log)
-    db.commit()
-
     return success_response(
-        data=ScaffoldingHintResponse(**hint_data),
-        message=f"Tier {tier} hint generated",
+        data=ScaffoldingHintResponse(
+            level=hint.scaffold_level,
+            title=f"Level {hint.scaffold_level} hint",
+            hint_text=hint.content,
+            is_llm_generated=not hint.is_fallback,
+            pedagogical_strategy=hint.pedagogical_strategy,
+        ),
+        message=f"Level {hint.scaffold_level} hint generated",
     )
+
+
+# ==========================================
+# Tutor observations (GB-05, proposed format)
+# ==========================================
+@router.get("/observations", response_model=ApiResponse[List[TutorObservation]], summary="Concepts the learner keeps asking about")
+def get_observations(
+    student_id: Optional[int] = None,
+    days: int = Query(default=14, ge=1, le=90),
+    db: Session = Depends(get_db),
+    auth_id: Optional[int] = Depends(get_auth_learner_id),
+):
+    data = observe(db, resolve_learner(auth_id, student_id), days)
+    return success_response(data=data, message=f"{len(data)} concept(s) with tutor help in the last {days} day(s)")
 
 
 # ==========================================

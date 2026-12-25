@@ -4,6 +4,7 @@ import {
   BookOpen,
   Code,
   ListChecks,
+  ChalkboardTeacher,
   FileText,
   ChartBar,
   Users,
@@ -19,6 +20,7 @@ import { LogoMark } from '../ui/Doodles';
 const PRIMARY = [
   { to: '/', label: 'Course', icon: BookOpen, end: true },
   { to: '/workspace/1', label: 'Code Lab', icon: Code, match: '/workspace' },
+  { to: '/tutor', label: 'Tutor', icon: ChalkboardTeacher },
   { to: '/quiz', label: 'Quick Check', icon: ListChecks },
   { to: '/report', label: 'Report', icon: FileText },
   { to: '/analytics', label: 'Progress', icon: ChartBar },
@@ -181,7 +183,7 @@ export default function Navbar() {
       {/* Mobile bottom notebook tab bar */}
       <nav
         aria-label="Main (mobile)"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-card ink-rule-t grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-card ink-rule-t grid grid-cols-6 pb-[env(safe-area-inset-bottom)]"
       >
         {PRIMARY.map((item) => {
           const active = isActive(item);

@@ -1,69 +1,44 @@
 """
-Hint Generation Interface for AI Tutoring.
-Generates scaffold-aligned, Socratic hints (L1-L5) with strictly one actionable step.
-Respects active scaffolding level and never reveals complete solutions prematurely.
+Hint generation (FR-01, FR-05, FR-06).
+The level has already been capped by `learner_policy`; this module only words the help for that level.
 """
 
 from typing import Optional
-from app.ai_tutor.schemas import TutorContext, TutorResponse
-from app.ai_tutor.ollama_client import ollama_client, OllamaClient
+
+from app.ai_tutor.guardrails import UnusableReply
+from app.ai_tutor.ollama_client import ModelUnavailable, OllamaClient, ask_model, ollama_client
 from app.ai_tutor.prompt_templates import SYSTEM_TEACHING_INSTRUCTION, build_hint_prompt
 from app.ai_tutor.response_validator import ResponseValidator
+from app.ai_tutor.schemas import TutorContext, TutorResponse
 from app.core.logging import logger
 
 
 class HintGenerator:
-    """
-    Produces progressive hints respecting student cognitive mastery
-    and assigned scaffolding levels.
-    """
-
     def __init__(self, client: Optional[OllamaClient] = None):
         self.client = client or ollama_client
 
     async def generate_hint(self, context: TutorContext) -> TutorResponse:
-        """
-        Generates an adaptive hint. If Ollama is unconfigured or encounters an error,
-        delivers a deterministic curriculum fallback with zero interruption.
-        """
-        if not self.client.is_configured:
-            return ResponseValidator.get_fallback_hint(
-                scaffold_level=context.scaffold_level,
-                reason="Ollama is not configured on the server.",
-            )
-
+        level = context.scaffold_level
         prompt = build_hint_prompt(context)
-
+        if level == 5 and context.reference_solution:
+            prompt += f"\n\nREFERENCE SOLUTION TO ANNOTATE:\n```\n{context.reference_solution}\n```"
         try:
-            result = await self.client.generate_content(
-                prompt=prompt,
+            text = await ask_model(
+                self.client,
+                prompt,
                 system_instruction=SYSTEM_TEACHING_INSTRUCTION,
                 temperature=0.3,
-                max_output_tokens=350,
+                max_output_tokens=700 if level >= 4 else 350,
             )
-
-            if result["success"] and result["text"]:
-                strategy = f"Tier {context.scaffold_level} Socratic Guidance"
-                return ResponseValidator.validate_and_format_hint(
-                    llm_text=result["text"],
-                    scaffold_level=context.scaffold_level,
-                    pedagogical_strategy=strategy,
-                )
-            else:
-                logger.warning(f"Ollama hint generation failed: {result.get('error')}. Using fallback.")
-                return ResponseValidator.get_fallback_hint(
-                    scaffold_level=context.scaffold_level,
-                    reason=result.get("error", "LLM generation returned empty response"),
-                )
-
-        except Exception as exc:
-            logger.error(f"Unexpected exception in HintGenerator: {exc}")
-            return ResponseValidator.get_fallback_hint(
-                scaffold_level=context.scaffold_level,
-                reason=str(exc),
+            return ResponseValidator.validate_and_format_hint(
+                llm_text=text,
+                scaffold_level=level,
+                pedagogical_strategy=f"L{level}: {context.learner.strategy.name}",
+                context=context,
             )
+        except (ModelUnavailable, UnusableReply) as exc:
+            logger.warning(f"Hint fallback: {exc}")
+            return ResponseValidator.get_fallback_hint(scaffold_level=level, reason=str(exc), context=context)
 
 
-# Singleton instance
 hint_generator = HintGenerator()
-
