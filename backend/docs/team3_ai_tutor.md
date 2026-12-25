@@ -14,7 +14,7 @@ Built on Team 2's `CM` branch (commit `268d59eb`). Tests: `backend/tests/test_te
 | With the model off, every endpoint answers with `is_fallback: true` | Done |
 | Explanations cite the real error or rule code | Done. A reply naming an undetected rule is rejected |
 | No endpoint returns another student's data | Done (401 and 403 tested) |
-| Existing tests still pass | Done: 207 existing and 86 new |
+| Existing tests still pass | Done: 207 existing and 88 new |
 
 Checked by hand with one real local model, `deephat` (7B): replies took about 7 to 30 seconds. The mistakes it made are now test cases. `llama3.2` has not been tried. To choose a model, set `OLLAMA_MODEL` in `backend/.env`.
 
@@ -38,4 +38,4 @@ Checked by hand with one real local model, `deephat` (7B): replies took about 7 
 2. **Level after the first failed attempt.** Section 8 and `intervention.py` say L0, but `/execution/submit` recommends tier 1. We allow L1. Is that right?
 3. **States.** The report returns `NEEDS_ATTENTION`, which is not in section 8. We treat it, and any mastery below 0.50, as `KNOWLEDGE_GAP`. Is that right?
 4. **Practice sets** are logged at L0, because a question alone gives no help, so their answers count as independent. Is that right?
-5. **Model-written questions** are switched off, so FR-04 is met from the reviewed bank only. In our trial all four gave their answer away, and one had two correct options, which code cannot spot. Who will review new questions, so this can be switched on?
+5. **Model-written questions** are switched off, so FR-04 is met from the reviewed bank only. In our trial all four gave their answer away, and one had two correct options, which code cannot spot. Who will review new questions, so this can be switched on? There are also 24 draft questions in `backend/app/content/practice_drafts.py`, two for each of the 12 concepts that have none. Learners see one only after a reviewer puts their name in its `reviewed_by` field.

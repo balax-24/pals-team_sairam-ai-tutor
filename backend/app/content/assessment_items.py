@@ -7,6 +7,7 @@ This is a small starter set; instructors should review and extend it.
 import json
 from sqlalchemy.orm import Session
 
+from app.content.practice_drafts import approved_drafts
 from app.core.logging import logger
 from app.models.activity import Activity
 from app.models.topic import Topic
@@ -266,7 +267,7 @@ def seed_assessment_items(db: Session) -> int:
     """Idempotently adds question-bank activities (by slug). Safe on existing databases."""
     added = 0
     topics = {t.code: t for t in db.query(Topic).all()}
-    for item in ASSESSMENT_ITEMS:
+    for item in ASSESSMENT_ITEMS + approved_drafts():
         topic = topics.get(item["topic_code"])
         if topic is None or db.query(Activity).filter(Activity.slug == item["slug"]).first():
             continue

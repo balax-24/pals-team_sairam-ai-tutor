@@ -17,6 +17,7 @@ from app.ai_tutor.prompt_templates import build_error_explanation_prompt, build_
 from app.ai_tutor.response_validator import gives_answer_away
 from app.ai_tutor.schemas import PracticeOption, TutorContext
 from app.content.assessment_items import TUTOR_PRACTICE_PREFIX, seed_assessment_items
+from app.content.practice_drafts import PRACTICE_DRAFTS
 from app.content.seed_data import seed_initial_content
 from app.content.sql_activities import seed_sql_activities
 from app.core.config import settings
@@ -430,6 +431,28 @@ def test_generated_question_with_an_unsafe_key_is_never_used(client, course, mod
 def test_question_that_shows_its_own_answer_is_spotted(snippet, texts, given_away):
     options = [PracticeOption(id=str(i), text=t) for i, t in enumerate(texts)]
     assert gives_answer_away(options, "0", f"Which one is it?\n{snippet}") is given_away
+
+
+def test_drafts_are_well_formed_and_cover_every_concept_without_questions():
+    covered = {q["topic_code"] for q in PRACTICE_DRAFTS}
+    assert covered == set(COURSE_TAXONOMY.list_ids()) - set(MVP_CONCEPT_IDS)
+    assert len({q["slug"] for q in PRACTICE_DRAFTS}) == len(PRACTICE_DRAFTS) == 24
+    for q in PRACTICE_DRAFTS:
+        options = [PracticeOption(**o) for o in q["options"]]
+        assert len({o.text for o in options}) == 4 and q["correct"][0] in {o.id for o in options}
+        assert not gives_answer_away(options, q["correct"][0], q["prompt"]), q["slug"]
+
+
+def test_a_draft_reaches_learners_only_after_a_reviewer_signs_it(client, course, monkeypatch):
+    draft = next(q for q in PRACTICE_DRAFTS if q["topic_code"] == "databases_sql")
+    monkeypatch.setitem(draft, "reviewed_by", "")
+    seed_assessment_items(course)
+    assert course.query(Activity).filter(Activity.slug == draft["slug"]).count() == 0
+
+    monkeypatch.setitem(draft, "reviewed_by", "A Reviewer")
+    seed_assessment_items(course)
+    q = tutor(client, "practice-questions", target_concept="databases_sql")["questions"][0]
+    assert q["question_id"] == draft["slug"] and q["target_skill"] == "databases_sql"
 
 
 def test_practice_follows_next_priorities(client, course):
