@@ -14,14 +14,17 @@ Built on Team 2's `CM` branch (commit `268d59eb`). Tests: `backend/tests/test_te
 | With the model off, every endpoint answers with `is_fallback: true` | Done |
 | Explanations cite the real error or rule code | Done. A reply naming an undetected rule is rejected |
 | No endpoint returns another student's data | Done (401 and 403 tested) |
-| Existing tests still pass | Done: 207 existing and 88 new |
+| Existing tests still pass | Done: 207 existing and 121 new |
 
 Checked by hand with one real local model, `deephat` (7B): replies took about 7 to 30 seconds. The mistakes it made are now test cases. `llama3.2` has not been tried. To choose a model, set `OLLAMA_MODEL` in `backend/.env`.
+
+**Facts can still be wrong.** The guardrails check rules, not facts. In chat, `deephat` first claimed that `getElementById` needs a `#`. Every prompt now carries the correct course notes for the concept. That fixed most answers, but the model still sometimes contradicts itself, so in concept chats the app also shows the matching course note word for word under the AI reply. Replies are labelled "may contain mistakes". A larger model would be the real fix.
 
 ## How it behaves
 
 - **Level.** The learner may ask for any level, but receives at most what Team 2's selector (`app/intelligence/intervention.py`) allows. Before the first submission that is L0, and nothing is shown or logged.
 - **Assisted.** Help on a task counts until that task is solved. Help on a concept counts until the learner next gets something on that concept right.
+- **Chat.** `POST /tutoring/chat` answers follow-up questions about a concept or a coding task, and `GET /tutoring/chat` returns the latest conversation. Task chats follow the task's help level. Replies are checked together with earlier help, so a solution cannot be collected in pieces, and general chat cannot solve a task the learner has not finished. Each turn is stored in the shared `interaction_events` table, and each reply that gives help also goes in the intervention log.
 - **Practice.** Each question is a stored activity answered through `POST /attempts`. The answer key is never sent to the browser. Only Team 2's reviewed question bank is used. Setting `TUTOR_AI_PRACTICE=True` lets the model write questions, which stay hidden from the course catalogue.
 - **Observations (GB-05, proposal).** `GET /tutoring/observations` and `GET /faculty/tutor-observations` list concepts a learner has asked about three or more times in 14 days without solving one since.
 
@@ -30,6 +33,7 @@ Checked by hand with one real local model, `deephat` (7B): replies took about 7 
 - `execution_routes.py`, `assessment_routes.py`: both now use one shared function to decide whether an attempt was assisted.
 - `problem_routes.py`, `course_routes.py`: hide model-written practice questions.
 - `faculty_routes.py`: one new read-only endpoint.
+- `core/config.py`: `backend/.env` is now read wherever the server is started from.
 - `/tutoring/scaffold`: now follows the same level rules as `/tutoring/hint`.
 
 ## Questions for Team 2

@@ -12,6 +12,7 @@ from app.ai_tutor.learner_state_bridge import LearnerStateBridge, learner_state_
 from app.ai_tutor.schemas import CodeExecutionEvidence, TutorContext
 from app.core.logging import logger
 from app.models.activity import Activity
+from app.models.attempt import Attempt
 from app.models.topic import Topic
 
 
@@ -84,6 +85,16 @@ class ContextRetriever:
         if concept is not None:
             detected.sort(key=lambda rule: rule["concept_id"] != concept.concept_id)  # most relevant rule first
         activity = concept.activity if concept else None
+        open_tasks = []
+        if db is not None and concept is not None and activity is None and concept.topic_id is not None:
+            solved = {
+                a for (a,) in db.query(Attempt.activity_id).filter(Attempt.student_id == student_id, Attempt.is_correct == True)  # noqa: E712
+            }
+            open_tasks = [
+                (a.solution_reference, a.starter_template or "")
+                for a in db.query(Activity).filter(Activity.topic_id == concept.topic_id, Activity.solution_reference.isnot(None))
+                if a.id not in solved
+            ]
 
         return TutorContext(
             student_id=student_id,
@@ -104,6 +115,7 @@ class ContextRetriever:
             detected_rules=detected,
             learner=learner,
             starter_code=(activity.starter_template or "") if activity else "",
+            open_tasks=open_tasks,
             reference_solution=(activity.solution_reference or "") if activity else "",
         )
 

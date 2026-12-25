@@ -18,6 +18,7 @@ import CodeEditor from '../components/workspace/CodeEditor';
 import PreviewFrame from '../components/workspace/PreviewFrame';
 import ScaffoldingPanel from '../components/workspace/ScaffoldingPanel';
 import TestResultsPanel from '../components/workspace/TestResultsPanel';
+import TutorChat from '../components/tutor/TutorChat';
 import Button from '../components/ui/Button';
 import StampBadge from '../components/ui/StampBadge';
 import Toast from '../components/ui/Toast';
@@ -470,6 +471,8 @@ export default function WorkspacePage() {
               )}
             </section>
           )}
+
+          <TutorChat key={pid} activityId={pid} getCode={() => files[gradedKey]} />
         </div>
 
         {/* Right column: Adaptive Tutor hint ladder */}

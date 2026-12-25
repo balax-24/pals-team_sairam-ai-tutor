@@ -53,10 +53,30 @@ export const tutoringService = {
     );
   },
 
-  async simplifyConcept({ learnerId = currentLearnerId(), concept, question }) {
+  /** One chat message. The server keeps the conversation and returns its id in `metadata`. */
+  async chat({ learnerId = currentLearnerId(), message, conversationId, activityId, concept, code }) {
+    return await apiClient.post(
+      '/tutoring/chat',
+      {
+        student_id: learnerId,
+        message,
+        conversation_id: conversationId || null,
+        activity_id: activityId || null,
+        concept: concept || null,
+        current_code: code || '',
+      },
+      SLOW
+    );
+  },
+
+  async latestChat({ learnerId = currentLearnerId(), activityId }) {
+    return await apiClient.get('/tutoring/chat', { params: { student_id: learnerId, activity_id: activityId || undefined } });
+  },
+
+  async simplifyConcept({ learnerId = currentLearnerId(), concept }) {
     return await apiClient.post(
       '/tutoring/simplify-concept',
-      { student_id: learnerId, concept_name: concept, student_question: question || null },
+      { student_id: learnerId, concept_name: concept },
       SLOW
     );
   },

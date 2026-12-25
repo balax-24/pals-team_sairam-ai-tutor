@@ -17,6 +17,7 @@ from app.ai_tutor import (
     TutorResponse,
     tutor_orchestrator,
 )
+from app.ai_tutor.schemas import ChatConversation, ChatRequest
 from app.ai_tutor.observations import TutorObservation, observe
 from app.content.web_misconceptions import get_default_web_rules
 from app.core.auth import get_auth_learner_id, resolve_learner
@@ -152,6 +153,26 @@ async def get_scaffolding_hint(
         ),
         message=f"Level {hint.scaffold_level} hint generated",
     )
+
+
+# ==========================================
+# Tutor chat
+# ==========================================
+@router.post("/chat", response_model=ApiResponse[TutorResponse], summary="Ask the tutor a follow-up question")
+async def chat(payload: ChatRequest, db: Session = Depends(get_db), auth_id: Optional[int] = Depends(get_auth_learner_id)):
+    payload.student_id = resolve_learner(auth_id, payload.student_id)
+    return success_response(data=await tutor_orchestrator.answer_chat(payload, db), message="Tutor replied")
+
+
+@router.get("/chat", response_model=ApiResponse[ChatConversation], summary="The learner's latest conversation")
+def latest_chat(
+    student_id: Optional[int] = None,
+    activity_id: Optional[int] = None,
+    db: Session = Depends(get_db),
+    auth_id: Optional[int] = Depends(get_auth_learner_id),
+):
+    data = tutor_orchestrator.latest_conversation(db, resolve_learner(auth_id, student_id), activity_id)
+    return success_response(data=data, message=f"{len(data.turns)} turn(s)")
 
 
 # ==========================================

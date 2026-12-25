@@ -39,7 +39,7 @@ _TEXT_PATTERNS = (
     ("pwa_fundamentals", r"\bpwa\b|progressive web|service worker|manifest"),
     ("testing_debugging", r"testing|debug|unit test|breakpoints"),
     ("js_control_flow_arrays", r"\bloops?\b|\barrays?\b|\.map\(|\.filter\(|\.reduce\(|control flow|conditional"),
-    ("js_variables_functions", r"\bvariables?\b|\bfunctions?\b|\bscope\b|\blet\b|\bconst\b|closure|=>|typeof"),
+    ("js_variables_functions", r"\bvariables?\b|\bfunctions?\b|\bscope\b|\blet\b(?! (?:me|us)\b)|\bconst\b|closure|=>|typeof"),
     ("html_semantics", r"semantic|doctype|\bheadings?\b|<(main|nav|section|article|img|h[1-6])\b|\balt\b"),
 )
 
@@ -68,6 +68,19 @@ def match_concept(text: str) -> Optional[str]:
         if concept.display_name.lower() == cleaned:
             return concept.concept_id
     return next((cid for cid, pattern in _TEXT_PATTERNS if re.search(pattern, cleaned)), None)
+
+
+# Words that clearly name a concept. Everyday words such as "function" or "form" do not change the subject of a chat.
+_CLEAR_CHANGE = {
+    "form_validation", "css_grid_responsive", "css_flexbox", "responsive_design", "css_box_model_selectors", "event_handling",
+    "dom_manipulation", "async_js_rest_apis", "browser_apis", "databases_sql", "web_security_basics", "pwa_fundamentals",
+}
+
+
+def concept_of_message(message: str, current: Optional[str]) -> Optional[str]:
+    """The concept a chat message is about, staying on the current one unless another is clearly named."""
+    found = match_concept(message)
+    return found if current is None or found in _CLEAR_CHANGE else current
 
 
 def resolve_concept(

@@ -3,6 +3,7 @@ import { ChalkboardTeacher, Lightbulb, PencilLine } from '@phosphor-icons/react'
 import { curriculumService } from '../services/curriculumService';
 import { tutoringService } from '../services/tutoringService';
 import QuestionView from '../components/assessment/QuestionView';
+import TutorChat from '../components/tutor/TutorChat';
 import Button from '../components/ui/Button';
 import PageHeader from '../components/ui/PageHeader';
 import RichText from '../components/ui/RichText';
@@ -19,7 +20,6 @@ const asProblem = (q) => ({
 export default function TutorPage() {
   const [topics, setTopics] = useState([]);
   const [concept, setConcept] = useState('');
-  const [question, setQuestion] = useState('');
   const [lesson, setLesson] = useState(null);
   const [practice, setPractice] = useState(null);
   const [busy, setBusy] = useState(null);
@@ -46,7 +46,7 @@ export default function TutorPage() {
 
   const explain = (e) => {
     e.preventDefault();
-    run('explain', () => tutoringService.simplifyConcept({ concept, question: question.trim() }), setLesson);
+    run('explain', () => tutoringService.simplifyConcept({ concept }), setLesson);
   };
   const practise = () => run('practice', () => tutoringService.practiceQuestions({ concept }), setPractice);
 
@@ -56,7 +56,7 @@ export default function TutorPage() {
         icon={ChalkboardTeacher}
         title="Tutor"
         meta="Explains and practises with you · never grades"
-        description="Pick a concept to have it explained, or practise what your report says to work on next."
+        description="Ask a question, have a concept explained, or practise what your report says to work on next."
       />
 
       <form onSubmit={explain} className="paper-slip p-5 sm:p-6 space-y-4">
@@ -67,23 +67,13 @@ export default function TutorPage() {
             onChange={(e) => setConcept(e.target.value)}
             className="block w-full px-3 py-2 text-[15px] bg-paper-card border-[1.5px] border-ink rounded-[var(--radius-card)]"
           >
-            <option value="">My next priorities (practice only)</option>
+            <option value="">No concept chosen</option>
             {topics.map((t) => (
               <option key={t.id} value={t.code}>
                 {t.name}
               </option>
             ))}
           </select>
-        </label>
-        <label className="block text-sm font-medium text-ink space-y-1.5">
-          <span>What is confusing you? (optional)</span>
-          <textarea
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            maxLength={1000}
-            rows={2}
-            className="block w-full px-3 py-2 text-[15px] bg-paper-card border-[1.5px] border-ink rounded-[var(--radius-card)]"
-          />
         </label>
         <div className="flex flex-wrap gap-2.5">
           <Button type="submit" variant="primary" icon={Lightbulb} loading={busy === 'explain'} disabled={!concept || Boolean(busy)}>
@@ -94,7 +84,7 @@ export default function TutorPage() {
           </Button>
         </div>
         <p className="text-xs text-ink-muted">
-          After an explanation, your next answers on that concept are marked as assisted until you get one right.
+          After an explanation or a chat reply, your next answers on that concept are marked as assisted until you get one right.
         </p>
       </form>
 
@@ -108,6 +98,8 @@ export default function TutorPage() {
           <Source fallback={lesson.is_fallback} />
         </section>
       )}
+
+      <TutorChat concept={concept} />
 
       {practice && (
         <section aria-labelledby="practice-h" className="space-y-4 page-enter">

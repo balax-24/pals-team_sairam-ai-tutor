@@ -90,7 +90,10 @@ class OllamaClient:
                 logger.warning(f"Ollama HTTP {res.status_code}: {res.text[:160]}")
                 return self._fail(f"Ollama returned HTTP {res.status_code}.")
             data = res.json()
-            text = (data.get("response") or "").strip()
+            # Some models print their reasoning even with "think" off. Only what follows it is the answer.
+            text = (data.get("response") or "").rpartition("</think>")[2].strip()
+            if text.startswith("<think>"):  # cut off before the answer began
+                text = ""
             if not text:
                 return self._fail("Ollama returned an empty response.")
             return {"success": True, "text": text, "raw_response": data, "error": None, "is_unconfigured": False}

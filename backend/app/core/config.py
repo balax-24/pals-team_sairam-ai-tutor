@@ -3,6 +3,7 @@ Application configuration management using Pydantic Settings.
 Loads and validates settings from environment variables and .env files.
 """
 
+from pathlib import Path
 from typing import List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -53,7 +54,7 @@ class Settings(BaseSettings):
     QUIZ_TIME_LIMIT_MINUTES: int = 20
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=Path(__file__).resolve().parents[2] / ".env",  # backend/.env, wherever the server is started from
         env_file_encoding="utf-8",
         extra="ignore",
     )

@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ScaffoldingPanel from '../components/workspace/ScaffoldingPanel';
+import TutorChat from '../components/tutor/TutorChat';
 import TutorPage from '../pages/TutorPage';
 import { assessmentService } from '../services/assessmentService';
 import { curriculumService } from '../services/curriculumService';
@@ -30,6 +31,7 @@ describe('Hint ladder', () => {
 
 describe('Tutor page', () => {
   beforeEach(() => {
+    vi.spyOn(tutoringService, 'latestChat').mockResolvedValue({ data: { conversation_id: null, turns: [] } });
     vi.spyOn(curriculumService, 'getCourseTopics').mockResolvedValue({ data: { topics: [{ id: 4, code: 'css_flexbox', name: 'CSS Flexbox' }] } });
   });
 
@@ -41,7 +43,7 @@ describe('Tutor page', () => {
     await userEvent.selectOptions(await screen.findByLabelText('Concept'), await screen.findByRole('option', { name: 'CSS Flexbox' }));
     await userEvent.click(explain);
     expect(await screen.findByText(/like a bookshelf/i)).toBeTruthy();
-    expect(spy).toHaveBeenCalledWith({ concept: 'css_flexbox', question: '' });
+    expect(spy).toHaveBeenCalledWith({ concept: 'css_flexbox' });
   });
 
   it('sends practice answers to the server for grading', async () => {
@@ -65,5 +67,41 @@ describe('Tutor page', () => {
     render(<TutorPage />);
     await userEvent.click(screen.getByRole('button', { name: /practise priorities/i }));
     expect((await screen.findByRole('alert')).textContent).toContain('Request timed out');
+  });
+});
+
+describe('Tutor chat', () => {
+  const reply = (content, over) => ({ data: { content, scaffold_level: 1, is_fallback: false, metadata: { conversation_id: 'c1' }, ...over } });
+  const ask = async (text) => {
+    await userEvent.type(screen.getByLabelText('Your question'), text);
+    await userEvent.click(screen.getByRole('button', { name: /send question/i }));
+  };
+
+  it('continues the same conversation and sends the current code', async () => {
+    vi.spyOn(tutoringService, 'latestChat').mockResolvedValue({ data: { conversation_id: null, turns: [] } });
+    const spy = vi.spyOn(tutoringService, 'chat').mockResolvedValue(reply('Which axis?'));
+    render(<TutorChat activityId={2} getCode={() => '.a{}'} />);
+    await ask('help');
+    expect(await screen.findByText(/which axis/i)).toBeTruthy();
+    await ask('the main one');
+    await waitFor(() => expect(spy).toHaveBeenLastCalledWith(expect.objectContaining({ message: 'the main one', conversationId: 'c1', activityId: 2, code: '.a{}' })));
+  });
+
+  it('shows the saved conversation and can start a new one', async () => {
+    vi.spyOn(tutoringService, 'latestChat').mockResolvedValue({ data: { conversation_id: 'old', turns: [{ message: 'earlier question', reply: 'earlier reply', scaffold_level: 0, is_fallback: true }] } });
+    render(<TutorChat />);
+    expect(await screen.findByText(/earlier reply/)).toBeTruthy();
+    expect(screen.getByText('No help given')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: /start new chat/i }));
+    expect(screen.queryByText(/earlier reply/)).toBeNull();
+  });
+
+  it('keeps the message when sending fails', async () => {
+    vi.spyOn(tutoringService, 'latestChat').mockRejectedValue({ message: 'offline' });
+    vi.spyOn(tutoringService, 'chat').mockRejectedValue({ message: 'Request timed out' });
+    render(<TutorChat />);
+    await ask('why?');
+    expect((await screen.findByRole('alert')).textContent).toContain('Request timed out');
+    expect(screen.getByLabelText('Your question').value).toBe('why?');
   });
 });

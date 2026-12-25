@@ -177,6 +177,8 @@ class ResponseValidator:
         cls, llm_text: str, concept_name: str, context: Optional[TutorContext] = None
     ) -> TutorResponse:
         text = remove_claims(withhold_solution(llm_text.strip(), 1, example_ok=True))
+        if context:
+            context.check_other_tasks(text)
         check_grounding(text, _codes(context))
         text, step = _end_with_step(text, f"Explain {concept_name} back in your own words, then try it in a small example.")
         return TutorResponse(

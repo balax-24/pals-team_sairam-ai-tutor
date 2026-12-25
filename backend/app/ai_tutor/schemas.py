@@ -3,9 +3,11 @@ Web and Mobile Application Development AI Tutoring Schemas.
 Pydantic contracts for context representation, pedagogical requests, and validated responses.
 """
 
-from typing import List, Dict, Any, Optional
+from datetime import datetime
+from typing import List, Dict, Any, Optional, Tuple
 from pydantic import BaseModel, Field
 
+from app.ai_tutor.guardrails import SolutionWithheld, reveals_solution
 from app.ai_tutor.learner_policy import TutoringState
 
 MAX_CODE = 50_000
@@ -49,6 +51,12 @@ class TutorContext(BaseModel):
     # Used to check replies. Never put into a prompt below L5.
     starter_code: str = Field(default="", exclude=True, repr=False)
     reference_solution: str = Field(default="", exclude=True, repr=False)
+    # (solution, starter) of tasks on this concept the learner has not solved. A general explanation must not solve them.
+    open_tasks: List[Tuple[str, str]] = Field(default_factory=list, exclude=True, repr=False)
+
+    def check_other_tasks(self, text: str) -> None:
+        if any(reveals_solution(text, solution, starter) for solution, starter in self.open_tasks):
+            raise SolutionWithheld("The model's reply solved a task the learner has not finished.")
 
 
 class TutorResponse(BaseModel):
@@ -78,6 +86,31 @@ class HintRequest(BaseModel):
     compiler_error: Optional[str] = Field(default=None, max_length=MAX_TEXT)
     runtime_error: Optional[str] = Field(default=None, max_length=MAX_TEXT)
     failing_input: Optional[str] = Field(default=None, max_length=MAX_TEXT)
+
+
+class ChatRequest(BaseModel):
+    """One chat message. The conversation so far is kept on the server."""
+
+    student_id: int
+    message: str = Field(min_length=1, max_length=1000)
+    conversation_id: Optional[str] = Field(default=None, max_length=64, description="From the previous reply; omit to start")
+    activity_id: Optional[int] = Field(default=None, description="Set when the learner is asking about a coding task")
+    concept: Optional[str] = Field(default=None, max_length=200)
+    current_code: str = Field(default="", max_length=MAX_CODE)
+
+
+class ChatTurn(BaseModel):
+    message: str
+    reply: str
+    scaffold_level: int
+    is_fallback: bool
+    at: Optional[datetime] = None
+
+
+class ChatConversation(BaseModel):
+    conversation_id: Optional[str] = None
+    concept_id: Optional[str] = None
+    turns: List[ChatTurn] = Field(default_factory=list)
 
 
 class ErrorExplanationRequest(BaseModel):

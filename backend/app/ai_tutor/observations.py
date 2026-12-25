@@ -38,7 +38,8 @@ def observe(db: Session, student_id: int, days: int = 14) -> List[TutorObservati
     for row in (
         db.query(Intervention).filter(Intervention.student_id == student_id, Intervention.scaffolding_tier > 0).all()
     ):
-        if _utc(row.created_at) >= since:
+        # A long chat is one request for help, so its follow-ups are not counted again.
+        if _utc(row.created_at) >= since and row.intervention_type != "chat_follow_up":
             by_topic[row.topic_id].append(row)
 
     observations = []

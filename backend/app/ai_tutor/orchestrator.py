@@ -5,12 +5,14 @@ The tutor reads mastery and never writes it, and it never grades. Help is only r
 intervention log, because an unlogged hint would make the next attempt look independent.
 """
 
+import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
 from sqlalchemy.orm import Session
 
+from app.ai_tutor.chat import ChatResponder, Turn, load_turns
 from app.ai_tutor.concept_simplifier import ConceptSimplifier
-from app.ai_tutor.concepts import ConceptRef, resolve_concept
+from app.ai_tutor.concepts import ConceptRef, concept_of_message, resolve_concept
 from app.ai_tutor.context_retriever import ContextRetriever, context_retriever
 from app.ai_tutor.error_explainer import ErrorExplainer
 from app.ai_tutor.hint_generator import HintGenerator
@@ -18,6 +20,9 @@ from app.ai_tutor.learner_policy import allowed_help_level, load_tutoring_state
 from app.ai_tutor.ollama_client import OllamaClient, ollama_client
 from app.ai_tutor.practice_generator import PracticeGenerator
 from app.ai_tutor.schemas import (
+    ChatConversation,
+    ChatRequest,
+    ChatTurn,
     CodeExecutionEvidence,
     ConceptSimplificationRequest,
     ErrorExplanationRequest,
@@ -29,6 +34,7 @@ from app.ai_tutor.schemas import (
 )
 from app.content.assessment_items import QUESTION_FORMATS
 from app.core.logging import logger
+from app.models.interaction_event import InteractionEvent
 from app.models.intervention import Intervention
 from app.services.report_service import build_report
 from app.utilities.exceptions import AppException
@@ -46,6 +52,7 @@ class TutorOrchestrator:
         explainer: Optional[ErrorExplainer] = None,
         simplifier: Optional[ConceptSimplifier] = None,
         practice: Optional[PracticeGenerator] = None,
+        chat: Optional[ChatResponder] = None,
     ):
         self.retriever = retriever or context_retriever
         self.client = client or ollama_client
@@ -53,6 +60,7 @@ class TutorOrchestrator:
         self.explainer = explainer or ErrorExplainer(client=self.client)
         self.simplifier = simplifier or ConceptSimplifier(client=self.client)
         self.practice = practice or PracticeGenerator(client=self.client)
+        self.chat = chat or ChatResponder(client=self.client)
 
     async def get_health_status(self) -> Dict[str, Any]:
         return {
@@ -213,6 +221,98 @@ class TutorOrchestrator:
             reason = "From the concepts you are still building." if weakest else "A starting point, since there are no attempts yet."
         return [resolve_concept(db, concept_text=code) for code in codes], reason
 
+    # ------------------------------------------------------------ chat
+
+    async def answer_chat(self, request: ChatRequest, db: Optional[Session] = None) -> TutorResponse:
+        message = request.message.strip()
+        if not message:
+            raise AppException("Write a message first.", status_code=422)
+        turns = load_turns(db, request.student_id)
+        conversation = [t for t in turns if request.conversation_id and t.conversation_id == request.conversation_id]
+        conversation_id = conversation[-1].conversation_id if conversation else uuid.uuid4().hex
+        last_concept = next((t.concept_id for t in reversed(conversation) if t.concept_id), None)
+
+        if request.activity_id is not None:
+            concept = self._concept(db, activity_id=request.activity_id)
+            if concept.activity is not None and concept.activity.activity_type in QUESTION_FORMATS:
+                raise AppException("Chat can help with coding tasks and concepts, not with quiz questions.", status_code=400)
+        elif request.concept:
+            concept = self._concept(db, concept_text=request.concept)
+        else:
+            concept = resolve_concept(db, concept_text=concept_of_message(message, last_concept) or "-")
+
+        def give(response: TutorResponse, **about: Any) -> TutorResponse:
+            response.metadata = {**response.metadata, "conversation_id": conversation_id, **about}
+            return response
+
+        def turn(response: TutorResponse) -> Turn:
+            return Turn(
+                conversation_id, concept.concept_id if concept else None, request.activity_id, message,
+                response.content, response.scaffold_level, response.is_fallback,
+            )
+
+        def without_help(text: str, step: str) -> TutorResponse:
+            response = TutorResponse(
+                success=True, is_fallback=True, content=text, actionable_next_step=step, scaffold_level=0,
+                pedagogical_strategy="L0: No help given", fallback_reason="No help is generated at L0",
+            )
+            if db is not None:
+                self._save(db, turn(response).as_event(request.student_id, concept.topic_id if concept else None))
+            return give(response, concept_id=concept.concept_id if concept else None, logged=False)
+
+        if concept is None:
+            return without_help(
+                "I can help with this course: HTML, CSS, JavaScript, APIs, databases, security and mobile web. Which part is your question about?",
+                "Name the concept, or pick it from the list.",
+            )
+
+        learner = load_tutoring_state(db, request.student_id, concept.concept_id)
+        level, why = 1, ""
+        if concept.activity is not None:
+            level, why = allowed_help_level(db, request.student_id, concept.activity, learner)
+            if level == 0:
+                return without_help(f"{why} You can still ask about the concept on the Tutor page.", "Try it on your own first.")
+
+        context = self.retriever.build_context(
+            student_id=request.student_id, db=db, activity_id=request.activity_id, scaffold_level=level,
+            current_code=request.current_code, concept=concept, learner=learner,
+        )
+        response = await self.chat.reply(
+            context,
+            message,
+            conversation,
+            task=concept.activity.description_md if concept.activity else "",
+            earlier_replies=self._help_given(db, request.student_id, concept),
+        )
+        kind = "chat_follow_up" if conversation else "chat"
+        response = self._finish(
+            db, request.student_id, concept, context, response, kind, {"level_reason": why},
+            also=turn(response).as_event(request.student_id, concept.topic_id),
+        )
+        return give(response, concept_name=concept.name)
+
+    @staticmethod
+    def _help_given(db: Optional[Session], student_id: int, concept: ConceptRef) -> str:
+        """Everything the tutor has already said about this task: hints, error explanations and chat."""
+        if db is None or concept.activity is None:
+            return ""
+        rows = db.query(Intervention.hint_content).filter(
+            Intervention.student_id == student_id, Intervention.activity_id == concept.activity.id
+        )
+        return "\n".join(text for (text,) in rows)
+
+    @staticmethod
+    def latest_conversation(db: Session, student_id: int, activity_id: Optional[int] = None) -> ChatConversation:
+        turns = [t for t in load_turns(db, student_id) if t.activity_id == activity_id]
+        if not turns:
+            return ChatConversation()
+        turns = [t for t in turns if t.conversation_id == turns[-1].conversation_id]
+        return ChatConversation(
+            conversation_id=turns[-1].conversation_id,
+            concept_id=turns[-1].concept_id,
+            turns=[ChatTurn(message=t.message, reply=t.reply, scaffold_level=t.level, is_fallback=t.is_fallback, at=t.at) for t in turns],
+        )
+
     # ------------------------------------------------------------ shared
 
     @staticmethod
@@ -233,12 +333,13 @@ class TutorOrchestrator:
         response: TutorResponse,
         kind: str,
         extra: Optional[Dict[str, Any]] = None,
+        also: Optional[InteractionEvent] = None,
     ) -> TutorResponse:
         logged = False
         if response.scaffold_level > 0:
             logged = self._log(
                 db, student_id, concept, response.scaffold_level, kind, context.learner.strategy.name,
-                response.content, not response.is_fallback,
+                response.content, not response.is_fallback, also,
             )
         response.metadata = {
             "concept_id": concept.concept_id,
@@ -249,8 +350,9 @@ class TutorOrchestrator:
         }
         return response
 
-    @staticmethod
+    @classmethod
     def _log(
+        cls,
         db: Optional[Session],
         student_id: int,
         concept: ConceptRef,
@@ -259,28 +361,33 @@ class TutorOrchestrator:
         strategy: str,
         content: str,
         is_llm_generated: bool,
+        also: Optional[InteractionEvent] = None,
     ) -> bool:
-        """GB-01. A write failure withholds the help instead of giving it unrecorded."""
+        """GB-01: record the help. `also` is saved in the same transaction."""
         if db is None:
             return False
         if concept.topic_id is None:
             logger.warning(f"Tutor help not logged: concept '{concept.concept_id}' has no topic row. Is the course seeded?")
             return False
+        intervention = Intervention(
+            student_id=student_id,
+            topic_id=concept.topic_id,
+            activity_id=concept.activity.id if concept.activity else None,
+            intervention_type=kind,
+            scaffolding_tier=level,
+            trigger_reason=f"{concept.concept_id}: {strategy}"[:100],
+            hint_content=content,
+            is_llm_generated=is_llm_generated,
+        )
+        cls._save(db, *filter(None, (intervention, also)))
+        return True
+
+    @staticmethod
+    def _save(db: Session, *rows: Any) -> None:
+        """A write failure withholds the help instead of giving it unrecorded."""
         try:
-            db.add(
-                Intervention(
-                    student_id=student_id,
-                    topic_id=concept.topic_id,
-                    activity_id=concept.activity.id if concept.activity else None,
-                    intervention_type=kind,
-                    scaffolding_tier=level,
-                    trigger_reason=f"{concept.concept_id}: {strategy}"[:100],
-                    hint_content=content,
-                    is_llm_generated=is_llm_generated,
-                )
-            )
+            db.add_all(rows)
             db.commit()
-            return True
         except Exception as exc:
             db.rollback()
             logger.error(f"Could not write the intervention log: {exc}")

@@ -5,6 +5,7 @@ The six core concepts have hand-written material for every help level. The other
 example and a guiding question; their pitfalls and steps come from Team 2's rule catalogue and Team 1's taxonomy.
 """
 
+import re
 from typing import Any, Dict, List, Optional
 
 from app.ai_tutor.learner_policy import TutoringState
@@ -170,6 +171,27 @@ def basics(concept_id: str) -> tuple:
 def rule_for(concept_id: str, detected: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """The detected rule most relevant to the concept."""
     return next((d for d in detected if d["concept_id"] == concept_id), detected[0] if detected else None)
+
+
+def course_notes(concept_id: str) -> List[str]:
+    """Facts the model must not contradict: our own notes, plus Team 2's rules for the concept."""
+    core = CORE.get(concept_id)
+    notes = [core["pitfall"], core["contrast"]] if core else []
+    return notes + [f"{r.explanation} {r.suggested_action}" for r in WEB_DIAGNOSTIC_RULES if r.concept_id == concept_id]
+
+
+def note_for(concept_id: str, question: str) -> Optional[str]:
+    """The course note that covers the code names in a question (`querySelector`, `align-items`), if there is one."""
+    def names(text: str) -> set:
+        return {n.lower() for n in re.findall(r"\b[a-z]+[A-Z]\w+|\b[a-z]+-[a-z][a-z-]*", text)}
+
+    asked = names(question)
+    best = max(course_notes(concept_id), key=lambda note: len(names(note) & asked), default="")
+    return best if names(best) & asked else None
+
+
+def common_slip(concept_id: str) -> str:
+    return CORE[concept_id]["contrast"] if concept_id in CORE else _pitfall(concept_id)
 
 
 def _pitfall(concept_id: str) -> str:

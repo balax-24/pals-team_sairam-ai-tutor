@@ -26,6 +26,10 @@ class UnusableReply(ValueError):
     """The model's reply breaks a rule that cannot be fixed by trimming it."""
 
 
+class SolutionWithheld(UnusableReply):
+    """The reply would have given a solution the learner may not see yet."""
+
+
 # ---------------------------------------------------------------- solutions
 
 def _normalise(code: str) -> str:
@@ -88,7 +92,7 @@ def withhold_solution(
     if level >= 5:
         return text
     if reveals_solution(text, solution, student_code):
-        raise UnusableReply("The model's reply contained the full solution.")
+        raise SolutionWithheld("The model's reply contained the full solution.")
     text = _HTML_DOCUMENT.sub(lambda m: HTML_OMITTED if "<body" in m[0].lower() else m[0], text)
 
     def check(match: re.Match) -> str:
@@ -98,7 +102,7 @@ def withhold_solution(
 
     text = _FENCE.sub(check, text)
     if len(text.replace(CODE_OMITTED, "").replace(HTML_OMITTED, "").strip()) < MIN_USEFUL_CHARS:
-        raise UnusableReply("Nothing useful was left after removing solution code.")
+        raise SolutionWithheld("Nothing useful was left after removing solution code.")
     return text
 
 
