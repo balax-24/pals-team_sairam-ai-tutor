@@ -1,274 +1,148 @@
-# Tandem: Web and Mobile Application Development — One-to-One Learning Support System
+# AI Tutor for Web and Mobile Development
 
-A one-to-one learning support platform for students learning web and mobile application development: practical coding tasks, timed quick checks, adaptive hints and a knowledge-gap report.
+A tutor that helps students learn HTML, CSS, JavaScript and SQL without giving away the answers. Built by **Team Sairam** (Sri Sairam Engineering College) for the PALS T2I internship, on top of the **Tandem** platform by **Team Pseudocode** (Sri Venkateswara College of Engineering).
 
-The system models student skill acquisition through **Bayesian Knowledge Tracing (BKT)**, pinpoints cognitive misconceptions in Java implementations using deterministic rule diagnostics, delivers **4-tier progressive scaffolding**, adaptively selects pedagogical interventions, and interfaces with **Judge0 CE** for sandboxed code execution and **Google Gemini** for Socratic tutoring.
+- **Showing it to someone?** Follow the 6-minute [demo script](DEMO.md).
+- **Checking it against the requirements?** See the [status and open questions](backend/docs/team3_ai_tutor.md).
 
----
+## What the tutor does
 
-## Architectural Principles
+| Feature | What the student gets |
+|---|---|
+| **Hint ladder** | Help from a guiding question (level 1) up to a full worked solution (level 5). The server decides the highest level, based on the student's attempts. |
+| **Error explanations** | A plain-language explanation that starts from the real failed check or error message. |
+| **Chat** | Follow-up questions about a concept, or about the task they are working on. |
+| **Concept explanations** | An everyday comparison and a short example, for all 18 course concepts. |
+| **Practice questions** | Reviewed questions, chosen from what the student's report says to work on next. |
+| **Instructor view** | A list of students who keep asking about the same concept and have not solved it. |
 
-1. **Separation of Concerns:**
-   - **Learner Intelligence Engine (`backend/app/intelligence/`)** is domain-agnostic and mathematical (BKT, Scaffolding, Adaptive Intervention Selection).
-   - **Curriculum Domain (`backend/app/content/`)** encapsulates IT22301 syllabus topics, Java code templates, test vectors, and language-specific misconceptions.
-   - **External Integrations (`backend/app/services/`)** are strictly isolated through resilient service clients. No credentials leak to the browser or frontend.
-   - **LLM vs. Deterministic Tutoring:** The platform operates reliably with structured pedagogical templates if external LLMs are unavailable, with zero simulated or fake connections.
-2. **Database Portability:**
-   - Starts out of the box with zero-configuration **SQLite**.
-   - Built with database-agnostic SQLAlchemy 2.0 types and pooled connection parameters for drop-in migration to **PostgreSQL**.
-3. **Restrained, Professional Academic UX:**
-   - Built with **React 19**, **Vite**, **Tailwind CSS**, **Monaco Editor**, and **Recharts**.
-   - No decorative animations or emojis. Clean, high-contrast, accessible typography tailored for engineering education.
+### Rules it always follows
 
----
+- **Try first.** No hints before the first submission, unless the code has a syntax or validation error.
+- **No early answers.** AI replies are checked before the student sees them. If one contains the full solution too early, a built-in hint is shown instead.
+- **Fair marks.** The tutor never grades. An attempt made after help is recorded as assisted.
+- **Works without AI.** If the AI model is off, built-in answers take over.
 
-## System Architecture
+**The AI can still be wrong.** These checks enforce rules, not facts, and it is a small model running on your own computer. Its replies are labelled "may contain mistakes".
 
-```text
-                                  +---------------------------------------+
-                                  |         React 19 + Vite Frontend      |
-                                  |   (Monaco Editor, Recharts, Tailwind) |
-                                  +-------------------+-------------------+
-                                                      |
-                                           REST API (Axios / JSON)
-                                                      |
-                                  +-------------------v-------------------+
-                                  |         FastAPI Modular Backend       |
-                                  +---------+-------------------+---------+
-                                            |                   |
-                        +-------------------+--+             +--+-------------------+
-                        |   Domain Content     |             |  Cognitive Engine    |
-                        |   (IT22301 Syllabus, |             |  (Bayesian Knowledge |
-                        |    Java Tests, Bugs) |             |   Tracing, 4-Tier    |
-                        +----------------------+             |   Scaffolding, Bandits|
-                                                             +----------------------+
-                                            |                   |
-                        +-------------------+--+             +--+-------------------+
-                        |   Service Clients    |             |  Persistence Layer   |
-                        |   - Judge0 CE        |             |  - SQLite (Dev)      |
-                        |   - Google Gemini    |             |  - PostgreSQL (Prod) |
-                        +----------------------+             +----------------------+
-```
+## Run it on your computer
 
----
+You need **Python 3.10+**, **Node.js 22.13+** and, for AI replies, [Ollama](https://ollama.com). The commands are for Windows PowerShell. Start each step in the project folder.
 
-## Directory Structure
-
-```text
-Adaptive AI learning platform/
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                  # FastAPI initialization, CORS & exception filters
-│   │   ├── core/
-│   │   │   ├── __init__.py
-│   │   │   ├── config.py            # Pydantic Settings & environment validation
-│   │   │   ├── database.py          # SQLAlchemy engine, session maker & init_db
-│   │   │   └── logging.py           # Structured application logger
-│   │   ├── models/
-│   │   │   ├── __init__.py
-│   │   │   ├── learner.py           # Student entity
-│   │   │   ├── concept.py           # IT22301 syllabus concepts
-│   │   │   ├── problem.py           # DSA coding problems & test cases
-│   │   │   ├── submission.py        # Code submissions & execution metrics
-│   │   │   ├── knowledge_state.py   # BKT parameters: p(L0), p(T), p(G), p(S)
-│   │   │   └── intervention_log.py  # Efficacy tracking of scaffolding hints
-│   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   ├── common.py            # Unified ApiResponse envelope
-│   │   │   ├── learner.py           # Student request/response schemas
-│   │   │   ├── concept.py           # Concept schemas with mastery overlays
-│   │   │   ├── problem.py           # Problem details & test cases
-│   │   │   ├── submission.py        # Code submission & test evaluation results
-│   │   │   ├── intelligence.py      # BKT updates, scaffolding & diagnoses
-│   │   │   └── health.py            # System & external service health statuses
-│   │   ├── intelligence/
-│   │   │   ├── __init__.py
-│   │   │   ├── bkt_engine.py        # Pure Bayesian Knowledge Tracing mathematics
-│   │   │   ├── scaffolding.py       # 4-tier progressive scaffolding engine
-│   │   │   ├── misconception_engine.py # Rule-based diagnostic evaluator
-│   │   │   └── intervention_selector.py# Adaptive pedagogical strategy selector
-│   │   ├── content/
-│   │   │   ├── __init__.py
-│   │   │   ├── curriculum.py        # IT22301 Units 1-4 syllabus structure
-│   │   │   ├── dsa_misconceptions.py# Java DSA cognitive bug catalog
-│   │   │   └── seed_data.py         # Starter curriculum & benchmark problems
-│   │   ├── services/
-│   │   │   ├── __init__.py
-│   │   │   ├── gemini_service.py    # Resilient Google Gemini HTTPX client
-│   │   │   └── judge0_service.py    # Resilient Judge0 CE Java execution client
-│   │   ├── routes/
-│   │   │   ├── __init__.py
-│   │   │   ├── api.py               # Master API v1 router
-│   │   │   ├── health_routes.py     # /api/v1/health probe
-│   │   │   ├── concept_routes.py    # /api/v1/concepts
-│   │   │   ├── problem_routes.py    # /api/v1/problems
-│   │   │   ├── execution_routes.py  # /api/v1/execution/run
-│   │   │   ├── tutoring_routes.py   # /api/v1/tutoring/scaffold & diagnose
-│   │   │   └── learner_routes.py    # /api/v1/learners/:id/profile
-│   │   └── utilities/
-│   │       ├── __init__.py
-│   │       ├── response.py          # Unified response helper functions
-│   │       └── exceptions.py        # Domain-level application exceptions
-│   ├── tests/
-│   │   ├── conftest.py              # In-memory SQLite fixtures & TestClient
-│   │   ├── test_health.py           # Health and discovery tests
-│   │   ├── test_bkt_engine.py       # Unit tests for BKT probability math
-│   │   └── test_misconceptions.py   # Diagnostic rule evaluation tests
-│   ├── .env                         # Local backend environment variables
-│   ├── .env.example                 # Template for backend settings
-│   ├── pytest.ini                   # Pytest configuration
-│   └── requirements.txt             # Python dependencies
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── layout/              # Navbar, Footer, AppLayout
-│   │   │   ├── ui/                  # Button, Card, Badge, StatCard, ProgressBar
-│   │   │   └── workspace/           # CodeEditor (Monaco), ScaffoldingPanel, TestResults
-│   │   ├── pages/
-│   │   │   ├── DashboardPage.jsx    # Curriculum overview & problem catalog
-│   │   │   ├── WorkspacePage.jsx    # Java coding workspace & scaffolding tutor
-│   │   │   ├── AnalyticsPage.jsx    # Recharts BKT cognitive visualizations
-│   │   │   ├── SettingsPage.jsx     # Service status & architectural monitor
-│   │   │   └── NotFoundPage.jsx     # 404 handler
-│   │   ├── router/
-│   │   │   └── AppRouter.jsx        # React Router route definitions
-│   │   ├── services/
-│   │   │   ├── apiClient.js         # Unified Axios HTTP client with interceptors
-│   │   │   ├── curriculumService.js # Concepts & problems API calls
-│   │   │   ├── executionService.js  # Code running & evaluation calls
-│   │   │   ├── tutoringService.js   # Scaffolding hints & diagnoses
-│   │   │   ├── learnerService.js    # Student mastery profiles
-│   │   │   └── healthService.js     # Health probe calls
-│   │   ├── App.jsx                  # Root React component
-│   │   ├── main.jsx                 # React DOM mount point
-│   │   └── index.css                # Tailwind CSS entry
-│   ├── .env                         # Local frontend environment variables
-│   ├── .env.example                 # Template for frontend settings
-│   ├── index.html                   # HTML entry file
-│   ├── package.json                 # Node dependencies & build scripts
-│   └── vite.config.js               # Vite bundler & Tailwind configuration
-│
-├── .gitignore                       # Git exclusions (venv, node_modules, DBs, .env)
-└── README.md                        # Master documentation
-```
-
----
-
-## Getting Started (Windows Guide)
-
-### Prerequisites
-Verify that the required runtimes are installed on your system:
-- **Python 3.10+** (Tested on Python 3.12: `python --version`)
-- **Node.js 18+** & npm (Tested on Node 24: `node -v` and `npm -v`)
-
----
-
-### Step 1: Backend Setup (FastAPI & SQLite)
-
-Open **Terminal 1** (PowerShell or Command Prompt):
+### 1. Backend
 
 ```powershell
-# 1. Navigate to the backend directory
-cd "c:\Projects\AI-ML Projects\Adaptive AI learning platform\backend"
-
-# 2. Create Python virtual environment
-python -m venv venv
-
-# 3. Activate the virtual environment
-# In Windows PowerShell:
-.\venv\Scripts\Activate.ps1
-# (If script execution is disabled in PowerShell, execute:
-# Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned)
-
-# In Windows Command Prompt (cmd.exe):
-# .\venv\Scripts\activate.bat
-
-# 4. Install dependencies
-pip install -r requirements.txt
-
-# 5. Run backend unit tests to verify BKT math and endpoints
-pytest -v
-
-# 6. Start the FastAPI development server
-uvicorn app.main:app --reload --port 8000
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 
-The backend server is now running at:
-- **API Root:** [http://localhost:8000/](http://localhost:8000/)
-- **Swagger Documentation:** [http://localhost:8000/docs](http://localhost:8000/docs)
-- **ReDoc Documentation:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
-- **Health Endpoint:** [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
+Leave it running. The database is created and filled with the course on the first start. The API documentation is at http://localhost:8000/docs.
 
----
+### 2. Website
 
-### Step 2: Frontend Setup (React, Vite, Monaco & Tailwind)
-
-Open **Terminal 2**:
+In a second window:
 
 ```powershell
-# 1. Navigate to the frontend directory
-cd "c:\Projects\AI-ML Projects\Adaptive AI learning platform\frontend"
-
-# 2. Install Node dependencies
+cd frontend
 npm install
-
-# 3. Start the Vite development server
 npm run dev
 ```
 
-Open your browser to:
-**[http://localhost:5173/](http://localhost:5173/)**
+Open http://localhost:5173 and create an account. The instructor page is at http://localhost:5173/faculty.
 
----
+### 3. AI model (optional)
 
-## Cognitive Model Specification
+```powershell
+ollama pull llama3.2
+```
 
-### 1. Bayesian Knowledge Tracing (BKT)
-Latent knowledge probability $P(L_t)$ is updated after every problem execution:
+That is the default model. To use another one, set its name in `backend/.env` and restart the backend:
 
-$$\text{Posterior: } P(L_t \mid \text{Obs}) = \begin{cases} \frac{P(L_t) \cdot (1 - P(S))}{P(L_t) \cdot (1 - P(S)) + (1 - P(L_t)) \cdot P(G)}, & \text{if Correct} \\ \frac{P(L_t) \cdot P(S)}{P(L_t) \cdot P(S) + (1 - P(L_t)) \cdot (1 - P(G))}, & \text{if Incorrect} \end{cases}$$
+```ini
+OLLAMA_MODEL=deephat
+```
 
-$$\text{Next Prior: } P(L_{t+1}) = P(L_t \mid \text{Obs}) + (1 - P(L_t \mid \text{Obs})) \cdot P(T)$$
+We tested with `deephat`, a 7B model, on a laptop with a 6 GB graphics card. Replies took about 6 to 30 seconds. `llama3.2` has not been tested yet.
 
-- **Default Parameters:** $P(L_0) = 0.20$, $P(T) = 0.15$, $P(G) = 0.15$, $P(S) = 0.10$.
-- **Mastery Threshold:** $P(L_t) \ge 0.85$.
+To check the connection, open http://localhost:8000/api/v1/tutoring/health and look for `"status": "online"`.
 
-### 2. 4-Tier Progressive Scaffolding
-- **Tier 1 (Conceptual Orientation):** Reflective prompts highlighting invariants and boundary conditions.
-- **Tier 2 (Algorithmic Blueprint):** High-level pseudocode mapping state transformations.
-- **Tier 3 (Concrete State Trace):** Step-by-step variable/pointer transitions on failing test vectors.
-- **Tier 4 (Code Skeleton):** Scaffolded Java code with targeted blanks for student completion.
+### 4. JavaScript and SQL marking (optional)
 
----
+HTML and CSS exercises are marked without extra setup. JavaScript and SQL exercises need the code runner:
 
-## Database Migration Path (SQLite -> PostgreSQL)
+```powershell
+cd backend\runner
+npm install
+npm start
+```
 
-To migrate from local SQLite to PostgreSQL:
+Then set `WEB_RUNNER_URL=http://127.0.0.1:8100` in `backend/.env` and restart the backend. This is for local use only. See the [backend README](backend/README.md) before using it on a real server.
 
-1. Install `psycopg2-binary` in the backend virtual environment:
-   ```powershell
-   pip install psycopg2-binary
-   ```
-2. Update `DATABASE_URL` in `backend/.env`:
-   ```ini
-   DATABASE_URL=postgresql+psycopg2://<user>:<password>@<host>:5432/<database_name>
-   ```
-3. Restart the FastAPI server. `init_db()` will automatically initialize tables with PostgreSQL-compatible schema types.
+## Settings
 
----
+These go in `backend/.env`. Never commit that file.
 
-## Primary API Endpoints
+| Setting | Default | What it does |
+|---|---|---|
+| `OLLAMA_MODEL` | `llama3.2` | The AI model to use |
+| `OLLAMA_TIMEOUT_SECONDS` | `60.0` | How long to wait before using a built-in answer |
+| `TUTOR_AI_PRACTICE` | `False` | Lets the AI write practice questions. Keep it off until someone can review them |
+| `WEB_RUNNER_URL` | empty | Address of the code runner |
+| `FACULTY_API_KEY` | empty | Password for the instructor page. **Set this before anyone else can reach the server** |
+| `AUTH_SECRET` | empty | Secret that keeps logins valid. If empty, everyone is signed out when the backend restarts |
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/v1/health` | Comprehensive system health check and service latency probe |
-| `GET` | `/api/v1/concepts` | List all IT22301 curriculum concepts with current student mastery |
-| `GET` | `/api/v1/problems` | List active DSA practice problems |
-| `GET` | `/api/v1/problems/{id}` | Retrieve problem workspace details, Java starter code, and test cases |
-| `POST` | `/api/v1/execution/run` | Execute Java code via Judge0 CE, diagnose bugs, and update BKT state |
-| `POST` | `/api/v1/tutoring/scaffold` | Generate progressive scaffolding hints (Tiers 1 to 4) |
-| `POST` | `/api/v1/tutoring/diagnose` | Evaluate student code against IT22301 misconception rule catalog |
-| `GET` | `/api/v1/learners/{id}/profile`| Student profile and multidimensional BKT mastery statistics |
+## Tests
 
+```powershell
+cd backend
+.\.venv\Scripts\python -m pytest tests ml_models/tests
+```
+
+```powershell
+cd frontend
+npm test
+```
+
+The tests do not need Ollama. The backend tests take about a minute.
+
+## Where things are
+
+```text
+backend/
+  app/ai_tutor/          The tutor (Team Sairam)
+    learner_policy.py      Which help level is allowed, and what counts as assisted
+    guardrails.py          Blocks early solutions, grading and invented errors
+    templates.py           Built-in answers and course notes
+    chat.py                Follow-up questions
+    orchestrator.py        Connects the parts and logs every reply
+  app/intelligence/      Mastery estimate and help-level rules (Team Pseudocode)
+  app/content/           Course, exercises and question bank
+  ml_models/             Error rules and diagnosis (Team Pseudocode)
+  runner/                Runs JavaScript and SQL exercises
+  tests/                 Backend tests; the tutor's are in test_team3_ai_tutor.py
+frontend/src/            The website (React)
+```
+
+## Tutor API
+
+All paths start with `/api/v1`. Every call except the health check needs the student's login token, and students can only use their own data.
+
+| Method and path | Purpose |
+|---|---|
+| `POST /tutoring/hint` | A hint at or below the allowed level |
+| `POST /tutoring/explain-error` | Explain an error or failed check |
+| `POST /tutoring/simplify-concept` | Explain a concept |
+| `POST /tutoring/practice-questions` | Get practice questions |
+| `POST /attempts` | Submit an answer or code for marking |
+| `POST /tutoring/chat` | Send a chat message |
+| `GET /tutoring/chat` | Get the latest conversation |
+| `GET /tutoring/observations` | Concepts the student keeps asking about |
+| `GET /tutoring/health` | Is the tutor and its AI model working? |
+
+## Credits
+
+- **Team Sairam**, Sri Sairam Engineering College: the AI tutor, chat and tutor screens.
+- **Team Pseudocode**, Sri Venkateswara College of Engineering: the [Tandem platform](https://github.com/sharveshcm2940/Team-PseudoCode), including marking, mastery tracking, error diagnosis and the first version of the tutor.

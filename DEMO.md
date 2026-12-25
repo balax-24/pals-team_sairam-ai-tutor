@@ -54,7 +54,7 @@ In step 7, choose a **wrong** answer if you want your student to appear in step 
 - **A reply is slow:** wait. It gives up after 60 seconds and shows the course notes.
 - **The AI stops:** carry on. Built-in answers take over, and you can say: "This is the offline mode Team 2 asked for."
 - **The reply looks different from this script:** that is normal. The AI words things differently each time.
-- **Stay on Exercises 1 and 2.** The JavaScript and SQL exercises need a separate code runner that is not set up.
+- **Stay on Exercises 1 and 2.** The JavaScript and SQL exercises need the code runner, which is off by default. To use them, follow step 4 in the [README](README.md) before the call.
 
 ## Questions he may ask
 
