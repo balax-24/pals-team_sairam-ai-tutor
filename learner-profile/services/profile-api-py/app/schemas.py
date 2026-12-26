@@ -110,6 +110,11 @@ class ConceptAttributionIn(BaseModel):
     weight: float = Field(..., gt=0.0, le=1.0)
 
 
+def counts_toward_mastery(evidence: dict | None) -> bool:
+    """Work done with help is kept in the history, but it is not evidence of what the student can do alone."""
+    return (evidence or {}).get("assisted") is not True
+
+
 class LearningEventIn(BaseModel):
     idempotency_key: str = Field(..., min_length=4, max_length=160)
     student_id: str

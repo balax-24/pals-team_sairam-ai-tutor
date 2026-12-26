@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.ai_tutor.learner_policy import assistance_for_attempt
+from app.ai_tutor.learner_profile import share_results
 from app.content.assessment_items import QUESTION_FORMATS
 from app.core.config import settings
 from app.core.auth import get_auth_learner_id, resolve_learner
@@ -108,6 +109,7 @@ def submit_answer(payload: AnswerRequest, db: Session = Depends(get_db), auth_id
         answered[str(activity.id)] = is_correct
         session.answered_json = json.dumps(answered)
     db.commit()
+    share_results(db, payload.learner_id)
     return success_response(
         data=AnswerResult(
             attempt_id=attempt.id,

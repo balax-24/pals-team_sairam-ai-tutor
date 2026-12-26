@@ -7,6 +7,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 
 from app.ai_tutor.concepts import ConceptRef, rule_engine
+from app.ai_tutor.learner_profile import LearnerProfile
 from app.ai_tutor.learner_policy import TutoringState, load_tutoring_state
 from app.ai_tutor.learner_state_bridge import LearnerStateBridge, learner_state_bridge
 from app.ai_tutor.schemas import CodeExecutionEvidence, TutorContext
@@ -36,6 +37,7 @@ class ContextRetriever:
         execution_evidence: Optional[CodeExecutionEvidence] = None,
         concept: Optional[ConceptRef] = None,
         learner: Optional[TutoringState] = None,
+        profile: Optional[LearnerProfile] = None,
     ) -> TutorContext:
         """Retrieves all necessary context variables for intelligent Web & Mobile tutoring."""
         subject_name = "Web and Mobile Application Development"
@@ -68,7 +70,7 @@ class ContextRetriever:
             except Exception as exc:
                 logger.warning(f"ContextRetriever metadata lookup failed: {exc}")
 
-        profile = self.state_bridge.get_learner_cognitive_profile(
+        skills = self.state_bridge.get_learner_cognitive_profile(
             db=db,
             student_id=student_id,
             topic_id=topic_id,
@@ -79,8 +81,8 @@ class ContextRetriever:
 
         # Team 2's report is the authority on what recurs; it also respects findings that faculty dismissed.
         if db is not None and concept is not None:
-            profile["confirmed_misconceptions"] = [f.name for f in learner.possible_misconceptions]
-            profile["recent_errors"] = [f"{f.rule_code}: {f.name}" for f in learner.findings]
+            skills["confirmed_misconceptions"] = [f.name for f in learner.possible_misconceptions]
+            skills["recent_errors"] = [f"{f.rule_code}: {f.name}" for f in learner.findings]
         detected = rule_engine.diagnose(code=current_code, runtime_error=evidence.stderr or "")
         if concept is not None:
             detected.sort(key=lambda rule: rule["concept_id"] != concept.concept_id)  # most relevant rule first
@@ -102,18 +104,19 @@ class ContextRetriever:
             unit=unit_name,
             topic=topic_name,
             subtopic=subtopic_name,
-            estimated_mastery=profile["estimated_mastery"],
-            mastery_level_label=profile["mastery_level_label"],
-            previous_errors=profile["recent_errors"],
-            previous_assistance=profile["recent_interventions"],
+            estimated_mastery=skills["estimated_mastery"],
+            mastery_level_label=skills["mastery_level_label"],
+            previous_errors=skills["recent_errors"],
+            previous_assistance=skills["recent_interventions"],
             scaffold_level=effective_scaffold,
             current_code=current_code,
             execution_evidence=evidence,
-            confirmed_misconceptions=profile["confirmed_misconceptions"],
-            candidate_misconceptions=profile["candidate_misconceptions"],
+            confirmed_misconceptions=skills["confirmed_misconceptions"],
+            candidate_misconceptions=skills["candidate_misconceptions"],
             concept_id=concept.concept_id if concept else "html_forms",
             detected_rules=detected,
             learner=learner,
+            profile_notes=profile.prompt_notes(concept.concept_id) if profile and concept else [],
             starter_code=(activity.starter_template or "") if activity else "",
             open_tasks=open_tasks,
             reference_solution=(activity.solution_reference or "") if activity else "",

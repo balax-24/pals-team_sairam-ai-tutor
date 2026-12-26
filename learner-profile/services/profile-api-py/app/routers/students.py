@@ -10,7 +10,7 @@ from app.models import (
     Concept, ConceptMasteryState, Course, LearningEvent, MasterySnapshot,
     Student, StudentEnrollment, StudentOnboardingResponse,
 )
-from app.schemas import DiagnosticBaselineSubmit, OnboardingSubmit, StudentCreate, StudentPatch
+from app.schemas import DiagnosticBaselineSubmit, OnboardingSubmit, StudentCreate, StudentPatch, counts_toward_mastery
 from app.services.cache import cache
 from app.services.context_bundle import build_context_bundle
 from app.services.rust_client import (
@@ -485,6 +485,7 @@ async def replay_student(
             "attributions": e.concept_attributions,
         }
         for e in events
+        if counts_toward_mastery(e.evidence_payload)
     ]
     res = await rust_client.replay_history(
         {

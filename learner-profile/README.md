@@ -23,6 +23,10 @@ With the API running, the two main calls are:
 | `GET /api/v1/students/{id}/context-bundle?course_id=CS301_WAD&view=tutor` | A student's preferences, mastery for each concept, weak areas and recent history |
 | `POST /api/v1/events` | Send a quiz, tutor or diagnostic result. Use `TEAM_2_SVCE` or `TEAM_3_KCG` as `source_team` |
 
+When a student had help, add `"evidence": {"assisted": true}` to the event. The result is kept in the history but does not change mastery. The response says `"counted": false`.
+
+The AI tutor in this repo is a working example of both calls: see [learner_profile.py](../backend/app/ai_tutor/learner_profile.py).
+
 If a student is not enrolled in the course you ask for, the first call returns the course they are enrolled in. Check `student.course_id` in the reply.
 
 ## Run it

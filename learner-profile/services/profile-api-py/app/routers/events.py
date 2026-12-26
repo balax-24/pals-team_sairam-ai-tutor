@@ -8,7 +8,7 @@ from app.models import (
     ConceptMasteryState, LearningEvent, MasterySnapshot, MisconceptionRecord,
     PluginRegistry, Student,
 )
-from app.schemas import LearningEventIn
+from app.schemas import LearningEventIn, counts_toward_mastery
 from app.services.cache import cache
 from app.services.rust_client import rust_client
 from app.services.seed_loader import _to_rust_dag, build_dag_dict
@@ -94,6 +94,17 @@ async def ingest_learning_event(payload: LearningEventIn, request: Request, db: 
                     evidence_event_id=ev_row.event_id,
                 )
             )
+
+    if not counts_toward_mastery(payload.evidence):
+        await db.commit()
+        await cache.invalidate_student_course(payload.student_id, payload.course_id)
+        return {
+            "event_id": ev_row.event_id,
+            "idempotency_replay": False,
+            "trace_id": trace_id,
+            "counted": False,
+            "updated_states": [],
+        }
 
     active_miscs = {
         r.concept_id
@@ -206,6 +217,7 @@ async def ingest_learning_event(payload: LearningEventIn, request: Request, db: 
         "event_id": ev_row.event_id,
         "idempotency_replay": False,
         "trace_id": trace_id,
+        "counted": True,
         "tracer_plugin_used": used_plugin,
         "overall_progress_pct": round(res["overall_progress_pct"], 2),
         "updated_states": res["updated_states"],

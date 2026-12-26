@@ -3,6 +3,7 @@ import { ChalkboardTeacher, Lightbulb, PencilLine } from '@phosphor-icons/react'
 import { curriculumService } from '../services/curriculumService';
 import { tutoringService } from '../services/tutoringService';
 import QuestionView from '../components/assessment/QuestionView';
+import LearnerProfileNote from '../components/tutor/LearnerProfileNote';
 import TutorChat from '../components/tutor/TutorChat';
 import Button from '../components/ui/Button';
 import PageHeader from '../components/ui/PageHeader';
@@ -64,6 +65,8 @@ export default function TutorPage() {
         meta="Explains and practises with you · never grades"
         description="Ask a question, have a concept explained, or practise what your report says to work on next."
       />
+
+      <LearnerProfileNote />
 
       <form onSubmit={explain} className="paper-slip p-5 sm:p-6 space-y-4">
         <label className="block text-sm font-medium text-ink space-y-1.5">

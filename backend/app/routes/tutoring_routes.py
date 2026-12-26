@@ -18,6 +18,7 @@ from app.ai_tutor import (
     tutor_orchestrator,
 )
 from app.ai_tutor.schemas import ChatConversation, ChatRequest
+from app.ai_tutor.learner_profile import LearnerProfile, load_profile
 from app.ai_tutor.observations import TutorObservation, observe
 from app.content.web_misconceptions import get_default_web_rules
 from app.core.auth import get_auth_learner_id, resolve_learner
@@ -187,6 +188,19 @@ def get_observations(
 ):
     data = observe(db, resolve_learner(auth_id, student_id), days)
     return success_response(data=data, message=f"{len(data)} concept(s) with tutor help in the last {days} day(s)")
+
+
+# ==========================================
+# Learner profile (Team 1)
+# ==========================================
+@router.get("/learner-profile", response_model=ApiResponse[LearnerProfile], summary="What the tutor knows from the learner's Team 1 profile")
+async def get_learner_profile(
+    student_id: Optional[int] = None,
+    db: Session = Depends(get_db),
+    auth_id: Optional[int] = Depends(get_auth_learner_id),
+):
+    data = await load_profile(db, resolve_learner(auth_id, student_id))
+    return success_response(data=data, message=f"Learner profile: {data.status}")
 
 
 # ==========================================

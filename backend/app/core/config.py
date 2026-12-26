@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     # Practice answers change mastery, so questions written by the model stay off until someone can review them.
     TUTOR_AI_PRACTICE: bool = False
 
+    # Team 1's learner profile service, for example http://127.0.0.1:8010. Empty means the tutor works on its own.
+    LEARNER_PROFILE_URL: str = ""
+
     # External Integration: Optional Isolated Web/JS Runner
     WEB_RUNNER_URL: str = ""
     WEB_RUNNER_API_KEY: str = ""

@@ -48,6 +48,7 @@ class TutorContext(BaseModel):
     concept_id: str = Field(default="html_forms", description="Team 1 concept id")
     detected_rules: List[Dict[str, Any]] = Field(default_factory=list, description="Team 2 rules that fired on this code or error")
     learner: TutoringState = Field(default_factory=TutoringState, exclude=True)
+    profile_notes: List[str] = Field(default_factory=list, description="How to teach this learner, from their Team 1 profile")
     # Used to check replies. Never put into a prompt below L5.
     starter_code: str = Field(default="", exclude=True, repr=False)
     reference_solution: str = Field(default="", exclude=True, repr=False)

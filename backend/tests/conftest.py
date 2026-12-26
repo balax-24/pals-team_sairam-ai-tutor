@@ -65,3 +65,11 @@ def _auth_off_by_default(request, monkeypatch):
     from app.core.config import settings
 
     monkeypatch.setattr(settings, "AUTH_REQUIRED", request.node.get_closest_marker("auth") is not None)
+
+
+@pytest.fixture(autouse=True)
+def _learner_profile_off(monkeypatch):
+    """A developer's .env may point at a real profile service. Tests must never send results to it."""
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "LEARNER_PROFILE_URL", "")

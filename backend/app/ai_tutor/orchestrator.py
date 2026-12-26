@@ -17,6 +17,7 @@ from app.ai_tutor.context_retriever import ContextRetriever, context_retriever
 from app.ai_tutor.error_explainer import ErrorExplainer
 from app.ai_tutor.hint_generator import HintGenerator
 from app.ai_tutor.learner_policy import allowed_help_level, load_tutoring_state
+from app.ai_tutor.learner_profile import LearnerProfile, load_profile
 from app.ai_tutor.ollama_client import OllamaClient, ollama_client
 from app.ai_tutor.practice_generator import PracticeGenerator
 from app.ai_tutor.schemas import (
@@ -113,6 +114,7 @@ class TutorOrchestrator:
             ),
             concept=concept,
             learner=learner,
+            profile=await load_profile(db, request.student_id),
         )
         response = await self.hints.generate_hint(context)
         return self._finish(db, request.student_id, concept, context, response, "hint", metadata)
@@ -138,6 +140,7 @@ class TutorOrchestrator:
                 failed_test_case=request.failing_test_details,
             ),
             concept=concept,
+            profile=await load_profile(db, request.student_id),
         )
         response = await self.explainer.explain_error(
             context=context,
@@ -151,7 +154,9 @@ class TutorOrchestrator:
 
     async def simplify_concept(self, request: ConceptSimplificationRequest, db: Optional[Session] = None) -> TutorResponse:
         concept = self._concept(db, concept_text=request.concept_name)
-        context = self.retriever.build_context(student_id=request.student_id, db=db, scaffold_level=1, concept=concept)
+        context = self.retriever.build_context(
+            student_id=request.student_id, db=db, scaffold_level=1, concept=concept, profile=await load_profile(db, request.student_id)
+        )
         known = COURSE_TAXONOMY.is_valid(request.concept_name.strip())
         response = await self.simplifier.simplify_concept(
             context=context,
@@ -170,7 +175,7 @@ class TutorOrchestrator:
     async def generate_targeted_practice(
         self, request: PracticeQuestionRequest, db: Optional[Session] = None
     ) -> PracticeQuestionResponse:
-        concepts, reason = self._practice_targets(request, db)
+        concepts, reason = self._practice_targets(request, db, await load_profile(db, request.student_id))
         concepts = concepts[: min(request.count, MAX_CONCEPTS_PER_SET)]
         share, extra = divmod(request.count, len(concepts))
         sets: List[PracticeQuestionResponse] = []
@@ -205,7 +210,9 @@ class TutorOrchestrator:
             fallback_reason=next((s.fallback_reason for s in sets if s.fallback_reason), None),
         )
 
-    def _practice_targets(self, request: PracticeQuestionRequest, db: Optional[Session]) -> Tuple[List[ConceptRef], str]:
+    def _practice_targets(
+        self, request: PracticeQuestionRequest, db: Optional[Session], profile: LearnerProfile
+    ) -> Tuple[List[ConceptRef], str]:
         if request.target_concept or request.topic_id:
             chosen = self._concept(db, topic_id=request.topic_id, concept_text=request.target_concept or "")
             return [chosen], "You chose this concept."
@@ -217,8 +224,12 @@ class TutorOrchestrator:
                 (c for c in (report.concepts if report else []) if c.evidence_count and c.diagnosis_state != "STRONG"),
                 key=lambda c: c.estimated_mastery,
             )
-            codes = [c.concept_id for c in weakest] or [MVP_CONCEPT_IDS[0]]
-            reason = "From the concepts you are still building." if weakest else "A starting point, since there are no attempts yet."
+            if weakest:
+                codes, reason = [c.concept_id for c in weakest], "From the concepts you are still building."
+            elif profile.practice_concepts():
+                codes, reason = profile.practice_concepts(), "From the weak areas in your learner profile."
+            else:
+                codes, reason = [MVP_CONCEPT_IDS[0]], "A starting point, since there are no attempts yet."
         return [resolve_concept(db, concept_text=code) for code in codes], reason
 
     # ------------------------------------------------------------ chat
@@ -276,6 +287,7 @@ class TutorOrchestrator:
         context = self.retriever.build_context(
             student_id=request.student_id, db=db, activity_id=request.activity_id, scaffold_level=level,
             current_code=request.current_code, concept=concept, learner=learner,
+            profile=await load_profile(db, request.student_id),
         )
         response = await self.chat.reply(
             context,
@@ -346,6 +358,7 @@ class TutorOrchestrator:
             "diagnosis_state": context.learner.state,
             "rule_codes": [r["rule_code"] for r in context.detected_rules],
             "logged": logged,
+            "profile_used": bool(context.profile_notes),
             **(extra or {}),
         }
         return response

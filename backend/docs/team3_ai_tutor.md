@@ -14,7 +14,7 @@ Built on Team 2's `CM` branch (commit `268d59eb`). Tests: `backend/tests/test_te
 | With the model off, every endpoint answers with `is_fallback: true` | Done |
 | Explanations cite the real error or rule code | Done. A reply naming an undetected rule is rejected |
 | No endpoint returns another student's data | Done (401 and 403 tested) |
-| Existing tests still pass | Done: 207 existing and 123 new |
+| Existing tests still pass | Done: 207 existing and 141 new (18 for the learner profile link) |
 
 Checked by hand with one real local model, `deephat` (7B): replies took about 7 to 30 seconds. The mistakes it made are now test cases. `llama3.2` has not been tried. To choose a model, set `OLLAMA_MODEL` in `backend/.env`.
 
@@ -28,9 +28,11 @@ Checked by hand with one real local model, `deephat` (7B): replies took about 7 
 - **Practice.** Each question is a stored activity answered through `POST /attempts`. The answer key is never sent to the browser. Only Team 2's reviewed question bank is used. Setting `TUTOR_AI_PRACTICE=True` lets the model write questions, which stay hidden from the course catalogue.
 - **Observations (GB-05, proposal).** `GET /tutoring/observations` and `GET /faculty/tutor-observations` list concepts a learner has asked about three or more times in 14 days without solving one since.
 
+- **Learner profile (Team 1).** Optional, set by `LEARNER_PROFILE_URL`. Preferences and weak areas from the profile shape the wording and the first practice set. The help level still comes only from Team 2's selector. After an attempt is saved, it is sent to the profile service in the background as `TEAM_2_SVCE`, because Tandem marked it. If Team 2 later sends results there directly, one of the two must be switched off so they are not counted twice.
+
 ## Changes to files Team 2 owns
 
-- `execution_routes.py`, `assessment_routes.py`: both now use one shared function to decide whether an attempt was assisted.
+- `execution_routes.py`, `assessment_routes.py`: both now use one shared function to decide whether an attempt was assisted, and pass saved attempts to the learner profile link.
 - `problem_routes.py`, `course_routes.py`: hide model-written practice questions.
 - `faculty_routes.py`: one new read-only endpoint.
 - `core/config.py`: `backend/.env` is now read wherever the server is started from.

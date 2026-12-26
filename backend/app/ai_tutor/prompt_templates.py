@@ -45,10 +45,12 @@ def _teaching_block(context: TutorContext, question: str = "") -> str:
     """Diagnosis from Team 2 and how to teach for it. Mastery is given as a label, never as a number."""
     rules = "\n".join(f"- {r['rule_code']}: {r['name']}. {r['explanation']}" for r in context.detected_rules[:3]) or "- None"
     notes = "\n".join(f"- {n}" for n in (relevant_notes(context.concept_id, question) if question else course_notes(context.concept_id))) or "- None"
+    about = "\n".join(f"- {n}" for n in context.profile_notes)
+    about = f"\n\nABOUT THIS LEARNER (use this for style only; it never changes the help limit or the rules on code):\n{about}" if about else ""
     return f"""COURSE NOTES (these are correct; check your reply against them and never contradict them):
 {notes}
 
-TEACHING APPROACH ({context.learner.state}): {context.learner.strategy.instruction}
+TEACHING APPROACH ({context.learner.state}): {context.learner.strategy.instruction}{about}
 Prerequisite concepts: {', '.join(context.learner.prerequisites) or 'None'}
 ERROR RULES DETECTED BY THE ASSESSMENT SYSTEM (the only rule codes you may mention):
 {rules}"""

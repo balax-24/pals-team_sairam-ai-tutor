@@ -316,3 +316,35 @@ async def test_moonshot_horizon_1_through_4_endpoints(api_client: AsyncClient):
     )
     assert r_fed.status_code == 200
     assert r_fed.json()["global_summary"]["total_rounds"] >= 3
+
+
+@pytest.mark.asyncio
+async def test_assisted_results_are_kept_but_do_not_change_mastery(api_client):
+    url = "/api/v1/students/STU-2026-001"
+
+    async def mastery():
+        bundle = (await api_client.get(f"{url}/context-bundle", params={"course_id": "CS301_WAD", "view": "tutor"})).json()
+        return {m["concept_id"]: m["mastery"] for m in bundle["mastery_states"]}
+
+    def event(key, assisted):
+        return {
+            "idempotency_key": key, "student_id": "STU-2026-001", "course_id": "CS301_WAD", "source_team": "TEAM_2_SVCE",
+            "event_type": "CODE_SUBMITTED", "modality": "lab", "occurred_at": datetime.now(timezone.utc).isoformat(),
+            "normalized_score": 1.0, "concept_attributions": [{"concept_id": "css_flexbox_grid", "weight": 1.0}],
+            "evidence": {"assisted": assisted},
+        }
+
+    before = await mastery()
+    replay_before = (await api_client.post(f"{url}/replay")).json()
+    r = await api_client.post("/api/v1/events", json=event("assisted-1", True))
+    assert r.status_code == 201 and r.json()["counted"] is False
+    assert await mastery() == before
+    stored = (await api_client.get(f"{url}/events")).json()["events"]
+    assert any(e["evidence"].get("assisted") for e in stored)
+    replay_after = (await api_client.post(f"{url}/replay")).json()
+    assert replay_after["events_replayed"] == replay_before["events_replayed"]
+    assert replay_after["overall_progress_pct"] == replay_before["overall_progress_pct"]
+
+    r = await api_client.post("/api/v1/events", json=event("alone-1", False))
+    assert r.json()["counted"] is True
+    assert (await mastery())["css_flexbox_grid"] > before["css_flexbox_grid"]

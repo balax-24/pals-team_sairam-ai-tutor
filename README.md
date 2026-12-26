@@ -7,7 +7,7 @@ Work by **Team Sairam** (Sri Sairam Engineering College) for the PALS T2I tutori
 | **Student learning profile and course knowledge base** (Team 1) | Course concepts and prerequisites, student onboarding, mastery for each concept, and an API that gives other teams a student's learning profile | [learner-profile/](learner-profile/README.md) |
 | **AI tutor prototype** | Hints, error explanations, practice questions and chat that help students without giving away answers. Built on the **Tandem** platform by **Team Pseudocode** (Sri Venkateswara College of Engineering) | `backend/` and `frontend/`, described below |
 
-**The two parts are not connected yet.** They run side by side, and the tutor uses Tandem's own mastery records, not the learner profile.
+**The two parts work together or on their own.** When [connected](#5-connect-the-learner-profile-optional), the tutor reads each student's profile and sends their results back to it.
 
 **Integrating with us?** Start with [what the learner profile shares](learner-profile/README.md#for-partner-teams).
 
@@ -94,6 +94,25 @@ npm start
 
 Then set `WEB_RUNNER_URL=http://127.0.0.1:8100` in `backend/.env` and restart the backend. This is for local use only. See the [backend README](backend/README.md) before using it on a real server.
 
+### 5. Connect the learner profile (optional)
+
+1. Start the profile API on port 8010, as described in [learner-profile/](learner-profile/README.md#1-profile-api).
+2. Add this to `backend/.env` and restart the backend:
+
+   ```ini
+   LEARNER_PROFILE_URL=http://127.0.0.1:8010
+   ```
+
+3. Sign up in the tutor with an ID that exists in the profile service, such as `STU-2026-006`, to see a filled-in profile on the Tutor page. For any other ID, a profile is created after the first result.
+
+What it does:
+
+- **Reads:** how the student likes explanations, their experience, and their weak areas. These shape how the tutor explains, and what it suggests practising first. They never change the help level.
+- **Sends:** every marked result on the 13 concepts both courses share. Results wait and are sent later if the profile service is off.
+- **Results given after help** are saved in the profile's history but do not change mastery there.
+
+**Use made-up students only for now.** Students are matched by ID alone, so anyone who signs up with an ID can see that student's preferences and weak areas and add results to that profile. The student's name and ID are sent to the profile service.
+
 ## Settings
 
 These go in `backend/.env`. Never commit that file.
@@ -103,6 +122,7 @@ These go in `backend/.env`. Never commit that file.
 | `OLLAMA_MODEL` | `llama3.2` | The AI model to use |
 | `OLLAMA_TIMEOUT_SECONDS` | `60.0` | How long to wait before using a built-in answer |
 | `TUTOR_AI_PRACTICE` | `False` | Lets the AI write practice questions. Keep it off until someone can review them |
+| `LEARNER_PROFILE_URL` | empty | Address of the learner profile API. Empty means the tutor works on its own |
 | `WEB_RUNNER_URL` | empty | Address of the code runner |
 | `FACULTY_API_KEY` | empty | Password for the instructor page. **Set this before anyone else can reach the server** |
 | `AUTH_SECRET` | empty | Secret that keeps logins valid. If empty, everyone is signed out when the backend restarts |
@@ -130,6 +150,7 @@ backend/
     guardrails.py          Blocks early solutions, grading and invented errors
     templates.py           Built-in answers and course notes
     chat.py                Follow-up questions
+    learner_profile.py     Link to the learner profile service
     orchestrator.py        Connects the parts and logs every reply
   app/intelligence/      Mastery estimate and help-level rules (Team Pseudocode)
   app/content/           Course, exercises and question bank
@@ -154,6 +175,7 @@ All paths start with `/api/v1`. Every call except the health check needs the stu
 | `POST /tutoring/chat` | Send a chat message |
 | `GET /tutoring/chat` | Get the latest conversation |
 | `GET /tutoring/observations` | Concepts the student keeps asking about |
+| `GET /tutoring/learner-profile` | What the tutor knows from the student's learner profile |
 | `GET /tutoring/health` | Is the tutor and its AI model working? |
 
 ## Credits

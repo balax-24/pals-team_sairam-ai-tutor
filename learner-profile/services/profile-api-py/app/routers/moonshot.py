@@ -11,7 +11,7 @@ from app.db import get_db
 from app.models import LearningEvent, Student, StudentOnboardingResponse
 from app.routers.events import ingest_learning_event
 from app.routers.students import _load_student_rust_state
-from app.schemas import ConceptAttributionIn, LearningEventIn
+from app.schemas import ConceptAttributionIn, LearningEventIn, counts_toward_mastery
 from app.services.federated_dp import federated_coordinator
 from app.services.graph_rag import build_graph_rag_context
 from app.services.hypergraph import HYPEREDGES, compute_hypergraph_transfer
@@ -126,6 +126,7 @@ async def causal_counterfactual(student_id: str, payload: CausalIn, request: Req
             "attributions": e.concept_attributions,
         }
         for e in ev_rows
+        if counts_toward_mastery(e.evidence_payload)
     ]
     req_body = {
         "trace_id": getattr(request.state, "trace_id", "tr_cf"),

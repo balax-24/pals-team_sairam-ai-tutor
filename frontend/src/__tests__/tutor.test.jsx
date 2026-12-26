@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ScaffoldingPanel from '../components/workspace/ScaffoldingPanel';
+import LearnerProfileNote from '../components/tutor/LearnerProfileNote';
 import TutorChat from '../components/tutor/TutorChat';
 import TutorPage from '../pages/TutorPage';
 import { assessmentService } from '../services/assessmentService';
@@ -29,8 +30,33 @@ describe('Hint ladder', () => {
   });
 });
 
+describe('Learner profile note', () => {
+  const show = (data) => {
+    vi.spyOn(tutoringService, 'learnerProfile').mockResolvedValue({ data });
+    return render(<LearnerProfileNote />);
+  };
+
+  it('shows the preference and weak areas from the profile', async () => {
+    show({ status: 'found', explanation_preference: 'Theory first', focus: [{ name: 'CSS Flexbox & Grid Layouts', concept_id: 'css_flexbox' }] });
+    expect(await screen.findByText('Theory first')).toBeTruthy();
+    expect(screen.getByText(/css flexbox & grid layouts/i)).toBeTruthy();
+  });
+
+  it('says the tutor still works when the profile cannot be reached', async () => {
+    show({ status: 'unavailable', focus: [] });
+    expect(await screen.findByText(/tutor still works/i)).toBeTruthy();
+  });
+
+  it('stays hidden when the link is off', async () => {
+    const { container } = show({ status: 'off', focus: [] });
+    await waitFor(() => expect(tutoringService.learnerProfile).toHaveBeenCalled());
+    expect(container.textContent).toBe('');
+  });
+});
+
 describe('Tutor page', () => {
   beforeEach(() => {
+    vi.spyOn(tutoringService, 'learnerProfile').mockResolvedValue({ data: { status: 'off', focus: [] } });
     vi.spyOn(tutoringService, 'latestChat').mockResolvedValue({ data: { conversation_id: null, turns: [] } });
     vi.spyOn(curriculumService, 'getCourseTopics').mockResolvedValue({ data: { topics: [{ id: 4, code: 'css_flexbox', name: 'CSS Flexbox' }] } });
   });

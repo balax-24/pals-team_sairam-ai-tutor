@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.ai_tutor.learner_policy import assistance_for_attempt
+from app.ai_tutor.learner_profile import share_results
 from app.content.web_misconceptions import get_default_web_rules
 from app.core.auth import get_auth_learner_id, resolve_learner
 from app.core.database import get_db
@@ -375,6 +376,7 @@ async def submit_code(
     ml_summary["learning_priorities"] = [p.model_dump(mode="json") for p in priorities]
 
     db.commit()
+    share_results(db, payload.learner_id)
 
     response_payload = ExecutionResultResponse(
         status=status_str,

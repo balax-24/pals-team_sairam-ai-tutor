@@ -73,6 +73,11 @@ export const tutoringService = {
     return await apiClient.get('/tutoring/chat', { params: { student_id: learnerId, activity_id: activityId || undefined } });
   },
 
+  /** What the tutor knows from the learner's Team 1 profile. `status` is off, unavailable, missing or found. */
+  async learnerProfile({ learnerId = currentLearnerId() } = {}) {
+    return await apiClient.get('/tutoring/learner-profile', { params: { student_id: learnerId } });
+  },
+
   async simplifyConcept({ learnerId = currentLearnerId(), concept }) {
     return await apiClient.post(
       '/tutoring/simplify-concept',
