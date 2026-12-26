@@ -1,0 +1,69 @@
+include:
+  - docker-compose.core.yml
+
+services:
+  t1-ai-agents:
+    build:
+      context: ..
+      dockerfile: services/ai-agents-py/Dockerfile
+    container_name: t1-ai-agents
+    environment:
+      PROFILE_API_URL: http://t1-profile-api:8010
+    ports:
+      - "8012:8012"
+    depends_on:
+      - t1-profile-api
+
+  t1-kong:
+    image: kong:3.8
+    container_name: t1-kong
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+    volumes:
+      - ../infra/kong/kong.yml:/kong/declarative/kong.yml:ro
+    ports:
+      - "8020:8000"
+      - "127.0.0.1:8021:8001"
+    depends_on:
+      - t1-profile-api
+      - t1-ai-agents
+
+  t1-temporal:
+    image: temporalio/auto-setup:1.25.2
+    container_name: t1-temporal
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: pals
+      POSTGRES_PWD: ${TEAM1_DB_PASSWORD}
+      POSTGRES_SEEDS: t1-postgres
+    ports:
+      - "7233:7233"
+    depends_on:
+      t1-postgres:
+        condition: service_healthy
+
+  t1-temporal-ui:
+    image: temporalio/ui:2.31.2
+    container_name: t1-temporal-ui
+    environment:
+      TEMPORAL_ADDRESS: t1-temporal:7233
+    ports:
+      - "8233:8080"
+    depends_on:
+      - t1-temporal
+
+  t1-portal:
+    build:
+      context: ..
+      dockerfile: services/learning-portal-ts/Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8020
+    container_name: t1-portal
+    ports:
+      - "3000:3000"
+    depends_on:
+      - t1-kong

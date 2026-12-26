@@ -1,6 +1,19 @@
-# AI Tutor for Web and Mobile Development
+# PALS T2I: Team Sairam
 
-A tutor that helps students learn HTML, CSS, JavaScript and SQL without giving away the answers. Built by **Team Sairam** (Sri Sairam Engineering College) for the PALS T2I internship, on top of the **Tandem** platform by **Team Pseudocode** (Sri Venkateswara College of Engineering).
+Work by **Team Sairam** (Sri Sairam Engineering College) for the PALS T2I tutoring system. The repo has two parts:
+
+| Part | What it does | Where |
+|---|---|---|
+| **Student learning profile and course knowledge base** (Team 1) | Course concepts and prerequisites, student onboarding, mastery for each concept, and an API that gives other teams a student's learning profile | [learner-profile/](learner-profile/README.md) |
+| **AI tutor prototype** | Hints, error explanations, practice questions and chat that help students without giving away answers. Built on the **Tandem** platform by **Team Pseudocode** (Sri Venkateswara College of Engineering) | `backend/` and `frontend/`, described below |
+
+**The two parts are not connected yet.** They run side by side, and the tutor uses Tandem's own mastery records, not the learner profile.
+
+**Integrating with us?** Start with [what the learner profile shares](learner-profile/README.md#for-partner-teams).
+
+---
+
+# AI tutor prototype
 
 - **Showing it to someone?** Follow the 6-minute [demo script](DEMO.md).
 - **Checking it against the requirements?** See the [status and open questions](backend/docs/team3_ai_tutor.md).
@@ -124,6 +137,7 @@ backend/
   runner/                Runs JavaScript and SQL exercises
   tests/                 Backend tests; the tutor's are in test_team3_ai_tutor.py
 frontend/src/            The website (React)
+learner-profile/         Student profiles and course knowledge base (Team Sairam, Team 1)
 ```
 
 ## Tutor API
@@ -144,5 +158,5 @@ All paths start with `/api/v1`. Every call except the health check needs the stu
 
 ## Credits
 
-- **Team Sairam**, Sri Sairam Engineering College: the AI tutor, chat and tutor screens.
+- **Team Sairam** (Balaharish S and Pavithra M), Sri Sairam Engineering College: the learner profile, and the AI tutor, chat and tutor screens.
 - **Team Pseudocode**, Sri Venkateswara College of Engineering: the [Tandem platform](https://github.com/sharveshcm2940/Team-PseudoCode), including marking, mastery tracking, error diagnosis and the first version of the tutor.

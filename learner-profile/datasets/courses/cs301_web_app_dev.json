@@ -1,0 +1,272 @@
+{
+  "course_id": "CS301_WAD",
+  "title": "Web Application Development (HTML, CSS, JS, PHP, MySQL)",
+  "version": "1.0.0",
+  "topics": [
+    { "topic_id": "top_html", "name": "HTML Foundations", "order": 1 },
+    { "topic_id": "top_css", "name": "CSS & Responsive UI", "order": 2 },
+    { "topic_id": "top_js", "name": "JavaScript & DOM", "order": 3 },
+    { "topic_id": "top_php", "name": "PHP Backend", "order": 4 },
+    { "topic_id": "top_mysql", "name": "MySQL Persistence", "order": 5 }
+  ],
+  "concepts": [
+    {
+      "concept_id": "html_structure",
+      "topic_id": "top_html",
+      "name": "HTML Document Structure & Semantic Tags",
+      "description": "Core HTML5 document anatomy, headings, lists, links, media, and landmark semantics.",
+      "difficulty": 1,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.012,
+      "p_init": 0.30,
+      "p_learn": 0.25,
+      "p_slip": 0.08,
+      "p_guess": 0.20,
+      "learning_objectives": [
+        { "id": "LO-1.1", "bloom_level": "Remember", "text": "Construct valid semantic HTML5 page layouts.", "expected_competency": "Writes clean semantic markup with header, main, nav, and section tags." }
+      ]
+    },
+    {
+      "concept_id": "html_forms_inputs",
+      "topic_id": "top_html",
+      "name": "HTML Forms & Input Controls",
+      "description": "Form elements, method/action attributes, input types, labels, and built-in constraint attributes.",
+      "difficulty": 2,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.015,
+      "p_init": 0.28,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.20,
+      "learning_objectives": [
+        { "id": "LO-1.2", "bloom_level": "Apply", "text": "Build accessible HTML5 forms with labels and native constraints.", "expected_competency": "Uses proper input types, name attributes, required/pattern constraints." }
+      ]
+    },
+    {
+      "concept_id": "html_semantic_a11y",
+      "topic_id": "top_html",
+      "name": "Web Accessibility & ARIA Basics",
+      "description": "Accessible form labels, alt attributes, keyboard navigation, and ARIA roles.",
+      "difficulty": 2,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.014,
+      "p_init": 0.25,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.20,
+      "learning_objectives": [
+        { "id": "LO-1.3", "bloom_level": "Understand", "text": "Ensure HTML components meet basic WCAG accessibility.", "expected_competency": "Pairs every control with accessible labels and landmark structure." }
+      ]
+    },
+    {
+      "concept_id": "css_selectors_box",
+      "topic_id": "top_css",
+      "name": "CSS Selectors & Box Model",
+      "description": "Specificity, cascade, margin, border, padding, content sizing, and box-sizing.",
+      "difficulty": 2,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.015,
+      "p_init": 0.28,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.20,
+      "learning_objectives": [
+        { "id": "LO-2.1", "bloom_level": "Apply", "text": "Style DOM elements deterministically using CSS specificity and box model.", "expected_competency": "Predicts spacing, border-box sizing, and selector precedence." }
+      ]
+    },
+    {
+      "concept_id": "css_flexbox_grid",
+      "topic_id": "top_css",
+      "name": "CSS Flexbox & Grid Layouts",
+      "description": "One-dimensional Flexbox alignment and two-dimensional CSS Grid template layouts.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.016,
+      "p_init": 0.25,
+      "p_learn": 0.20,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-2.2", "bloom_level": "Apply", "text": "Arrange multi-column responsive components with Flexbox and Grid.", "expected_competency": "Builds navbars, card grids, and aligned form layouts cleanly." }
+      ]
+    },
+    {
+      "concept_id": "css_responsive_media",
+      "topic_id": "top_css",
+      "name": "Responsive Design & Media Queries",
+      "description": "Mobile-first breakpoints, fluid units (rem, %, vw), and adaptive layouts.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.016,
+      "p_init": 0.24,
+      "p_learn": 0.20,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-2.3", "bloom_level": "Apply", "text": "Adapt UI layouts across mobile, tablet, and desktop viewports.", "expected_competency": "Writes clean media queries and fluid typography/grid rules." }
+      ]
+    },
+    {
+      "concept_id": "js_syntax_types",
+      "topic_id": "top_js",
+      "name": "JavaScript Core Syntax, Scope & Functions",
+      "description": "let/const, closures, arrays/objects, arrow functions, and control flow.",
+      "difficulty": 2,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.018,
+      "p_init": 0.28,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-3.1", "bloom_level": "Understand", "text": "Write modular ES6+ functions and manipulate objects/arrays.", "expected_competency": "Uses const/let scoping, map/filter/reduce, and pure functions." }
+      ]
+    },
+    {
+      "concept_id": "js_dom_events",
+      "topic_id": "top_js",
+      "name": "DOM Manipulation & Event Listeners",
+      "description": "querySelector, addEventListener, event bubbling, and dynamic DOM updates.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.020,
+      "p_init": 0.24,
+      "p_learn": 0.20,
+      "p_slip": 0.11,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-3.2", "bloom_level": "Apply", "text": "Bind event handlers and mutate DOM state safely.", "expected_competency": "Handles click/input/submit events and updates DOM nodes cleanly." }
+      ]
+    },
+    {
+      "concept_id": "js_form_validation",
+      "topic_id": "top_js",
+      "name": "JavaScript Client-Side Form Validation",
+      "description": "Intercepting submit events with event.preventDefault(), regex checks, and inline error feedback.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.020,
+      "p_init": 0.22,
+      "p_learn": 0.20,
+      "p_slip": 0.12,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-3.3", "bloom_level": "Analyze", "text": "Prevent invalid form submissions and render field-level validation errors.", "expected_competency": "Calls event.preventDefault() and validates email/password/required rules before submit." }
+      ]
+    },
+    {
+      "concept_id": "js_async_fetch",
+      "topic_id": "top_js",
+      "name": "Asynchronous JS, Promises & Fetch API",
+      "description": "async/await, Fetch JSON requests, HTTP status handling, and try/catch error boundaries.",
+      "difficulty": 4,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.022,
+      "p_init": 0.20,
+      "p_learn": 0.19,
+      "p_slip": 0.12,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-3.4", "bloom_level": "Apply", "text": "Consume REST APIs asynchronously with robust error handling.", "expected_competency": "Uses async/await with response.ok checks and JSON parsing." }
+      ]
+    },
+    {
+      "concept_id": "php_request_handling",
+      "topic_id": "top_php",
+      "name": "PHP Request Handling ($_GET / $_POST)",
+      "description": "Handling HTTP methods, superglobals, JSON responses, and server-side routing basics.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.018,
+      "p_init": 0.24,
+      "p_learn": 0.21,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-4.1", "bloom_level": "Apply", "text": "Process form POST payloads in PHP and return structured responses.", "expected_competency": "Checks REQUEST_METHOD and safely extracts POST fields." }
+      ]
+    },
+    {
+      "concept_id": "php_input_sanitisation",
+      "topic_id": "top_php",
+      "name": "PHP Server-Side Validation & Input Sanitisation",
+      "description": "filter_var, htmlspecialchars, XSS defense, and strict server-side payload validation.",
+      "difficulty": 4,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.018,
+      "p_init": 0.20,
+      "p_learn": 0.20,
+      "p_slip": 0.12,
+      "p_guess": 0.15,
+      "learning_objectives": [
+        { "id": "LO-4.2", "bloom_level": "Evaluate", "text": "Sanitise and validate untrusted user inputs on the server prior to DB writes.", "expected_competency": "Applies filter_input/htmlspecialchars and rejects malformed requests." }
+      ]
+    },
+    {
+      "concept_id": "php_sessions_auth",
+      "topic_id": "top_php",
+      "name": "PHP Sessions, Cookies & Password Hashing",
+      "description": "session_start, password_hash/password_verify, CSRF tokens, and protected endpoints.",
+      "difficulty": 4,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.020,
+      "p_init": 0.20,
+      "p_learn": 0.19,
+      "p_slip": 0.11,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-4.3", "bloom_level": "Apply", "text": "Implement secure session authentication using password_hash.", "expected_competency": "Stores bcrypt/argon2 hashes and regenerates session IDs on login." }
+      ]
+    },
+    {
+      "concept_id": "mysql_schema_crud",
+      "topic_id": "top_mysql",
+      "name": "MySQL Relational Schema & CRUD Queries",
+      "description": "Primary/foreign keys, normalization, SELECT/INSERT/UPDATE/DELETE, and JOINs.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.015,
+      "p_init": 0.28,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-5.1", "bloom_level": "Apply", "text": "Design normalized relational tables and query them with SQL JOINs.", "expected_competency": "Defines foreign keys and writes accurate multi-table SELECT/CRUD queries." }
+      ]
+    },
+    {
+      "concept_id": "mysql_prepared_queries",
+      "topic_id": "top_mysql",
+      "name": "MySQL Prepared Statements & SQLi Prevention",
+      "description": "PDO / mysqli parameterized prepared statements preventing SQL injection.",
+      "difficulty": 4,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.015,
+      "p_init": 0.24,
+      "p_learn": 0.21,
+      "p_slip": 0.10,
+      "p_guess": 0.15,
+      "learning_objectives": [
+        { "id": "LO-5.2", "bloom_level": "Apply", "text": "Execute parameterized PDO/mysqli queries immune to SQL injection.", "expected_competency": "Uses prepare() + bind_param/execute() exclusively for user-supplied parameters." }
+      ]
+    }
+  ],
+  "prerequisites": [
+    { "from": "html_structure", "to": "html_forms_inputs", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "html_structure", "to": "html_semantic_a11y", "weight": 0.75, "kind": "SOFT_PREREQ" },
+    { "from": "html_structure", "to": "css_selectors_box", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "css_selectors_box", "to": "css_flexbox_grid", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "css_flexbox_grid", "to": "css_responsive_media", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "html_structure", "to": "js_dom_events", "weight": 0.70, "kind": "SOFT_PREREQ" },
+    { "from": "js_syntax_types", "to": "js_dom_events", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "html_forms_inputs", "to": "js_form_validation", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "js_dom_events", "to": "js_form_validation", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "js_dom_events", "to": "js_async_fetch", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "html_forms_inputs", "to": "php_request_handling", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "php_request_handling", "to": "php_input_sanitisation", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "js_form_validation", "to": "php_input_sanitisation", "weight": 0.70, "kind": "SOFT_PREREQ" },
+    { "from": "php_request_handling", "to": "php_sessions_auth", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "mysql_schema_crud", "to": "mysql_prepared_queries", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "php_input_sanitisation", "to": "mysql_prepared_queries", "weight": 0.80, "kind": "HARD_PREREQ" }
+  ]
+}

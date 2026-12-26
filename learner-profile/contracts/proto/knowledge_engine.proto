@@ -1,0 +1,128 @@
+syntax = "proto3";
+package pals.team1.v1;
+
+service KnowledgeEngine {
+  rpc ValidateDAG (DagPayload) returns (DagValidationResult);
+  rpc ComputeMasteryUpdate (MasteryUpdateRequest) returns (MasteryUpdateResponse);
+  rpc ComputeBatchMastery (BatchMasteryRequest) returns (BatchMasteryResponse);
+  rpc ReplayStudentHistory (ReplayRequest) returns (StudentStateSnapshot);
+  rpc GetRemediationPath (RemediationPathRequest) returns (RemediationPathResponse);
+}
+
+message ConceptNode {
+  string concept_id = 1;
+  double target_mastery = 2;
+  double decay_lambda = 3;
+  double p_init = 4;
+  double p_learn = 5;
+  double p_slip = 6;
+  double p_guess = 7;
+}
+
+message PrereqEdge {
+  string from_concept_id = 1;
+  string to_concept_id = 2;
+  double weight = 3;
+  string kind = 4; // HARD_PREREQ | SOFT_PREREQ | CO_REQ
+}
+
+message DagPayload {
+  string trace_id = 1;
+  string course_id = 2;
+  repeated ConceptNode concepts = 3;
+  repeated PrereqEdge edges = 4;
+}
+
+message DagValidationResult {
+  bool is_valid = 1;
+  repeated string topological_order = 2;
+  repeated string cycle_nodes = 3;
+  repeated string orphan_nodes = 4;
+  uint64 duration_us = 5;
+}
+
+message CurrentConceptState {
+  string concept_id = 1;
+  double mastery_prob = 2;
+  double confidence = 3;
+  int64 last_event_epoch_sec = 4;
+  uint32 evidence_count = 5;
+  bool has_active_misconception = 6;
+}
+
+message ConceptAttribution {
+  string concept_id = 1;
+  double weight = 2;
+}
+
+message MasteryUpdateRequest {
+  string trace_id = 1;
+  string student_id_hash = 2;
+  DagPayload dag = 3;
+  repeated CurrentConceptState current_states = 4;
+  string modality = 5;           // onboarding_diagnostic | quiz | assignment | project | lab | diagnostic | tutor_check
+  double normalized_score = 6;   // [0.0, 1.0]
+  int64 occurred_epoch_sec = 7;
+  repeated ConceptAttribution attributions = 8;
+}
+
+message UpdatedConceptState {
+  string concept_id = 1;
+  double mastery_prob = 2;
+  double confidence = 3;
+  string tier = 4;
+  double prereq_readiness = 5;
+  bool prereq_blocked = 6;
+  string blocking_prereq_id = 7;
+  double delta_mastery = 8;
+}
+
+message MasteryUpdateResponse {
+  repeated UpdatedConceptState updated_states = 1;
+  double overall_progress_pct = 2;
+  uint64 duration_us = 3;
+}
+
+message BatchMasteryRequest {
+  repeated MasteryUpdateRequest items = 1;
+}
+
+message BatchMasteryResponse {
+  repeated MasteryUpdateResponse results = 1;
+}
+
+message HistoricalEvent {
+  string event_id = 1;
+  string modality = 2;
+  double normalized_score = 3;
+  int64 occurred_epoch_sec = 4;
+  repeated ConceptAttribution attributions = 5;
+}
+
+message ReplayRequest {
+  string trace_id = 1;
+  string student_id_hash = 2;
+  DagPayload dag = 3;
+  repeated CurrentConceptState initial_priors = 4;
+  repeated HistoricalEvent events = 5;
+  int64 until_epoch_sec = 6;
+}
+
+message StudentStateSnapshot {
+  repeated UpdatedConceptState states = 1;
+  double overall_progress_pct = 2;
+  uint64 duration_us = 3;
+}
+
+message RemediationPathRequest {
+  string trace_id = 1;
+  DagPayload dag = 2;
+  repeated CurrentConceptState current_states = 3;
+  string target_concept_id = 4;
+}
+
+message RemediationPathResponse {
+  repeated string ordered_concept_ids = 1;
+  string root_blocker_concept_id = 2;
+  double target_prereq_readiness = 3;
+}

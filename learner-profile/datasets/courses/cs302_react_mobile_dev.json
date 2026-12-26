@@ -1,0 +1,185 @@
+{
+  "course_id": "CS302_RNM",
+  "title": "Modern Web & Mobile Frameworks (ReactJS & React Native)",
+  "version": "1.0.0",
+  "topics": [
+    { "topic_id": "top_reactjs", "name": "ReactJS Core", "order": 1 },
+    { "topic_id": "top_react_native", "name": "React Native Mobile", "order": 2 }
+  ],
+  "concepts": [
+    {
+      "concept_id": "react_jsx_components",
+      "topic_id": "top_reactjs",
+      "name": "JSX Syntax & Functional Components",
+      "description": "Declarative JSX expressions, component composition, keys, and conditional rendering.",
+      "difficulty": 2,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.016,
+      "p_init": 0.28,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-R1", "bloom_level": "Understand", "text": "Compose reusable functional React components using JSX.", "expected_competency": "Separates UI into clean functional components with stable list keys." }
+      ]
+    },
+    {
+      "concept_id": "react_props_state",
+      "topic_id": "top_reactjs",
+      "name": "Props, Lifting State & useState",
+      "description": "Unidirectional data flow, immutable state updates, and lifting shared state.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.018,
+      "p_init": 0.25,
+      "p_learn": 0.21,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-R2", "bloom_level": "Apply", "text": "Manage local and lifted component state immutably with useState.", "expected_competency": "Avoids direct state mutation and passes callbacks cleanly via props." }
+      ]
+    },
+    {
+      "concept_id": "react_hooks_effects",
+      "topic_id": "top_reactjs",
+      "name": "useEffect, Custom Hooks & Lifecycle",
+      "description": "Dependency arrays, cleanup functions, stale closures, and reusable custom hooks.",
+      "difficulty": 4,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.020,
+      "p_init": 0.20,
+      "p_learn": 0.19,
+      "p_slip": 0.12,
+      "p_guess": 0.15,
+      "learning_objectives": [
+        { "id": "LO-R3", "bloom_level": "Analyze", "text": "Synchronize side effects without infinite re-render loops or memory leaks.", "expected_competency": "Specifies accurate dependency arrays and cleanup callbacks." }
+      ]
+    },
+    {
+      "concept_id": "react_forms_routing",
+      "topic_id": "top_reactjs",
+      "name": "Controlled Forms & Client-Side Routing",
+      "description": "Controlled inputs, form validation, and multi-view SPA routing.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.018,
+      "p_init": 0.22,
+      "p_learn": 0.21,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-R4", "bloom_level": "Apply", "text": "Build controlled forms and parameterized client routes.", "expected_competency": "Syncs input state and handles dynamic route parameters cleanly." }
+      ]
+    },
+    {
+      "concept_id": "react_api_state",
+      "topic_id": "top_reactjs",
+      "name": "API Data Fetching, Caching & Error States",
+      "description": "Loading/error/empty UI states, AbortController, and optimistic UI updates.",
+      "difficulty": 4,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.022,
+      "p_init": 0.20,
+      "p_learn": 0.19,
+      "p_slip": 0.11,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-R5", "bloom_level": "Evaluate", "text": "Integrate REST backends into React with deterministic loading & error handling.", "expected_competency": "Cancels stale requests and displays actionable retry states." }
+      ]
+    },
+    {
+      "concept_id": "rn_core_components",
+      "topic_id": "top_react_native",
+      "name": "React Native Core Primitives (View, Text, FlatList)",
+      "description": "Native bridge primitives, SafeAreaView, ScrollView vs. virtualized FlatList.",
+      "difficulty": 2,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.016,
+      "p_init": 0.24,
+      "p_learn": 0.22,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-RN1", "bloom_level": "Apply", "text": "Render native mobile UI views and virtualized lists smoothly.", "expected_competency": "Uses FlatList for large datasets and respects SafeAreaView bounds." }
+      ]
+    },
+    {
+      "concept_id": "rn_flexbox_styling",
+      "topic_id": "top_react_native",
+      "name": "Mobile Flexbox & StyleSheet Layout",
+      "description": "Column-default Flexbox, StyleSheet.create, and cross-platform responsive dimensions.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.016,
+      "p_init": 0.24,
+      "p_learn": 0.21,
+      "p_slip": 0.10,
+      "p_guess": 0.18,
+      "learning_objectives": [
+        { "id": "LO-RN2", "bloom_level": "Apply", "text": "Craft consistent iOS and Android layouts using mobile Flexbox.", "expected_competency": "Understands column-first flexDirection and Platform-specific styling." }
+      ]
+    },
+    {
+      "concept_id": "rn_stack_tab_navigation",
+      "topic_id": "top_react_native",
+      "name": "React Navigation (Stack & Tab Navigators)",
+      "description": "Screen stacks, bottom tabs, typed route params, and deep linking.",
+      "difficulty": 3,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.018,
+      "p_init": 0.22,
+      "p_learn": 0.20,
+      "p_slip": 0.11,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-RN3", "bloom_level": "Apply", "text": "Structure multi-screen mobile flows with Stack and Tab navigators.", "expected_competency": "Passes typed parameters safely and manages back-stack transitions." }
+      ]
+    },
+    {
+      "concept_id": "rn_async_storage_api",
+      "topic_id": "top_react_native",
+      "name": "AsyncStorage Persistence & Offline Sync",
+      "description": "Local key-value persistence, auth token caching, and offline-resilient fetches.",
+      "difficulty": 4,
+      "target_mastery": 0.80,
+      "decay_lambda": 0.020,
+      "p_init": 0.20,
+      "p_learn": 0.19,
+      "p_slip": 0.11,
+      "p_guess": 0.16,
+      "learning_objectives": [
+        { "id": "LO-RN4", "bloom_level": "Apply", "text": "Persist user sessions and handle offline mobile state gracefully.", "expected_competency": "Hydrates local state from AsyncStorage and reconciles API syncs." }
+      ]
+    },
+    {
+      "concept_id": "rn_device_permissions",
+      "topic_id": "top_react_native",
+      "name": "Device APIs, Permissions & Native Build",
+      "description": "Camera/location runtime permissions, graceful denial UX, and release packaging.",
+      "difficulty": 4,
+      "target_mastery": 0.85,
+      "decay_lambda": 0.022,
+      "p_init": 0.18,
+      "p_learn": 0.18,
+      "p_slip": 0.12,
+      "p_guess": 0.15,
+      "learning_objectives": [
+        { "id": "LO-RN5", "bloom_level": "Create", "text": "Request runtime hardware permissions safely and handle denials.", "expected_competency": "Follows OS permission prompts with fallback UI when denied." }
+      ]
+    }
+  ],
+  "prerequisites": [
+    { "from": "react_jsx_components", "to": "react_props_state", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "react_props_state", "to": "react_hooks_effects", "weight": 0.90, "kind": "HARD_PREREQ" },
+    { "from": "react_props_state", "to": "react_forms_routing", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "react_hooks_effects", "to": "react_api_state", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "react_jsx_components", "to": "rn_core_components", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "rn_core_components", "to": "rn_flexbox_styling", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "rn_core_components", "to": "rn_stack_tab_navigation", "weight": 0.85, "kind": "HARD_PREREQ" },
+    { "from": "react_props_state", "to": "rn_stack_tab_navigation", "weight": 0.75, "kind": "SOFT_PREREQ" },
+    { "from": "react_api_state", "to": "rn_async_storage_api", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "rn_core_components", "to": "rn_async_storage_api", "weight": 0.75, "kind": "SOFT_PREREQ" },
+    { "from": "rn_stack_tab_navigation", "to": "rn_device_permissions", "weight": 0.80, "kind": "HARD_PREREQ" },
+    { "from": "rn_async_storage_api", "to": "rn_device_permissions", "weight": 0.75, "kind": "SOFT_PREREQ" }
+  ]
+}

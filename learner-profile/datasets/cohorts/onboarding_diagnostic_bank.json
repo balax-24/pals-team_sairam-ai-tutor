@@ -1,0 +1,76 @@
+{
+  "CS301_WAD": [
+    {
+      "question_id": "diag_wad_1",
+      "concept_id": "html_forms_inputs",
+      "prompt": "Which HTML attribute ensures a form input's value is included in the server POST payload under a specific key?",
+      "options": ["id", "name", "class", "placeholder"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_wad_2",
+      "concept_id": "css_flexbox_grid",
+      "prompt": "In CSS Flexbox, which property aligns flex items along the cross axis (vertically in row mode)?",
+      "options": ["justify-content", "align-items", "flex-wrap", "order"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_wad_3",
+      "concept_id": "js_dom_events",
+      "prompt": "Which method attaches an event handler without overwriting existing handlers on the same DOM element?",
+      "options": ["element.onclick =", "element.attach()", "element.addEventListener()", "document.listen()"],
+      "correct_index": 2
+    },
+    {
+      "question_id": "diag_wad_4",
+      "concept_id": "js_form_validation",
+      "prompt": "Inside a JavaScript 'submit' listener, what must be called to stop the browser from reloading the page when validation fails?",
+      "options": ["event.stopPropagation()", "event.preventDefault()", "return false only in addEventListener", "form.reset()"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_wad_5",
+      "concept_id": "php_input_sanitisation",
+      "prompt": "Which PHP function escapes HTML special characters to mitigate reflected XSS when rendering user input?",
+      "options": ["strip_spaces()", "htmlspecialchars()", "json_decode()", "mysqli_connect()"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_wad_6",
+      "concept_id": "mysql_prepared_queries",
+      "prompt": "Why are PDO/mysqli prepared statements preferred over string concatenation in SQL queries?",
+      "options": ["They skip indexing", "They separate SQL syntax from user parameters, preventing SQL injection", "They disable transactions", "They auto-encrypt passwords"],
+      "correct_index": 1
+    }
+  ],
+  "CS302_RNM": [
+    {
+      "question_id": "diag_rnm_1",
+      "concept_id": "react_props_state",
+      "prompt": "How should an array stored in React useState be updated when adding a new item?",
+      "options": ["items.push(x); setItems(items)", "setItems([...items, x])", "state.items = x", "forceUpdate()"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_rnm_2",
+      "concept_id": "react_hooks_effects",
+      "prompt": "What happens if an async data fetch inside useEffect omits a dependency array entirely?",
+      "options": ["Runs once on mount", "Runs after every render, risking an infinite loop", "Never executes", "Throws syntax error"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_rnm_3",
+      "concept_id": "rn_core_components",
+      "prompt": "Which React Native component efficiently virtualizes long scrollable lists on mobile devices?",
+      "options": ["<div>", "FlatList", "TableView", "ScrollPanel"],
+      "correct_index": 1
+    },
+    {
+      "question_id": "diag_rnm_4",
+      "concept_id": "rn_flexbox_styling",
+      "prompt": "What is the default flexDirection in React Native compared to web CSS?",
+      "options": ["row", "column", "grid", "inline"],
+      "correct_index": 1
+    }
+  ]
+}

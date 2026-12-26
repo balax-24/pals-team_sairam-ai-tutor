@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pals-t2i.sairam/schemas/course_concept_dag.schema.json",
+  "title": "CourseConceptDAG",
+  "type": "object",
+  "required": ["course_id", "title", "version", "topics", "concepts", "prerequisites"],
+  "properties": {
+    "course_id": { "type": "string", "minLength": 2 },
+    "title": { "type": "string" },
+    "version": { "type": "string" },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic_id", "name", "order"],
+        "properties": {
+          "topic_id": { "type": "string" },
+          "name": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept_id", "topic_id", "name", "difficulty", "target_mastery", "decay_lambda"],
+        "properties": {
+          "concept_id": { "type": "string" },
+          "topic_id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "target_mastery": { "type": "number", "minimum": 0.5, "maximum": 0.98 },
+          "decay_lambda": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.25 },
+          "p_init": { "type": "number", "minimum": 0.01, "maximum": 0.95 },
+          "p_learn": { "type": "number", "minimum": 0.01, "maximum": 0.9 },
+          "p_slip": { "type": "number", "minimum": 0.01, "maximum": 0.45 },
+          "p_guess": { "type": "number", "minimum": 0.01, "maximum": 0.45 },
+          "learning_objectives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "bloom_level", "text"],
+              "properties": {
+                "id": { "type": "string" },
+                "bloom_level": { "type": "string", "enum": ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"] },
+                "text": { "type": "string" },
+                "expected_competency": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "weight", "kind"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.0 },
+          "kind": { "type": "string", "enum": ["HARD_PREREQ", "SOFT_PREREQ", "CO_REQ"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pals-t2i.sairam/schemas/learning_event.schema.json",
+  "title": "LearningEvent",
+  "type": "object",
+  "required": ["idempotency_key", "student_id", "course_id", "source_team", "event_type", "modality", "occurred_at", "normalized_score", "concept_attributions"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "idempotency_key": { "type": "string", "minLength": 4 },
+    "student_id": { "type": "string" },
+    "course_id": { "type": "string" },
+    "source_team": { "type": "string", "enum": ["TEAM_1_SAIRAM", "TEAM_2_SVCE", "TEAM_3_KCG", "PORTAL_UI", "SEED_LOADER"] },
+    "event_type": { "type": "string" },
+    "modality": { "type": "string", "enum": ["onboarding_diagnostic", "quiz", "assignment", "project", "lab", "diagnostic", "tutor_check"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "normalized_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "concept_attributions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["concept_id", "weight"],
+        "properties": {
+          "concept_id": { "type": "string" },
+          "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.0 }
+        }
+      }
+    },
+    "evidence": { "type": "object" },
+    "artifact_uri": { "type": ["string", "null"] }
+  }
+}

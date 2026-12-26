@@ -1,0 +1,3736 @@
+{
+  "students": [
+    {
+      "student_id": "STU-2026-001",
+      "full_name": "Aarav Mehta",
+      "email": "stu-2026-001@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Fast-Track",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Practical experience",
+        "self_rated_understanding": 5,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Real-world examples",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "More than 1 hour per day"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-001_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-001",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-001_CS301_WAD_w2_web",
+          "student_id": "STU-2026-001",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-001_CS301_WAD_w4_js",
+          "student_id": "STU-2026-001",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.91,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-001_CS301_WAD_w6_php",
+          "student_id": "STU-2026-001",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.92,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 6"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-002",
+      "full_name": "Divya Nair",
+      "email": "stu-2026-002@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Fast-Track",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Practical experience",
+        "self_rated_understanding": 5,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Real-world examples",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "More than 1 hour per day"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-002_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-002",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-002_CS301_WAD_w2_web",
+          "student_id": "STU-2026-002",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-002_CS301_WAD_w4_js",
+          "student_id": "STU-2026-002",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.91,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-002_CS301_WAD_w6_php",
+          "student_id": "STU-2026-002",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.92,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 6"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-003",
+      "full_name": "Karthik Subramanian",
+      "email": "stu-2026-003@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Fast-Track",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Practical experience",
+        "self_rated_understanding": 5,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Real-world examples",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "More than 1 hour per day"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-003_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-003",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-003_CS301_WAD_w2_web",
+          "student_id": "STU-2026-003",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-003_CS301_WAD_w4_js",
+          "student_id": "STU-2026-003",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.91,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-003_CS301_WAD_w6_php",
+          "student_id": "STU-2026-003",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.92,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 6"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-004",
+      "full_name": "Sneha Iyer",
+      "email": "stu-2026-004@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Fast-Track",
+      "course_id": "CS302_RNM",
+      "onboarding": {
+        "prior_exposure": "Practical experience",
+        "self_rated_understanding": 5,
+        "challenging_concept_ids": [
+          "react_hooks_effects",
+          "rn_async_storage_api"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Real-world examples",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "More than 1 hour per day"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-004_CS302_RNM_w1_diag",
+          "student_id": "STU-2026-004",
+          "course_id": "CS302_RNM",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "react_jsx_components",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_core_components",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-004_CS302_RNM_w4_react",
+          "student_id": "STU-2026-004",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "react_props_state",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "react_hooks_effects",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-004_CS302_RNM_w7_rn",
+          "student_id": "STU-2026-004",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.89,
+          "concept_attributions": [
+            {
+              "concept_id": "rn_stack_tab_navigation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_async_storage_api",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-005",
+      "full_name": "Rohan Kulkarni",
+      "email": "stu-2026-005@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Fast-Track",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Practical experience",
+        "self_rated_understanding": 5,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Real-world examples",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "More than 1 hour per day"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-005_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-005",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-005_CS301_WAD_w2_web",
+          "student_id": "STU-2026-005",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-005_CS301_WAD_w4_js",
+          "student_id": "STU-2026-005",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.91,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-005_CS301_WAD_w6_php",
+          "student_id": "STU-2026-005",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.92,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 6"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-006",
+      "full_name": "Ananya Krishnan",
+      "email": "stu-2026-006@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-006_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-006",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-006_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-006",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-006_CS301_WAD_w5_js",
+          "student_id": "STU-2026-006",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-006_CS301_WAD_w7_be",
+          "student_id": "STU-2026-006",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-007",
+      "full_name": "Vikram Rajesh",
+      "email": "stu-2026-007@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-007_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-007",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-007_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-007",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-007_CS301_WAD_w5_js",
+          "student_id": "STU-2026-007",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-007_CS301_WAD_w7_be",
+          "student_id": "STU-2026-007",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-008",
+      "full_name": "Pooja Natarajan",
+      "email": "stu-2026-008@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS302_RNM",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "react_hooks_effects",
+          "rn_async_storage_api"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-008_CS302_RNM_w1_diag",
+          "student_id": "STU-2026-008",
+          "course_id": "CS302_RNM",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.55,
+          "concept_attributions": [
+            {
+              "concept_id": "react_jsx_components",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_core_components",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-008_CS302_RNM_w4_react",
+          "student_id": "STU-2026-008",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "react_props_state",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-008_CS302_RNM_w6_svce",
+          "student_id": "STU-2026-008",
+          "course_id": "CS302_RNM",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.4,
+          "concept_attributions": [
+            {
+              "concept_id": "react_hooks_effects",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_USEEFFECT_DEPS",
+            "severity": "MEDIUM",
+            "is_recurring": true,
+            "occurrences": 2,
+            "summary": "Omits dependency array in useEffect causing repeated API fetch loops."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-009",
+      "full_name": "Siddharth Menon",
+      "email": "stu-2026-009@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-009_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-009",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-009_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-009",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-009_CS301_WAD_w5_js",
+          "student_id": "STU-2026-009",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-009_CS301_WAD_w7_be",
+          "student_id": "STU-2026-009",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-010",
+      "full_name": "Meera Balasubramanian",
+      "email": "stu-2026-010@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-010_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-010",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-010_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-010",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-010_CS301_WAD_w5_js",
+          "student_id": "STU-2026-010",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-010_CS301_WAD_w7_be",
+          "student_id": "STU-2026-010",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-011",
+      "full_name": "Harish Venkatesh",
+      "email": "stu-2026-011@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-011_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-011",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-011_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-011",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-011_CS301_WAD_w5_js",
+          "student_id": "STU-2026-011",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-011_CS301_WAD_w7_be",
+          "student_id": "STU-2026-011",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-012",
+      "full_name": "Nandini Prakash",
+      "email": "stu-2026-012@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS302_RNM",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "react_hooks_effects",
+          "rn_async_storage_api"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-012_CS302_RNM_w1_diag",
+          "student_id": "STU-2026-012",
+          "course_id": "CS302_RNM",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.55,
+          "concept_attributions": [
+            {
+              "concept_id": "react_jsx_components",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_core_components",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-012_CS302_RNM_w4_react",
+          "student_id": "STU-2026-012",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "react_props_state",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-012_CS302_RNM_w6_svce",
+          "student_id": "STU-2026-012",
+          "course_id": "CS302_RNM",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.4,
+          "concept_attributions": [
+            {
+              "concept_id": "react_hooks_effects",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_USEEFFECT_DEPS",
+            "severity": "MEDIUM",
+            "is_recurring": true,
+            "occurrences": 2,
+            "summary": "Omits dependency array in useEffect causing repeated API fetch loops."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-013",
+      "full_name": "Pranav Srinivasan",
+      "email": "stu-2026-013@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Balanced",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "mysql_prepared_queries"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Advanced problem-solving",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Explain step-by-step",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-013_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-013",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.65,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-013_CS301_WAD_w3_ui",
+          "student_id": "STU-2026-013",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.8,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-013_CS301_WAD_w5_js",
+          "student_id": "STU-2026-013",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.76,
+          "concept_attributions": [
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_form_validation",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-013_CS301_WAD_w7_be",
+          "student_id": "STU-2026-013",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.84,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-014",
+      "full_name": "Keerthana Devi",
+      "email": "stu-2026-014@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w2_html",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w3_css",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w6_php",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-014_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-014",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-015",
+      "full_name": "Aditya Narayanan",
+      "email": "stu-2026-015@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w2_html",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w3_css",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w6_php",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-015_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-015",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-042",
+      "full_name": "Arjun K.",
+      "email": "stu-2026-042@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w2_html",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w3_css",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w6_php",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-042_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-042",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-017",
+      "full_name": "Lakshmi Narayan",
+      "email": "stu-2026-017@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w2_html",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w3_css",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w6_php",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-017_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-017",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-018",
+      "full_name": "Varun Sundaram",
+      "email": "stu-2026-018@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w2_html",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w3_css",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w6_php",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-018_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-018",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-019",
+      "full_name": "Shruti Ramesh",
+      "email": "stu-2026-019@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w2_html_q",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w2_html",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w3_css_q",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.88,
+          "concept_attributions": [
+            {
+              "concept_id": "css_selectors_box",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w3_css",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-02T09:00:00Z",
+          "normalized_score": 0.9,
+          "concept_attributions": [
+            {
+              "concept_id": "css_flexbox_grid",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 3"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w4_js1",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.85,
+          "concept_attributions": [
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_dom_events",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w4_sql_q",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.95,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w5_sql",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "PROJECT_REVIEWED",
+          "modality": "project",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.96,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_schema_crud",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed PROJECT_REVIEWED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w5_sql_p",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-16T09:00:00Z",
+          "normalized_score": 0.94,
+          "concept_attributions": [
+            {
+              "concept_id": "mysql_prepared_queries",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 5"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w6_php",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.42,
+          "concept_attributions": [
+            {
+              "concept_id": "php_input_sanitisation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 6"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w7_svce",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.25,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_PREVENT_DEFAULT",
+            "severity": "HIGH",
+            "is_recurring": true,
+            "occurrences": 3,
+            "summary": "Student validates email regex but omits event.preventDefault(), causing form reload."
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-019_CS301_WAD_w8_kcg",
+          "student_id": "STU-2026-019",
+          "course_id": "CS301_WAD",
+          "source_team": "TEAM_3_KCG",
+          "event_type": "TUTOR_CHECK_COMPLETED",
+          "modality": "tutor_check",
+          "occurred_at": "2026-12-07T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "js_form_validation",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "scaffolding_level": 2,
+            "hints_used": 1,
+            "summary": "Socratic session on DOM submit interception improved validation check."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-020",
+      "full_name": "Nikhil Raghavan",
+      "email": "stu-2026-020@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Prerequisite-Blocked",
+      "course_id": "CS302_RNM",
+      "onboarding": {
+        "prior_exposure": "Basic exposure",
+        "self_rated_understanding": 3,
+        "challenging_concept_ids": [
+          "react_hooks_effects",
+          "rn_async_storage_api"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Mastery",
+        "explanation_preference": "Step-by-step",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Give hints",
+        "daily_time_commitment": "1 hour"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-020_CS302_RNM_w1_diag",
+          "student_id": "STU-2026-020",
+          "course_id": "CS302_RNM",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.55,
+          "concept_attributions": [
+            {
+              "concept_id": "react_jsx_components",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_core_components",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-020_CS302_RNM_w4_react",
+          "student_id": "STU-2026-020",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "react_props_state",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-020_CS302_RNM_w6_svce",
+          "student_id": "STU-2026-020",
+          "course_id": "CS302_RNM",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.4,
+          "concept_attributions": [
+            {
+              "concept_id": "react_hooks_effects",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_USEEFFECT_DEPS",
+            "severity": "MEDIUM",
+            "is_recurring": true,
+            "occurrences": 2,
+            "summary": "Omits dependency array in useEffect causing repeated API fetch loops."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-021",
+      "full_name": "Ishaan Verma",
+      "email": "stu-2026-021@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Retention-Decayed",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 4,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Application",
+        "explanation_preference": "Practical demonstrations",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Show similar examples",
+        "daily_time_commitment": "30 min"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-021_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-021",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.52,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-021_CS301_WAD_w2_html",
+          "student_id": "STU-2026-021",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.82,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-021_CS301_WAD_w7_php",
+          "student_id": "STU-2026-021",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.58,
+          "concept_attributions": [
+            {
+              "concept_id": "php_request_handling",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-022",
+      "full_name": "Kavya Mohan",
+      "email": "stu-2026-022@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Retention-Decayed",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 4,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Application",
+        "explanation_preference": "Practical demonstrations",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Show similar examples",
+        "daily_time_commitment": "30 min"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-022_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-022",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.52,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-022_CS301_WAD_w2_html",
+          "student_id": "STU-2026-022",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.82,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-022_CS301_WAD_w7_php",
+          "student_id": "STU-2026-022",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.58,
+          "concept_attributions": [
+            {
+              "concept_id": "php_request_handling",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-023",
+      "full_name": "Deepak Shankar",
+      "email": "stu-2026-023@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Retention-Decayed",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 4,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Application",
+        "explanation_preference": "Practical demonstrations",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Show similar examples",
+        "daily_time_commitment": "30 min"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-023_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-023",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.52,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-023_CS301_WAD_w2_html",
+          "student_id": "STU-2026-023",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.82,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-023_CS301_WAD_w7_php",
+          "student_id": "STU-2026-023",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.58,
+          "concept_attributions": [
+            {
+              "concept_id": "php_request_handling",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 7"
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-024",
+      "full_name": "Rhea Thomas",
+      "email": "stu-2026-024@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Retention-Decayed",
+      "course_id": "CS302_RNM",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 4,
+        "challenging_concept_ids": [
+          "react_hooks_effects",
+          "rn_async_storage_api"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Application",
+        "explanation_preference": "Practical demonstrations",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Show similar examples",
+        "daily_time_commitment": "30 min"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-024_CS302_RNM_w1_diag",
+          "student_id": "STU-2026-024",
+          "course_id": "CS302_RNM",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.55,
+          "concept_attributions": [
+            {
+              "concept_id": "react_jsx_components",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "rn_core_components",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-024_CS302_RNM_w4_react",
+          "student_id": "STU-2026-024",
+          "course_id": "CS302_RNM",
+          "source_team": "PORTAL_UI",
+          "event_type": "ASSIGNMENT_GRADED",
+          "modality": "assignment",
+          "occurred_at": "2026-11-09T09:00:00Z",
+          "normalized_score": 0.72,
+          "concept_attributions": [
+            {
+              "concept_id": "react_props_state",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ASSIGNMENT_GRADED at week 4"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-024_CS302_RNM_w6_svce",
+          "student_id": "STU-2026-024",
+          "course_id": "CS302_RNM",
+          "source_team": "TEAM_2_SVCE",
+          "event_type": "MISCONCEPTION_DETECTED",
+          "modality": "diagnostic",
+          "occurred_at": "2026-11-23T09:00:00Z",
+          "normalized_score": 0.4,
+          "concept_attributions": [
+            {
+              "concept_id": "react_hooks_effects",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "misconception_code": "MISSING_USEEFFECT_DEPS",
+            "severity": "MEDIUM",
+            "is_recurring": true,
+            "occurrences": 2,
+            "summary": "Omits dependency array in useEffect causing repeated API fetch loops."
+          }
+        }
+      ]
+    },
+    {
+      "student_id": "STU-2026-025",
+      "full_name": "Tarun Gopalakrishnan",
+      "email": "stu-2026-025@example.com",
+      "program": "B.E. Computer Science and Engineering",
+      "year_of_study": 3,
+      "semester": 5,
+      "archetype": "Retention-Decayed",
+      "course_id": "CS301_WAD",
+      "onboarding": {
+        "prior_exposure": "Completed a course",
+        "self_rated_understanding": 4,
+        "challenging_concept_ids": [
+          "js_form_validation",
+          "php_input_sanitisation"
+        ],
+        "primary_objective": "Develop practical skills",
+        "target_proficiency": "Application",
+        "explanation_preference": "Practical demonstrations",
+        "preferred_materials": [
+          "Interactive exercises",
+          "Diagrams"
+        ],
+        "tutor_assistance_preference": "Show similar examples",
+        "daily_time_commitment": "30 min"
+      },
+      "events": [
+        {
+          "idempotency_key": "seed_STU-2026-025_CS301_WAD_w1_diag",
+          "student_id": "STU-2026-025",
+          "course_id": "CS301_WAD",
+          "source_team": "SEED_LOADER",
+          "event_type": "ONBOARDING_DIAGNOSTIC",
+          "modality": "onboarding_diagnostic",
+          "occurred_at": "2026-10-19T09:00:00Z",
+          "normalized_score": 0.52,
+          "concept_attributions": [
+            {
+              "concept_id": "html_structure",
+              "weight": 0.5
+            },
+            {
+              "concept_id": "js_syntax_types",
+              "weight": 0.5
+            }
+          ],
+          "evidence": {
+            "summary": "Seed ONBOARDING_DIAGNOSTIC at week 1"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-025_CS301_WAD_w2_html",
+          "student_id": "STU-2026-025",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-10-26T09:00:00Z",
+          "normalized_score": 0.82,
+          "concept_attributions": [
+            {
+              "concept_id": "html_forms_inputs",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 2"
+          }
+        },
+        {
+          "idempotency_key": "seed_STU-2026-025_CS301_WAD_w7_php",
+          "student_id": "STU-2026-025",
+          "course_id": "CS301_WAD",
+          "source_team": "PORTAL_UI",
+          "event_type": "QUIZ_SUBMITTED",
+          "modality": "quiz",
+          "occurred_at": "2026-11-30T09:00:00Z",
+          "normalized_score": 0.58,
+          "concept_attributions": [
+            {
+              "concept_id": "php_request_handling",
+              "weight": 1.0
+            }
+          ],
+          "evidence": {
+            "summary": "Seed QUIZ_SUBMITTED at week 7"
+          }
+        }
+      ]
+    }
+  ]
+}
