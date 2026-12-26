@@ -25,7 +25,8 @@ export function applyLocalDecay(mPrev: number, decayLambda: number, deltaDays: n
 }
 
 export function edgePredictMastery(mPrev: number, score: number, pLearn = 0.22): number {
-  const blended = mPrev + 0.75 * (score - mPrev);
+  // A lower score counts for less, as in the engine: one failed try is weak evidence.
+  const blended = mPrev + (score < mPrev ? 0.25 : 0.75) * (score - mPrev);
   const next = blended + (1.0 - blended) * pLearn * score;
   return Math.round(Math.min(0.99, Math.max(0.01, next)) * 1000) / 1000;
 }

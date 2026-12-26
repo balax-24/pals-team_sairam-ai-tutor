@@ -29,6 +29,14 @@ The AI tutor in this repo is a working example of both calls: see [learner_profi
 
 If a student is not enrolled in the course you ask for, the first call returns the course they are enrolled in. Check `student.course_id` in the reply.
 
+## How results change mastery
+
+- **One failed try is weak evidence.** A student at 60% who fails one coding exercise goes to about 45%. Three failures in a row bring them to about 24%, and passing afterwards brings them back up.
+- **Tests and projects count more** than practice checks.
+- **Forgetting is included.** Mastery fades while a concept is not practised, and the profile shows this at the next result. After a long break, one failure can look like a bigger drop.
+
+The strength of a failure is `FAILURE_WEIGHT`, set to the same value in the [Python](services/profile-api-py/app/services/rust_client.py) and [Rust](services/knowledge-engine-rs/src/pabkt.rs) versions. After changing it, delete `services/profile-api-py/data` to rebuild the sample students. This also deletes any results saved there.
+
 ## Run it
 
 You need **Python 3.12+**, and **Node.js** for the portal. The commands are for Windows PowerShell. Start each step in this folder (`learner-profile`).
@@ -95,7 +103,7 @@ The gateway is on port 8020, so it does not clash with the AI tutor on port 8000
 ```powershell
 .\.venv\Scripts\python -m pip install pytest pytest-asyncio
 $env:PYTHONPATH = "services/profile-api-py"
-.\.venv\Scripts\python -m pytest tests/test_api_integration.py tests/test_engine_link.py
+.\.venv\Scripts\python -m pytest tests/test_api_integration.py tests/test_engine_link.py tests/test_mastery_formula.py
 $env:PYTHONPATH = "services/ai-agents-py"
 .\.venv\Scripts\python -m pytest tests/test_ai_agents_mcp.py
 ```

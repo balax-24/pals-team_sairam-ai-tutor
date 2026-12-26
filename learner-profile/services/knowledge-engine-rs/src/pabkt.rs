@@ -11,6 +11,11 @@ use std::time::Instant;
 
 pub const PREREQ_BLOCK_THRESHOLD: f64 = 0.60;
 
+/// How strongly a result that lowers mastery counts, compared with one that raises it. One failed try is weak
+/// evidence, because trying again is a normal part of learning to code. Repeated failures still add up.
+/// Keep in step with FAILURE_WEIGHT in profile-api-py/app/services/rust_client.py.
+pub const FAILURE_WEIGHT: f64 = 0.30;
+
 pub fn modality_weight(modality: &str) -> f64 {
     match modality {
         "onboarding_diagnostic" => 1.25,
@@ -163,7 +168,12 @@ pub fn compute_mastery_update(req: &MasteryUpdateIn) -> MasteryUpdateOut {
                 let eta = (w_m * (0.40 + 0.60 * readiness)).clamp(0.15, 1.50);
                 let p_t_eff = (concept.p_learn * eta).clamp(0.01, 0.85);
 
-                let m_blended = m_tilde + w_m.clamp(0.25, 1.0) * (p_post - m_tilde);
+                let blend = if p_post < m_tilde {
+                    (FAILURE_WEIGHT * w_m.max(0.25)).min(1.0)
+                } else {
+                    w_m.clamp(0.25, 1.0)
+                };
+                let m_blended = m_tilde + blend * (p_post - m_tilde);
                 let m_next = (m_blended + (1.0 - m_blended) * p_t_eff * score_o).clamp(CLAMP_MIN, CLAMP_MAX);
 
                 let new_count = st.evidence_count + 1;

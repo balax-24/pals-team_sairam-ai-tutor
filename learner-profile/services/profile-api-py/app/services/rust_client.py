@@ -15,6 +15,9 @@ MODALITY_WEIGHTS = {
     "diagnostic": 1.2,
     "tutor_check": 0.8,
 }
+# A result that lowers mastery counts less than one that raises it: one failed try is weak evidence, repeated
+# failures still add up. Keep in step with FAILURE_WEIGHT in knowledge-engine-rs/src/pabkt.rs.
+FAILURE_WEIGHT = 0.30
 PRIOR_EXPOSURE_BASE = {
     "Never": 0.15,
     "Basic exposure": 0.30,
@@ -198,7 +201,8 @@ def _local_mastery_update(payload: dict[str, Any]) -> dict[str, Any]:
             w_m = base_wm * max(0.05, min(1.0, attrs[cid]))
             eta = max(0.15, min(1.50, w_m * (0.40 + 0.60 * readiness)))
             p_t_eff = max(0.01, min(0.85, c["p_learn"] * eta))
-            m_blended = m_tilde + max(0.25, min(1.0, w_m)) * (p_post - m_tilde)
+            blend = min(1.0, FAILURE_WEIGHT * max(0.25, w_m)) if p_post < m_tilde else max(0.25, min(1.0, w_m))
+            m_blended = m_tilde + blend * (p_post - m_tilde)
             m_next = max(0.01, min(0.99, m_blended + (1.0 - m_blended) * p_t_eff * score_o))
             cnt = st["evidence_count"] + 1
             conf = max(0.25, min(0.99, 1.0 - math.exp(-0.45 * cnt)))

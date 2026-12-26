@@ -183,6 +183,35 @@ fn test_pabkt_monotonicity_and_prereq_blocking() {
     assert_eq!(rem.root_blocker_concept_id.as_deref(), Some("js_form_validation"));
 }
 
+/// The same numbers are checked against the Python version in tests/test_mastery_formula.py.
+#[test]
+fn test_one_failure_is_weak_evidence_but_failures_add_up() {
+    let mut mastery = 0.60;
+    let mut seen = vec![];
+    for (i, score) in [0.0, 0.0, 0.0, 1.0].iter().enumerate() {
+        let out = compute_mastery_update(&MasteryUpdateIn {
+            trace_id: "tr_fail".to_string(),
+            student_id_hash: "hash".to_string(),
+            dag: sample_dag(),
+            current_states: vec![ConceptStateIn {
+                concept_id: "html_forms_inputs".to_string(),
+                mastery_prob: mastery,
+                confidence: 0.60,
+                last_event_epoch_sec: 1000,
+                evidence_count: 2 + i as u32,
+                has_active_misconception: false,
+            }],
+            modality: "lab".to_string(),
+            normalized_score: *score,
+            occurred_epoch_sec: 1000,
+            attributions: vec![AttributionIn { concept_id: "html_forms_inputs".to_string(), weight: 1.0 }],
+        });
+        mastery = out.updated_states.iter().find(|s| s.concept_id == "html_forms_inputs").unwrap().mastery_prob;
+        seen.push((mastery * 10000.0).round() / 10000.0);
+    }
+    assert_eq!(seen, vec![0.4541, 0.3353, 0.2442, 0.6912]);
+}
+
 #[test]
 fn test_replay_bit_for_bit_parity() {
     let dag = sample_dag();
