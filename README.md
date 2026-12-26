@@ -103,6 +103,8 @@ Then set `WEB_RUNNER_URL=http://127.0.0.1:8100` in `backend/.env` and restart th
    LEARNER_PROFILE_URL=http://127.0.0.1:8010
    ```
 
+   If the profile API uses [access keys](learner-profile/README.md#access-keys), add its tutor key as `LEARNER_PROFILE_KEY`.
+
 3. Sign up in the tutor with an ID that exists in the profile service, such as `STU-2026-006`, to see a filled-in profile on the Tutor page. For any other ID, a profile is created after the first result.
 
 What it does:
@@ -111,7 +113,7 @@ What it does:
 - **Sends:** every marked result on the 13 concepts both courses share. Results wait and are sent later if the profile service is off.
 - **Results given after help** are saved in the profile's history but do not change mastery there.
 
-**Use made-up students only for now.** Students are matched by ID alone, so anyone who signs up with an ID can see that student's preferences and weak areas and add results to that profile. The student's name and ID are sent to the profile service.
+**Use made-up students only for now.** Access keys protect the profile API, but inside the tutor students are matched by ID alone. Anyone who signs up with an ID can see that student's preferences and weak areas and add results to that profile. The student's name and ID are sent to the profile service.
 
 ## Settings
 
@@ -123,6 +125,7 @@ These go in `backend/.env`. Never commit that file.
 | `OLLAMA_TIMEOUT_SECONDS` | `60.0` | How long to wait before using a built-in answer |
 | `TUTOR_AI_PRACTICE` | `False` | Lets the AI write practice questions. Keep it off until someone can review them |
 | `LEARNER_PROFILE_URL` | empty | Address of the learner profile API. Empty means the tutor works on its own |
+| `LEARNER_PROFILE_KEY` | empty | The tutor's access key for that API, if it uses keys |
 | `WEB_RUNNER_URL` | empty | Address of the code runner |
 | `FACULTY_API_KEY` | empty | Password for the instructor page. **Set this before anyone else can reach the server** |
 | `AUTH_SECRET` | empty | Secret that keeps logins valid. If empty, everyone is signed out when the backend restarts |

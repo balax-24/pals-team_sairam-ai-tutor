@@ -13,7 +13,7 @@ services:
       - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
       - --advertise-kafka-addr internal://t1-redpanda:9092,external://localhost:19092
     ports:
-      - "19092:19092"
+      - "127.0.0.1:19092:19092"
 
   t1-clickhouse:
     image: clickhouse/clickhouse-server:24.8-alpine
@@ -24,7 +24,7 @@ services:
       CLICKHOUSE_PASSWORD: ${TEAM1_DB_PASSWORD}
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
     ports:
-      - "8123:8123"
+      - "127.0.0.1:8123:8123"
     volumes:
       - ../infra/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
@@ -34,5 +34,5 @@ services:
     volumes:
       - ../infra/otel/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
     ports:
-      - "4317:4317"
-      - "4318:4318"
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"

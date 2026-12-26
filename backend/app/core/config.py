@@ -37,6 +37,7 @@ class Settings(BaseSettings):
 
     # Team 1's learner profile service, for example http://127.0.0.1:8010. Empty means the tutor works on its own.
     LEARNER_PROFILE_URL: str = ""
+    LEARNER_PROFILE_KEY: str = ""  # the TUTOR_API_KEY of that service, if it uses keys
 
     # External Integration: Optional Isolated Web/JS Runner
     WEB_RUNNER_URL: str = ""

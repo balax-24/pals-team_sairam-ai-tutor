@@ -61,5 +61,5 @@ In step 7, choose a **wrong** answer if you want your student to appear in step 
 - **Can the AI be wrong?** Yes. It is a small model running on a laptop. Replies are labelled "may contain mistakes", and the matching course note is often shown underneath. A larger model would do better.
 - **Does the tutor give marks?** No. Team 2's part does the marking. The tutor only reads the results.
 - **Does student data leave the computer?** No. The AI runs locally.
-- **How was it tested?** 348 backend tests and 27 website tests pass, and we also tried it by hand with the real model.
+- **How was it tested?** 349 backend tests and 27 website tests pass, and we also tried it by hand with the real model.
 - **What is left?** Someone needs to review 24 draft practice questions, and Team 2 needs to answer the open questions in `backend/docs/team3_ai_tutor.md`.

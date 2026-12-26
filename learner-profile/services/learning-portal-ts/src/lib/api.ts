@@ -1,6 +1,19 @@
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8010";
 
+const KEY_NAME = "pals_access_key";
+export const KEY_NEEDED = "pals-access-key-needed";
+
+/** Kept for this browser tab only. */
+export function getAccessKey(): string {
+  return typeof window === "undefined" ? "" : window.sessionStorage.getItem(KEY_NAME) || "";
+}
+
+export function setAccessKey(key: string): void {
+  if (key) window.sessionStorage.setItem(KEY_NAME, key);
+  else window.sessionStorage.removeItem(KEY_NAME);
+}
+
 export async function apiFetch<T = unknown>(
   path: string,
   init?: RequestInit
@@ -9,11 +22,15 @@ export async function apiFetch<T = unknown>(
     ...init,
     cache: "no-store",
     headers: {
+      ...(getAccessKey() ? { "X-API-Key": getAccessKey() } : {}),
       ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
       ...(init?.headers || {}),
     },
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && typeof window !== "undefined") {
+    window.dispatchEvent(new Event(KEY_NEEDED));
+  }
   if (!res.ok) {
     throw new Error(data.detail || data.title || `HTTP ${res.status}`);
   }

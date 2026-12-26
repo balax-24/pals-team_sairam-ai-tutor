@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.access import check_source
 from app.db import get_db
 from app.models import (
     ConceptMasteryState, LearningEvent, MasterySnapshot, MisconceptionRecord,
@@ -19,6 +20,7 @@ router = APIRouter(prefix="/api/v1/events", tags=["Learning Events & Misconcepti
 
 @router.post("", status_code=201)
 async def ingest_learning_event(payload: LearningEventIn, request: Request, db: AsyncSession = Depends(get_db)):
+    check_source(request, payload.source_team)
     trace_id = getattr(request.state, "trace_id", "tr_evt")
 
     # 1. Strict Idempotency Check

@@ -1,8 +1,17 @@
 """MCP Tool Server & Temporal HITL Workflow definitions for Team 1."""
 import math
 import re
+from contextvars import ContextVar
 from typing import Any
 import httpx
+
+# The key of whoever is calling this service. It is passed on, so the profile API decides what they may see.
+caller_key: ContextVar[str | None] = ContextVar("caller_key", default=None)
+
+
+def _client() -> httpx.AsyncClient:
+    key = caller_key.get()
+    return httpx.AsyncClient(timeout=2.0, headers={"X-API-Key": key} if key else {})
 
 
 def _cosine(a: list[float], b: list[float]) -> float:
@@ -28,13 +37,13 @@ class Team1MCPToolset:
         self.profile_api_url = profile_api_url
 
     async def validate_dag(self, dag_payload: dict[str, Any]) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.post(f"{self.profile_api_url}/api/v1/courses/{dag_payload['course_id']}/dag/validate", json=dag_payload)
             r.raise_for_status()
             return r.json()
 
     async def search_course_concepts(self, course_id: str, query_text: str, top_k: int = 5) -> list[dict[str, Any]]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.get(f"{self.profile_api_url}/api/v1/courses/{course_id}/dag")
             r.raise_for_status()
             dag = r.json()
@@ -49,7 +58,7 @@ class Team1MCPToolset:
         return scored[:top_k]
 
     async def get_student_mastery(self, student_id: str, course_id: str) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.get(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/context-bundle",
                 params={"course_id": course_id, "view": "analytics"},
@@ -58,7 +67,7 @@ class Team1MCPToolset:
             return r.json()
 
     async def get_retention_forecast(self, student_id: str, course_id: str) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.get(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/retention-forecast",
                 params={"course_id": course_id},
@@ -69,7 +78,7 @@ class Team1MCPToolset:
     async def simulate_study_path(
         self, student_id: str, course_id: str, what_if_concept_id: str | None = None
     ) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.post(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/simulate-path",
                 params={"course_id": course_id},
@@ -79,7 +88,7 @@ class Team1MCPToolset:
             return r.json()
 
     async def get_conformal_bounds(self, student_id: str, course_id: str) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.get(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/conformal-bounds",
                 params={"course_id": course_id},
@@ -88,7 +97,7 @@ class Team1MCPToolset:
             return r.json()
 
     async def get_cognitive_load(self, student_id: str) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.post(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/cognitive-load",
                 json={"local_hour_ist": 19},
@@ -97,7 +106,7 @@ class Team1MCPToolset:
             return r.json()
 
     async def get_graph_rag_context(self, student_id: str, course_id: str, query_text: str) -> dict[str, Any]:
-        async with httpx.AsyncClient(timeout=2.0) as client:
+        async with _client() as client:
             r = await client.post(
                 f"{self.profile_api_url}/api/v1/students/{student_id}/graph-rag-context",
                 json={"course_id": course_id, "query_text": query_text, "max_tokens": 700},

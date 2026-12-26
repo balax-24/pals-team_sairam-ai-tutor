@@ -73,3 +73,4 @@ def _learner_profile_off(monkeypatch):
     from app.core.config import settings
 
     monkeypatch.setattr(settings, "LEARNER_PROFILE_URL", "")
+    monkeypatch.setattr(settings, "LEARNER_PROFILE_KEY", "")

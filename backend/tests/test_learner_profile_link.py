@@ -25,12 +25,14 @@ class ProfileService:
 
     def __init__(self):
         self.students, self.events, self.requests = {}, [], []
-        self.down, self.refuse = False, False
+        self.down, self.refuse, self.key = False, False, None
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
         if self.down:
             raise httpx.ConnectError("refused")
+        if self.key and request.headers.get("X-API-Key") != self.key:
+            return httpx.Response(401)
         path = request.url.path.removeprefix("/api/v1")
         if request.method == "GET":
             sid = path.split("/")[2]
@@ -216,6 +218,18 @@ def test_a_refused_result_does_not_block_the_next_one(client, course, service):
     assert len(service.events) == 1
     course.expire_all()
     assert sorted(s.accepted for s in course.query(ProfileSync)) == [False, True]
+
+
+def test_a_wrong_key_loses_nothing(client, course, service, monkeypatch):
+    service.key = "the-right-key"
+    assert profile_of(client)["status"] == "unavailable"
+    answer(client, course)
+    assert service.events == [] and course.query(ProfileSync).count() == 0
+    monkeypatch.setattr(settings, "LEARNER_PROFILE_KEY", "the-right-key")
+    monkeypatch.setattr(link, "_offline_until", 0.0)
+    answer(client, course)
+    assert len(service.events) == 2
+    assert profile_of(client)["status"] == "found"
 
 
 def test_only_this_learners_results_and_known_concepts_are_sent(client, course, service):

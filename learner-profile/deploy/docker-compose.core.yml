@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ${TEAM1_DB_PASSWORD:?Copy .env.example to .env and set TEAM1_DB_PASSWORD}
       POSTGRES_DB: pals_team1
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ../infra/postgres/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
@@ -20,7 +20,7 @@ services:
     image: redis:7-alpine
     container_name: t1-redis
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -35,8 +35,8 @@ services:
       RUSTFS_SECRET_KEY: ${TEAM1_STORAGE_PASSWORD:?Copy .env.example to .env and set TEAM1_STORAGE_PASSWORD}
       RUSTFS_CONSOLE_ENABLE: "true"
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
 
   t1-knowledge-rs:
     build:
@@ -44,8 +44,8 @@ services:
       dockerfile: services/knowledge-engine-rs/Dockerfile
     container_name: t1-knowledge-rs
     ports:
-      - "50051:50051"
-      - "8011:8011"
+      - "127.0.0.1:50051:50051"
+      - "127.0.0.1:8011:8011"
 
   t1-profile-api:
     build:
@@ -60,6 +60,10 @@ services:
       CLICKHOUSE_HTTP_URL: http://t1-clickhouse:8123
       CLICKHOUSE_USER: pals
       CLICKHOUSE_PASSWORD: ${TEAM1_DB_PASSWORD}
+      INSTRUCTOR_API_KEY: ${INSTRUCTOR_API_KEY:?Copy .env.example to .env and set INSTRUCTOR_API_KEY}
+      PARTNER_KCG_API_KEY: ${PARTNER_KCG_API_KEY:-}
+      PARTNER_SVCE_API_KEY: ${PARTNER_SVCE_API_KEY:-}
+      TUTOR_API_KEY: ${TUTOR_API_KEY:-}
       STUDENT_HASH_SALT: ${STUDENT_HASH_SALT:?Copy .env.example to .env and set STUDENT_HASH_SALT}
     ports:
       - "8010:8010"

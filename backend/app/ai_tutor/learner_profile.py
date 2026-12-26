@@ -99,6 +99,10 @@ def _url(path: str) -> str:
     return f"{settings.LEARNER_PROFILE_URL.rstrip('/')}/api/v1{path}"
 
 
+def _headers() -> Dict[str, str]:
+    return {"X-API-Key": settings.LEARNER_PROFILE_KEY} if settings.LEARNER_PROFILE_KEY else {}
+
+
 # ---------------------------------------------------------------- reading
 
 
@@ -117,7 +121,7 @@ async def load_profile(db: Optional[Session], student_id: int) -> LearnerProfile
     if now < _offline_until:
         return LearnerProfile(status="unavailable")
     try:
-        async with httpx.AsyncClient(timeout=READ_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=READ_TIMEOUT, headers=_headers()) as client:
             reply = await client.get(
                 _url(f"/students/{student.external_id}/context-bundle"), params={"course_id": COURSE_ID, "view": "tutor"}
             )
@@ -127,7 +131,8 @@ async def load_profile(db: Optional[Session], student_id: int) -> LearnerProfile
             reply.raise_for_status()
             profile = _read(reply.json())
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        logger.warning(f"Learner profile not available: {type(exc).__name__}")
+        refused = isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401, 403)
+        logger.warning("Learner profile refused the key: check LEARNER_PROFILE_KEY" if refused else f"Learner profile not available: {type(exc).__name__}")
         _offline_until = now + RETRY_AFTER
         return LearnerProfile(status="unavailable")
     _cache[student.external_id] = (now + CACHE_SECONDS, profile)
@@ -174,7 +179,7 @@ def _share_safely(bind: Any, student_id: int) -> None:
 def send_results(bind: Any, student_id: int) -> int:
     """Send every attempt of this learner that has not been sent, oldest first. Returns how many were accepted."""
     accepted = 0
-    with Session(bind=bind) as db, httpx.Client(timeout=SEND_TIMEOUT) as client:
+    with Session(bind=bind) as db, httpx.Client(timeout=SEND_TIMEOUT, headers=_headers()) as client:
         student = db.get(Student, student_id)
         rows = (
             db.query(Attempt, Activity, Topic.code)
@@ -192,7 +197,7 @@ def send_results(bind: Any, student_id: int) -> int:
             if reply.status_code == 404:
                 _create_student(client, student)
                 reply = client.post(_url("/events"), json=event)
-            if reply.status_code == 404 or reply.status_code >= 500:
+            if reply.status_code in (401, 403, 404, 429) or reply.status_code >= 500:  # may work later, so keep it
                 reply.raise_for_status()
             if reply.is_error:  # the service will never take this one, so do not let it block the rest
                 logger.warning(f"Learner profile refused attempt {attempt.id}: HTTP {reply.status_code}")

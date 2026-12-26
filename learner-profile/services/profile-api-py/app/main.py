@@ -1,7 +1,8 @@
 import uuid
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from app.access import require_caller
 from app.config import settings
 from app.db import AsyncSessionLocal, init_db
 from app.routers import approvals, courses, events, moonshot, plugins, students
@@ -25,8 +26,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[o.strip() for o in settings.portal_origins.split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -41,12 +41,12 @@ async def attach_trace_id(request: Request, call_next):
     return response
 
 
-app.include_router(students.router)
-app.include_router(courses.router)
-app.include_router(events.router)
-app.include_router(approvals.router)
-app.include_router(plugins.router)
-app.include_router(moonshot.router)
+app.include_router(students.router, dependencies=[Depends(require_caller)])
+app.include_router(courses.router, dependencies=[Depends(require_caller)])
+app.include_router(events.router, dependencies=[Depends(require_caller)])
+app.include_router(approvals.router, dependencies=[Depends(require_caller)])
+app.include_router(plugins.router, dependencies=[Depends(require_caller)])
+app.include_router(moonshot.router, dependencies=[Depends(require_caller)])
 
 
 @app.get("/health/live", tags=["Health"])

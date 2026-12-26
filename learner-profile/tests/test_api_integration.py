@@ -16,6 +16,8 @@ async def api_client(tmp_path, monkeypatch):
     settings.database_url = f"sqlite+aiosqlite:///{db_file}"
     settings.otel_logs_file = str(otel_file)
     settings.artifacts_dir = str(art_dir)
+    for name in ("instructor_api_key", "partner_kcg_api_key", "partner_svce_api_key", "tutor_api_key"):
+        monkeypatch.setattr(settings, name, "")  # a developer's .env may set these
 
     from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
     import app.db as db_mod
@@ -33,7 +35,7 @@ async def api_client(tmp_path, monkeypatch):
 
     await cache.clear()
     from app.main import app
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://localhost") as client:
         yield client
     await test_engine.dispose()
 

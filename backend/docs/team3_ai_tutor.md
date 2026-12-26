@@ -14,7 +14,7 @@ Built on Team 2's `CM` branch (commit `268d59eb`). Tests: `backend/tests/test_te
 | With the model off, every endpoint answers with `is_fallback: true` | Done |
 | Explanations cite the real error or rule code | Done. A reply naming an undetected rule is rejected |
 | No endpoint returns another student's data | Done (401 and 403 tested) |
-| Existing tests still pass | Done: 207 existing and 141 new (18 for the learner profile link) |
+| Existing tests still pass | Done: 207 existing and 142 new (19 for the learner profile link) |
 
 Checked by hand with one real local model, `deephat` (7B): replies took about 7 to 30 seconds. The mistakes it made are now test cases. `llama3.2` has not been tried. To choose a model, set `OLLAMA_MODEL` in `backend/.env`.
 

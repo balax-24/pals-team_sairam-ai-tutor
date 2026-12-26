@@ -1,5 +1,6 @@
 import "./globals.css";
 import Link from "next/link";
+import AccessKeyGate from "./AccessKeyGate";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {n.label}
                 </Link>
               ))}
+              <AccessKeyGate />
             </nav>
           </div>
         </header>
